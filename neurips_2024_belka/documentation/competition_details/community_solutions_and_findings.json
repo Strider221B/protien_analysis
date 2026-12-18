@@ -1,0 +1,203 @@
+{
+  "519133": {
+    "title": "2nd Public/13th Private Solution",
+    "author": "M Sato",
+    "votes": 68,
+    "content": "We would like to thank Kaggle for organizing such an interesting competition. We also appreciate [@tetsuya3510](https://www.kaggle.com/tetsuya3510) , [@hengck23](https://www.kaggle.com/hengck23) , and [@ahmedelfazouan](https://www.kaggle.com/ahmedelfazouan) for sharing notebooks that influenced our solution. A big thanks to my teammates [@yyyu54](https://www.kaggle.com/yyyu54) , [@Ogurtsov](https://www.kaggle.com/Ogurtsov), and [@antoninadolgorukova](https://www.kaggle.com/antoninadolgorukova) for fighting side by side until we used up all 480 submissions. We all reached the Competitions Master at the same time!\nApproach Overview\nWe used separate approaches for molecules with shared building blocks and non-shared building blocks.\n1. Shared Building Blocks\nWe used an ensemble of CNN, GBDT, and GNN models. \nCNN models\nIt’s two variations of the great [public notebook](https://www.kaggle.com/code/ahmedelfazouan/belka-1dcnn-starter-with-all-data) by [@ahmedelfazouan](https://www.kaggle.com/ahmedelfazouan). \n\nData: The same dataset that was used in the public notebook ([Link](https://www.kaggle.com/datasets/ahmedelfazouan/belka-enc-dataset)). \n\nModel architecture:\n\n\n\nThe major changes: We doubled the filter sizes from 32, 64, 96, to 64, 128, 192; kernel sizes were increased from 3, 3, 3, to 19, 9, 3. The ReLU activations were replaced by SiLU. Moreover, for the second model, we added a bidirectional GRU layer after the embedding and concatenated it with the convolution layers after global max pooling. \n\nTraining parameters: See the table at the end.\n\nWe made a weighted average of the above two models trained with and without the validation set, using a total of four CNN models.\nOther models:\nXGBoost (Written in R), LightGBM (Written in Python):\nTo achieve maximum diversity, the models were trained with different features on different subsets of the train data. All models were trained separately for each protein([Code Link](https://www.kaggle.com/code/antoninadolgorukova/belka-gbdt-models-a-part-of-13th-place-solution)).\n\nData: A sample with all binding molecules and a random sample of non-binding molecules (50M or 40M in total for GBDTs and 10M for chemprop )\n\nFeatures: For one model we added predictions from chemprop (version 2.0, the output of the 3rd linear layer in the FFN) to SECFP4 (bits=1024), and for two we added BB activity features (the fraction of compounds that bind when a given BB smiles occurs at a given position) to ECFP4 (bits=1024). For LightGBM we used SECFP4 (bits=1024) and SECFP6 (bits=2048).\n\nTraining: One model was trained five times on 5 parts of the train data, each one without 20% of random BBs and others on the 50M sample (excluding validation and test subsets). \n\nXGBoost training parameters: eta 0.05, max_depth: 25, subsample: 0.2, sampling_method: gradient_based, colsample_bytree: 0.4, min_child_weight: 4, gamma: 2, num_boost_round = 5000, early_stopping_rounds = 30.\n\nLightGBM training parameters: max_depth: 11, bagging_fraction: 0.9, learning_rate: 0.05, colsample_bytree: 1, colsample_bynode: 0.5, lambda_l1: 1, lambda_l2: 1.5, num_leaves: 490, min_data_in_leaf': 50.\nGNN:\nWe used this public notebook by [@hengck23](https://www.kaggle.com/hengck23) with minor changes (atom types list was truncated to actual atoms in train/test sets molecules).\n\nFor this part, we used weighted average to ensemble the predictions for each protein separately, using local scores (perfect correlation with LB): BRD4: 4 models, HSA: 7 models, sEH: 5 models.\n2. Non-shared Building Blocks\nCreating a reliable cross-validation for the molecules with nonshared BBs was difficult, so we conducted two ensemble methods based on the public score, and used them in the final submissions.\nFinal submission 1 (public 0.488/private 0.275): Ranking ensemble\nFor this solution, in order to minimize the fluctuations due to the differences between the public and private scores, we performed an ensemble of the following two ChemBERTa-based models, which gave relatively good predictions for all proteins in the non-share block.We converted the predictions of each model into ranks to account for differences in scale between models. \n\nModel architecture:\n\n\n\nTraining parameters: See the table below.\n\nFor the two models mentioned above, predictions were made for each epoch over five random folds. The average of these predictions was calculated over a total of 5 epochs × 5 folds × 2 models.\nFinal submission 2 (public 0.529/private 0.277): Ranking ensemble by protein\nWe used one XGBoost model (ECFP4 features, trained as above on 5 subsets of train data, but with validation on subsets with non-shared BBs), and seven ChemBERTa models with different classification heads and training parameters. We scored each model for each protein, and considered the scores and diversity of predictions to select the weights (BRD4: 4 models, HSA: 3 models, sEH: 4 models). It is difficult to describe all eight models in detail, so the two models with the highest weights are described in the final submission 1 (feel free to ask anything!).\nTraining parameters:\n\n\n\nSettings\nCNN\nChemBERTa\n\n\n\n\nOptimizer\nAdam\nAdam\n\n\nLearning rate\n1e-3\n3e-4\n\n\nOptimizer momentum\nbeta1, beta2 = 0.9, 0.999\nbeta1, beta2 = 0.9, 0.999\n\n\nOptimizer weight decay\n0.05\n0.01\n\n\nBatch size\n4096\n1024\n\n\nTraining epochs\n50\n5\n\n\nReduceLROnPlateau\npatience, factor = 3, 0.05\n/\n\n\nEarlyStopping\npatience = 5\n/",
+    "comments": [
+      {
+        "author": "Antonina Dolgorukova",
+        "votes": 10,
+        "content": "Here are the correlations between the public and private total nonshare scores (all predictions for the molecules with shared BBs = 0).\n\nThe models included in Final submission 2 are marked in red.\n\nThe two ChemBERTa models described in the solution - are №18 and №19. The XGb model (№32) has the worst score (0.122 public/0.039 private), but was only used for BRD4, for which it gives the same score (0.106 public/0.025 private) as ChemBERTa №19 (0.106 public/0.024 private)."
+      },
+      {
+        "author": "Kaavya Mahajan",
+        "votes": 3,
+        "content": "Thank you so much for sharing! I opted in for this competition, but it was very daunting, I only used RDKit to explore molecule structures but wasn't able to complete the whole process. Your process is so much more streamlined and also very effective 😀"
+      },
+      {
+        "author": "AC",
+        "votes": 3,
+        "content": "I also used ChemBerta 77-MTR as one of my models. It's good to see you used it as well. 😁"
+      },
+      {
+        "author": "Ogurtsov",
+        "votes": 2,
+        "content": "We have recently upload the [train & inference code for all models](https://github.com/statist-bhfz/leash_bio_13th_place_solution)."
+      },
+      {
+        "author": "Staratnyte",
+        "votes": 2,
+        "content": "Congratulations , and thanks for sharing your work"
+      }
+    ]
+  },
+  "519135": {
+    "title": "988th Place solution (4th on Public) - GNN and domain adaption. 800Kb model.",
+    "author": "yamu_duck",
+    "votes": 30,
+    "content": "I was holding 1st place for a week and dropped to 4th in the end and then to 988th in private LB, so this is a story full of sadness.\n\n**Baseline **\n\nAs everyone else for the first month I played with ECFP and other fingerprints, XGboost et al. Then I concluded that it will not generalize well. After some poking around I found a solution that quickly took took me up - GNNs.\n\nThe trick was to generate a training set with rich atom / bond properties annotation - charges, molecular weights, bond types, aromaticity, etc - basically everything you can squeeze from RDKit without heavy computation. Pack all this into pre-processed and pre-splitted CV folds and store on SSD. Took like 12 hours per split to generate and 1TB of storage, but made training GNNs quite fast on a single GPU that I used and model size was like 800kb.\n\nShared BB\n\nBest result on shared BB was 0.344 for a single GAT based GNN (3 class classification). It was training on a CV split and then finetuned on full set. I just used one split, seems pretraining on others was giving worse results. It was a \"lucky\" fold. Seems not so lucky after all.\n\n** non-shared BB*\n\nFor non-shared BB I used a domain adaptation loss function from [https://arxiv.org/pdf/2306.04979](https://arxiv.org/pdf/2306.04979) paper. I was doing classification loss on full set and domain adaption (basically soft labels generated based on embedding cosines) and this gave me additional public LB boost from 0.498 -> 0.517\n\nI was quite sure that this domain adaptation protocol will save my *** from shake up.",
+    "comments": [
+      {
+        "author": "Swikwislkdjc",
+        "votes": 0,
+        "content": "This is very interesting, you may check this [notebook](https://www.kaggle.com/code/kirkdco/precision-by-protein-and-group) or [this one](https://www.kaggle.com/code/lililycai/ap-score-by-protein-and-group) to see which group in the submission you get the highest score. \n\nWill you share your code?"
+      },
+      {
+        "author": "Yifan Wu",
+        "votes": 0,
+        "content": "Thanks for your sharing! Did you try use the atom properties only? I have a GNN model using the atom properties only, for the bond I just use the adjacency matrix. This model have only 0.398 in public LB. I'm curious about if it is cause by the loss of bond features. It seems that there are many GNNs with the bond features achieve a very good score on public LB. \n\n Another thing is that can I ask what kind of strategies do you use to accerate the data IO? I tried to cache the preprocessed features using numpy.memmap or lmdb, but the speed is still very slow and even slower than instant calculation in dataloader of pytorch. For training one epoch (whole dataset) of GNN in A100, it takes 6-8 hours."
+      },
+      {
+        "author": "joejeo1",
+        "votes": 0,
+        "content": "Interesting story.  How did you get public LB 0.498 score?"
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "content": ""
+      }
+    ]
+  },
+  "518957": {
+    "title": "0.310 Private LB solution [Did not submit].",
+    "author": "AC",
+    "votes": 12,
+    "content": "Hey there! \n\nFirst of all, congratulations to everybody who won and also who didn't! Don't be gutted, we all stuck through! :)\n\nThis has to be my favorite competition till date and the first one, I indeed went all in. Here I am, 328 submissions and 99 lb positions drop later, still quite happy!\n\nI ensembled multiple models, a few public and most of my own [around 40] for my final submission [0.251 private lb]. \n\nBut, then there was this one model, my slight variation of Belka 1D CNN public notebook by [@ahmedelfazouan](https://www.kaggle.com/ahmedelfazouan) , \n\ngave a private score of 0.310. \n\nA notebook I ran 2 months ago and evidently forgot! (Shouldn't have! XP)\n\nI am sure, I am not alone, there must be a bunch of people who have better private lb, but didn't go onto to select it. I hope, we all learn this skill with time :D\n\nAlthough, the competition has ended, I thought of still sharing my results, for the ultimate purpose is to contribute a result that could help the community and the hosts to get everything out of this competition. \n\nSolution: Used Ah's [public notebook](https://www.kaggle.com/code/ahmedelfazouan/belka-1dcnn-starter-with-all-data), trained the notebook for 50 epochs [Fold 0], and selected the weights of the 28th epoch.\n\nPrivate LB: 0.310 and public lb : 0.386\n\n\n\nHere's the notebook link :  [0.310 private lb](https://www.kaggle.com/ahsuna123/belka-1dcnn-based-on-ah-s-public-notebook)",
+    "comments": [
+      {
+        "author": "yuanzhe zhou",
+        "votes": 3,
+        "content": "Got the same, luck matters"
+      },
+      {
+        "author": "Matt McDonagh",
+        "votes": -2,
+        "content": "I enjoyed this Public Score v Private Score dynamic. \n\nClearly some folks with 400+ submissions were teaching the test… and not generalizing."
+      },
+      {
+        "author": "C R Suthikshn Kumar",
+        "votes": 0,
+        "content": "This is a virtual win! It happens many times. Its human intuition to select the best model through experience. \n\nRefer to my note book on Game theory applications in Machine Learning Competitions:\n\n[https://www.kaggle.com/code/crsuthikshnkumar/gametheory-appln-ml-competitions-crsk](https://www.kaggle.com/code/crsuthikshnkumar/gametheory-appln-ml-competitions-crsk)"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "content": ""
+      }
+    ]
+  },
+  "518967": {
+    "title": "What model gives the best score for non-triazines?",
+    "author": "Antonina Dolgorukova",
+    "votes": 12,
+    "content": "I am just wondering what would be the best score for the non-triazines, and what single model is the best for them? They were the main goal of this competition, but it seems that predictions for them are just random guesses.\n\nHere are scores for XGB, CNN, and for 2 averaged ChemBERTa in ensemble59 (almost the same and really low)\n\n\n\n\n\n[load Indices for triazine molecues if you don't have](https://drive.google.com/file/d/1759fuke58otugyJCpZ_iGrvu3YBCrENk/view?usp=sharing)",
+    "comments": [
+      {
+        "author": "Antonina Dolgorukova",
+        "votes": 2,
+        "content": "one model that scored 0.330 on private, also [have 0.015 for non-triazines](https://www.kaggle.com/competitions/leash-BELKA/discussion/518943#2913290)… seems they are unpredictable at all.."
+      },
+      {
+        "author": "Ricardo Colomer",
+        "votes": 2,
+        "content": "Private 0.015 Public 0.023"
+      },
+      {
+        "author": "Swikwislkdjc",
+        "votes": 1,
+        "content": "[@andrewdblevins](https://www.kaggle.com/andrewdblevins) Dear host, did you see any submissions with relatively higher score for non-triazines?"
+      }
+    ]
+  },
+  "493294": {
+    "title": "Scaffold Hopping",
+    "author": "chemdatafarmer",
+    "votes": 48,
+    "content": "Hi All,\n\nI wanted to introduce the topic of scaffold hopping for folks that aren't aware of what it is. Chemists working on developing drugs often have a \"core\" of their molecule that remains relatively constant and they tend to change the things attached to that core. However, sometimes this core has some fundamental flaws and the team will wish to find a new core. The search for alternative cores is called \"scaffold hopping\" and it's common that models trained with one \"chemical series\" (i.e. molecules sharing a core) will not translate well to new cores.\n\nI've published a notebook that clearly shows one of the main goals of this competition is to build a model based on chemical representations that allow for SAR translation between cores the model has never seen, as our train set is 100% based on triazine cores and the test set is about 50:50 triazines and others. It's going to be really interesting to see how folks approach this and I hope this helps clarify the task at hand :).\n\nFeel free to have a look for yourself: [https://www.kaggle.com/code/chemdatafarmer/scaffold-exploration](https://www.kaggle.com/code/chemdatafarmer/scaffold-exploration)",
+    "comments": [
+      {
+        "author": "Robert Hatch",
+        "votes": 6,
+        "content": "Some added data on the non-triazines:\n\nEven though non-triazines are 55% of the test set molecules, they only make up 30% of the test set rows, because all of the triazine molecules are in the test set against all 3 proteins, and the vast majority of the non-triazines you are only asked to predict against 1 protein.\n\nThere's 36 by 377 by 446 unique building blocks in the non-triazine subset of test. I found that none of those 36, 377, 446 are found in train, and no overlap between the 377 with the 446 either. There's about 1/12th of the max possible permutations of ABC. Most individual molecules are only predicted against one protein, so then about 1/36th of the max possible permutations of all possible ABC:P for a single protein target.\n(, test[test.triazine == ].shape[])\n\nnew_core = test[test.triazine == ]\n\n(, new_core.groupby().size().describe())\n\n(, new_core.groupby().size().describe())\n(, new_core.groupby().size().describe())\n\n()\n(new_core[[, , ]].())\n\nNon-Triazine molecules (test): \n\nbb1\n count       \nmean     \nstd        \n      \n%      \n%      \n%      \n      \ndtype: float64\n\nbb2\n count     \nmean     \nstd        \n      \n%      \n%      \n%      \n      \ndtype: float64\n\nbb3\n count     \nmean     \nstd        \n      \n%      \n%      \n%      \n      \ndtype: float64\n\nis_BRD4    \nis_HSA     \nis_sEH"
+      },
+      {
+        "author": "Robert Hatch",
+        "votes": 4,
+        "content": "So for much of the train dataset, I can pretty easily use rdkit to find building blocks in the molecule from molecule_smiles column, with maybe a couple small corner cases.\n\nHowever, for the test set, specifically the non-triazines, I'm wondering how much change is expected between building blocks and the molecule? Is there a logical explanation for the deltas, and do these particular deltas tell a biochemist anything important?\n\nHere's a couple consecutive case studies: (if you search test df on BB2 string then it's the first two results).\nBB1: CC(C)(C)OC(=O)N1CC(c2ccccc2Br)=C[C@H]1C(=O)O\nBB2: C/C(=C\\B1OC(C)(C)C(C)(C)O1)c1ccnn1C\nBB3: CC(C)(C)c1ccnc2c(C(=O)O)cnn12\nMol: CC(=Cc1ccccc1C1=C[C@@H](C(=O)N[Dy])N(C(=O)c2cnn3c(C(C)(C)C)ccnc23)C1)c1ccnn1C\n\nxxx\nBB1: CC(C)(C)OC(=O)N1CC(c2ccccc2Br)=C[C@H]1C(=O)O\nBB2: C/C(=C\\B1OC(C)(C)C(C)(C)O1)c1ccnn1C\nBB3: CC(C)=CC(=O)O\nMol: CC(C)=CC(=O)N1CC(c2ccccc2C=C(C)c2ccnn2C)=C[C@H]1C(=O)N[Dy]\n\nSo if I match up the lower one, and eliminate really obvious visual matches:\n\nBB1: \"CC(C)(C)OC(=O)\" is just gone? Did \"Br\" become \"C\"?\n\nBB2: All this \"C/C(=C\\B1OC(C)(C)C(C)(C)O1)\" just became \"=C(C)\"?\n\nI took some time to understand the SMILES format, and it was starting to all make sense… but ~1/3rd of all the atoms in the BBs vanishing in the molecule_smiles is a bit much for me."
+      },
+      {
+        "author": "Hina Ismail",
+        "votes": -1,
+        "content": "Good point !!"
+      }
+    ]
+  },
+  "496576": {
+    "title": "The groupings and permutations of the competition data, in terms of building blocks",
+    "author": "Robert Hatch",
+    "votes": 75,
+    "content": "Abbreviations: buildingblock1: BB1. Etc.\nTrain\n\n- 271 BB1\n\n- 691 BB2/3\n\n- 2 BB2 only with the 181 below (Interesting. Why?)\n\n- 181 BB3 only, paired with any BB2, just never paired with each other. (Interesting. Why?)\n\n\nAll combinations of BB2 and BB3:\n\n181x693 for all combinations that include the 181 and/or the 2.\n\n691x692 / 2 for all combinations of the 691 with each other. The same BB is allowed and indeed happens exactly 691 times. For any x,y pair, it will always be listed in one order, not the other order. (Which is where the divide by 2 comes in).\n\nThe interesting and nice thing is the math checks out! Total of ALL possible combinations:\n\n271x((181x693) + (691x692/2)) = 98,784,649\n\nBut wait, there's only 98.4 million in train!\n\nWell:\n\n98784649 - 98415610 = 369039\n\nThose 369039, times 3 protein targets, equals: 1,107,117 test rows. Which is exactly the number of test rows with shared building blocks from train in the test dataset.\nTest\n\n- 1,107,117 rows (369,039 molecules) with shared BBs, from above calculations.\n\n- 33,813 rows (11,271 molecules) from: 17x((2x34)+(34x35/2)) for triazine core, non-shared BBs group1 with: 17 BB1, 34 BB2/3, 2 BB3 only.\n\n- 33,966 rows (11,322 molecules) from: 17x(36x37/2) for triazine core, non-shared BBs group2 with: 17BB1, 36BB2/3.\n- Note: again, permutation numbers exactly match the 67,779 rows and 22593 molecules with triazine core and non-shared BBs in test dataset.\n\n\n- 500,000 rows (486390 molecules): non-triazine core (credit [this notebook](https://www.kaggle.com/code/chemdatafarmer/scaffold-exploration/notebook)), non-shared BBs: 36 BB1, 377 BB2 only, 446 BB3 only. No obvious reason or pattern for the number of molecules in test, it looks at first few glances like a random selection of 500,000 from all possible proteins and BB permutations: 3x36x377x446. Only 13k molecules sampled two or 3 times seemed low to me at first glance, if random, but actually the math checks out, ranging from 0 to 1/18 chance if every prior pick was a new molecule. So about 1/36 * 500,000 ~= 13k, matching observed data.\n\n\nNote that, in terms of a rigorous experiment testing setting, it would NOT make any sense to have that final 500,000 rows in both \"validation\" (aka public LB) and \"test\" (aka private LB), and the hosts wrote:\n\n  200K validation examples per protein, and 360K test molecules per protein\n\nSo by far the most likely possibility is:\nPublic LB\n\n- 50% of shared BBs: 184,519 per protein.\n\n- group 1 OR group 2: 11,271 per protein.\n\n\nRounded to nearest 10K equals 200k \"validation\" per protein\nPrivate LB\n\n- 50% of shared BBs: 184,520 per protein\n\n- group 1 OR group 2: 11,322 per protein.\n\n- The non-triazine core group: 166,667 per protein on average.\n\n\nRounded to nearest 10K: 360K \"test\" per protein",
+    "comments": [
+      {
+        "author": "hengck23",
+        "votes": 12,
+        "content": "to put into picture\n\nFOR TRAIN:\n\n \n\nFOR TEST:"
+      },
+      {
+        "author": "hengck23",
+        "votes": 6,
+        "content": "i read a paper an understand what the host is trying to do:"
+      },
+      {
+        "author": "Bernhard Rohde",
+        "votes": 1,
+        "content": "As BBs are share between BB2 and BB3, there is an interesting twist related to symmetry of the triazines:\n\nThe synthesis procedure DNA codes for BB2 and BB3 separately, so if the reagent sets share BB reagents then there should be two synthesis routes leading to the same molecule if the BB2 and BB3 are different. I'll check if this is the case or if syntheses yielding the same final molecule have been combined in the hit scoring (which I doubt given the statistics in this contribution).\n\nIn the first case, it might be interesting to judge how reliable the hit calling (or der sequential synthesis procedure) is in the data as [BBa,BBb,BBc] should hit the same target combination as [BBa,BBc,BBb]."
+      },
+      {
+        "author": "Stephen Lee",
+        "votes": 0,
+        "content": "I admit, I don't quite fully understand the breakdown. What does group1 and group2 mean exactly?"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "content": ""
+      }
+    ]
+  },
+  "501901": {
+    "title": "Score Calibration Problem",
+    "author": "Ruby",
+    "votes": 36,
+    "content": "In short: my score boost from 0.639 to 0.668 (before metric update) comes from training model for noshare part with smaller weight for negative samples.\n\nBased on [@junkoda](https://www.kaggle.com/junkoda)'s amazing work-[https://www.kaggle.com/code/junkoda/unknowns-in-public-test-set](https://www.kaggle.com/code/junkoda/unknowns-in-public-test-set), it seems LB consists of several groups of data with different positive rate. I want to known if such difference comes from different filtering rules related to molecule property only or it is filtered directly based on target value? (minor structure changes based past positive experiment should also belongs to this case)\n\nIf it is the latter case there is no way we can predict the unseen experiment design/filtering rules only based on molecule and this shouldn’t be what host really cares. Given specific molecule the binding should be deterministic but unless we have perfect model the negative rate matters when compare predicted probability.\n\nTo more concentrate on the problem itself, I think it is better to compute MAP within each design group and then average the scores or provide us the exact positive rate of each groups such that we can do calibration without gambling.\n\nHope for host reply. [@andrewdblevins](https://www.kaggle.com/andrewdblevins)\n\nEdit: Maybe we can do calibration based on predicted average probability but this involves unnecessary complexity.",
+    "comments": [
+      {
+        "author": "hengck23",
+        "votes": 10,
+        "content": "instead of retraining noshare part with smaller weight for negative samples, i implement in another way. post process the results to give boost to non-share prediction\n\n(mathematically, loss weight in bce loss is power in probability, aka temperature scaling)\n        nonshare_submit_df = submit_df()\n        nonshare_submit_df **= \n        nonshare_submit_df(ensemble_file(, ), index=False)\n        (nonshare_submit_df())\n\nlb increase from 0.620 to 0.643.\n\nso it is not only calibration for different protein, it can also be calibration for different group (share vs non share)"
+      },
+      {
+        "author": "hengck23",
+        "votes": 7,
+        "content": "updated my diagram\n\n\n\nso we can \"cheat\" by \"stretching the prediction score\" in post processing in the second case."
+      },
+      {
+        "author": "Robert Hatch",
+        "votes": 5,
+        "content": "I'm not too happy with the scoring mechanics for this competition. I think it would've been better to score groups and then average those scores. And/or score top 1% or in some way emphasize the importance of getting as many positives into your high confidence region as possible, rather than trying to detangle which of hundreds of thousands of low probability are 'less low'. \n\nHOWEVER, we don't know whether this calibration issue is mainly a solvable problem or not. Mostly people didn't  realize the issue existed so haven't even tried. Also the private LB will frankly have much bigger problems then merely calibration, heh. \n\nIdeas for calibration: Do 10, 20, 30+ folds of CV with this same problem. Do we get similar clumps of (lower and) higher numbers of positive samples? Can we train a model to have any confidence in distinguishing GROUP positive rate? Even if not, can we directly calibrate a large amount of many folds of CV \"non-share\" vs \"share\" predictions and get appropriately less confident predictions on nonshare, and thus the same LB scoring bump? Or does it not work, and the LB bump is only from knowing there's more positive samples in that group?\n\nIt's discouraging when you can get a huge LB increase with \"tricks\", but let's not give up hope it can be handled by a smart model :)"
+      },
+      {
+        "author": "hengck23",
+        "votes": 4,
+        "content": "to put into picture, the issue is:"
+      },
+      {
+        "author": "rikein12",
+        "votes": 1,
+        "content": "I also think that it is better to use the average score of MAPs calculated separately for each target protein as the competition metric. These proteins have somewhat different properties, and thus complex calibration might sometimes be required to optimize the metric currently used. Is there any benefit to calculating these together in this sort of virtual screening?"
+      }
+    ]
+  }
+}

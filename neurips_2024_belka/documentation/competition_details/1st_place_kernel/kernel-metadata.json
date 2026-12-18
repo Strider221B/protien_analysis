@@ -1,0 +1,23 @@
+{
+  "id": "victorshlepov/belka2024-1stplacesolution",
+  "id_no": 62537794,
+  "title": "Belka2024|1stPlaceSolution",
+  "code_file": "belka2024-1stplacesolution.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "victorshlepov/belka2024-finalsolution"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "leash-BELKA"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0d3e99d384ec47c81df3d11a8a93ffe1e01407975a5effbf965c1c7456b833e9",
+  "machine_shape": "None"
+}

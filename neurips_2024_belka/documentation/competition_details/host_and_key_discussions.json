@@ -1,0 +1,317 @@
+{
+  "503232": {
+    "title": "Announcement: Changes to Scoring Metric in the Competition",
+    "author": "Andrew D. Blevins",
+    "post_date": "2024-05-16 15:30:32.053000",
+    "votes": 68,
+    "comment_count": 44,
+    "content": "Dear Participants,\n\nWe hope you are enjoying the competition so far. With nearly 900 teams participating, the level of engagement and enthusiasm has been incredible! Your diligence has identified an issue with the scoring metric currently in use and we will be making adjustments to ensure a fair and accurate evaluation of your models.\n\nIssue Description:\n\nOur dataset, derived from DEL screens containing 133 million molecules against 3 proteins, was split using multiple techniques:\n\n- Reserved Building Blocks: Some building blocks were reserved for the test set, ensuring they did not appear in the training set.\n\n- Random and Chemical Scaffold Separation: Certain Murcko scaffolds were made exclusive to the test set, then we additionally sampled random molecules.\n\n- Proprietary Library Addition: A proprietary chemical library was included solely in the private test set.\n\n\nEach of these sampling techniques resulted in different proportions of hits. When holding out building blocks, all molecules containing those pieces were removed from the training set. Given that single building blocks drive a lot of activity, we had to do some careful stratified sampling to get enough positive examples into the test sets, and this led to varying levels of difficulty and base rates across splits and proteins.\n\nA number of teams have pointed out these differences and their effects on scoring. Chemdatafarmer and Robert Hatch identified the presence of novel chemistry in the test set early in the competition ([1](https://www.kaggle.com/competitions/leash-BELKA/discussion/493294), [2](https://www.kaggle.com/competitions/leash-BELKA/discussion/496576)). Several competitors probed CV/LB results in a thread started by Darek Kłeczek ([3](https://www.kaggle.com/competitions/leash-BELKA/discussion/498983)). Jun Koda described the differences in known/unknown building block proportions in the sets more precisely ([4](https://www.kaggle.com/code/junkoda/unknowns-in-public-test-set)), leading to the discovery that tweaking calibration gave a private test score boost by Ruby ([5](https://www.kaggle.com/competitions/leash-BELKA/discussion/501901)). Hengck23 beautifully summarized the issue with the below diagrams from ([6](https://www.kaggle.com/competitions/leash-BELKA/discussion/501901#2806722)) and ([7](https://www.kaggle.com/competitions/leash-BELKA/discussion/501901#2807698)):\n\n\n\nUsing a single average precision (AP) number as the metric inadvertently emphasized the importance of understanding these base rates, which was not our intention. Our goal is to focus on identifying the molecule representations and model architectures that provide the greatest generalization.\n\nNew Scoring Metric:\n\nTo address this issue, we will calculate the average precision for each protein and each split group individually and then average these scores. This method ensures a balanced evaluation across different groups. The revised scoring metric is as follows:\n\nPublic Metric:\n\nThe Average Precision will be calculated across 6 groups:\n\n- sEH\n- Shared-bb\n\n- Nonshared-bb\n\n\n- HSA\n- Shared-bb\n\n- Nonshared-bb\n\n\n- BRD4\n- Shared-bb\n\n- Nonshared-bb\n\n\n\nThose 6 values will be averaged with equal weighting into the final public score\n\nPrivate Metric:\n\nThe Average Precision will be calculated across 9 groups:\n\n- sEH\n- Shared-bb\n\n- Nonshared-bb\n\n- New library\n\n\n- HSA\n- Shared-bb\n\n- Nonshared-bb\n\n- New library\n\n\n- BRD4\n- Shared-bb\n\n- Nonshared-bb\n\n- New library\n\n\n\nThose 9 values will be averaged with equal weighting into the final public score. This means that 2/3rds the final score will come from molecules outside the training distribution, and we know predicting out of distribution is a hard challenge here. Still, the kinds of physical interactions that drive binding (hydrogen bonds, shape, pi-stacking, Van der Waals, charge distribution, etc.) are universal. We hope that progress can be made towards generalizing.\n\nNefarious New Library\n\nAs many have already noticed, we have added a set of molecules into the private set that are completely different from the triazine molecules in the test set.\n\nThis new library was constructed by attaching DNA to a trifunctional core, and reacting fmoc/boc protected amide bond formation on one side and a Suzuki reaction on the other side. We suspect predicting these will be difficult but being able to predict these will show that you truly have trained a model that generalizes across chemical space.\n\n\n\nImplementation Timeline:\n\nThese changes will be implemented immediately, and the leaderboard will be in a temporary state of flux as previous submissions are rescored. An announcement will be made when that process is complete. We appreciate your understanding and cooperation as we strive to maintain the integrity and fairness of the competition.\n\nThank you for your participation and dedication. We look forward to seeing your continued progress!\n\nBest regards,  \n\nLeash Biosciences",
+    "top_comments": [
+      {
+        "author": "Robert Hatch",
+        "date": "2024-05-18 00:20:35.743000",
+        "votes": 6,
+        "content": "Overall this seems good. However, if it's equal 1/6th and 1/9th, then I am pretty concerned this could over-emphasize the smaller number of samples of \"non-shared bb\"? Would it be reasonable to have all the scores be weighted by number of samples in that group?\n\ne.g. Public LB, approximately :\n\n180,000 * shared sEH mean average precision + 11,000 * nonshared sEH + …  + 180k * HSA share + 11k * HSA nonshare. All divided by total number of public LB samples.\n\nAnd similarly for the more even distribution of the 9 groups in private LB?"
+      },
+      {
+        "author": "hengck23",
+        "date": "2024-05-16 16:17:20.370000",
+        "votes": 5,
+        "content": "Thanks for the update.\n\nhere i highlight the the important changes from machine learning point of view. Kagglers should take note note of these to make sure your validation consider this!\n\n- \"different proportions of hits\"\n\n- \"single building blocks drive a lot of activity, …. stratified ….\"\n\n- \"enough positive examples into the test sets\"\n\n- \"identifying the molecule representations that provide the greatest generalization.\"\n\n- \" This means that 2/3rds the final score will come from molecules outside the training distribution,\"\n\n- \" 9 … averaged with equal weighting\""
+      },
+      {
+        "author": "Mikhail Pershin",
+        "date": "2024-07-09 13:47:29.240000",
+        "votes": 1,
+        "content": "I've been trying to understand the public-private leaderboards shakeup: with this metric, in very simplified case, if we assume that most models failed to generalize onto non-triazine / new library molecules (and so score -> 0), a simple rule of thumb for the scores relations between the public and private would've have to be something like this:\n\nPublic LB ~= Private LB * 3 / 2\n\nHowever it doesn't seem to be the case? So I'm starting to think - how were non-shared building blocks distributed between private and public parts of the test set?\n\nIf that's ok to ask, [@andrewdblevins](https://www.kaggle.com/andrewdblevins) - was that uniform random, or were these two independent sets, so public and private parts had different non-shared building blocks - non-shared not only with the train set, but also non-shared between each other? Thanks!"
+      },
+      {
+        "author": "Frenio Redeker",
+        "date": "2024-05-17 01:41:56.283000",
+        "votes": 1,
+        "content": "Thank you for paying such close attention to the discussions and the courage to implement feedback and improve the competition on the fly!"
+      },
+      {
+        "author": "Ruby",
+        "date": "2024-05-16 16:34:52.760000",
+        "votes": 1,
+        "content": "Thanks for quick update! But I note some notebook has rescoring error, which succeed in the past. Do you have any hints on this? I think there is nothing else constraints except for binds value should lies in [0,1]?"
+      },
+      {
+        "author": "AC",
+        "date": "2024-05-16 16:23:54.927000",
+        "votes": 1,
+        "content": "Thanks to everybody who has put in the efforts. Appreciated :) \n\n2/3rd is huge, focusing on better generalization is the goal here. 😄"
+      },
+      {
+        "author": "AngelatSwezey",
+        "date": "2024-06-08 09:52:56.237000",
+        "votes": 0,
+        "content": "Thanks to everybody who has put in the efforts."
+      },
+      {
+        "author": "Sheema Zain",
+        "date": "2024-05-17 15:34:17.827000",
+        "votes": 0,
+        "content": "Thanks to everybody who has put in the efforts. Appreciated :)!"
+      },
+      {
+        "author": "Bakery",
+        "date": "2024-06-07 02:50:55.213000",
+        "votes": -1,
+        "content": "Thanks to everybody who has put in the efforts."
+      },
+      {
+        "author": "Terry Park",
+        "date": "2024-07-07 05:43:58.333000",
+        "votes": 0,
+        "content": "Thanks for this competition. I learned a lot."
+      }
+    ]
+  },
+  "518936": {
+    "title": "Closing Thoughts and Future Directions",
+    "author": "Andrew D. Blevins",
+    "post_date": "2024-07-09 00:09:56.932000",
+    "votes": 42,
+    "comment_count": 27,
+    "content": "Dear BELKA competitors,\n\nThank you for your participation in this challenge! We hope it has been an interesting and rewarding experience. Your efforts have provided valuable insights into the complexities of ML-driven drug discovery.\nCompetition Overview\nThe BELKA competition aimed to advance ML in drug discovery by providing a dataset of ~300M protein/molecule interactions as training material for modeling. Our goal was to encourage the development of models that could generalize across chemical space (which is quite vast!) and help discover new life-saving medicines. To evaluate generalization, the private test set contained a large number of molecules from a different corner of chemical space provided in the training and public test sets. \nLeaderboard shakeup\nOne of the most striking aspects of this competition was the significant shakeup between the public and private leaderboards. This highlights the challenge of creating models that generalize well to new chemical space. \n\nNotably, many of the prize winners seem to be using the [1DCNN tutorial notebook](https://www.kaggle.com/code/ahmedelfazouan/belka-1dcnn-starter-with-all-data) provided by user [Ah](https://www.kaggle.com/ahmedelfazouan). We extend special thanks to Ah for introducing this method, which proved to be highly effective.\n\nWe'd also like to give special congratulations to Hengck23, looseRs, and GORNA for their submission robustness, showing less variance between public and private scores.\nKey takeaways\n\n- Generalization is hard: The leaderboard shakeup underscores the difficulty of generalizing in this domain.\n\n- Diversity of approaches: We saw a wide array of molecule representation techniques, from ECFP features, 1DCNNs, GNNs, transformers, and some docking. We look forward to reading these reports on what worked and, especially, what did not!\n\n- Unexpected outcomes: The success of the 1DCNN approach, derived from a tutorial notebook, offers valuable insights into the high variance of this problem. We suspected that 300M data points would not be enough to solve this problem generally, but now we think that we did not include enough building blocks or proteins in the validation sets. As big as this challenge was, we think many more examples, and much more diversity, is likely to be required to solve this problem.\n\n- The challenge ahead: Results suggest this problem is more complex than is commonly understood, and that we have a long way to go before we can trust ML to design drugs that are not extremely similar to the training set.\n\n\nLooking forward\nWhat kind of dataset would be needed to actually solve this problem? We'd love to hear your thoughts on this.\nCall to action\n\n- Share your experiences: We encourage all participants to share their approaches, challenges faced, and lessons learned.\n\n- Discuss future directions: What do you think are the next steps in advancing ML for drug discovery?\n\n- Stay engaged: While the competition is ending, the problem of using ML to cure diseases remains. We hope this encourages many ML experts to continue working on this problem.\n\n\nWe’re not done with BELKA yet\nWe appreciate that binary labels may not be satisfying to everyone; moreover, there are many questions to be asked on the behaviors underlying the data we made here. To facilitate deeper exploration, we’ll be releasing all of the replicates of sequencing read counts for all molecule/protein pairs surfaced in this competition - some 3.6B physical measurements - on a public portal in the upcoming months: [https://polarishub.io/](https://polarishub.io/). \n\nStay tuned!\nConclusion\nThe BELKA competition has highlighted both the progress made and the challenges ahead in ML-driven drug discovery. Your contributions have advanced the field and pointed out areas for future focus.\n\nThank you again for your participation. We're eager to see how the insights from this competition will shape the future of drug discovery and ML.\n\nBest regards, The BELKA competition team",
+    "top_comments": [
+      {
+        "author": "Neuron Engineer",
+        "date": "2024-07-09 03:45:46.387000",
+        "votes": 10,
+        "content": "I thank the host, [@andrewdblevins](https://www.kaggle.com/andrewdblevins), for making this great competition with the long-term goal to advanced the science & engineer of drug discovery. Special thank to [@chemdatafarmer](https://www.kaggle.com/chemdatafarmer) [@roberthatch](https://www.kaggle.com/roberthatch) and [@hengck23](https://www.kaggle.com/hengck23) for shared fruitful discussions since the begining. Also [@shlomoron](https://www.kaggle.com/shlomoron) (Greysnow) who simplified the dataset for us. [@w5833946](https://www.kaggle.com/w5833946) (Ruby) to finally convinced the host to change the metric into the more meaningful direction.\n\nBrief personal summary :\nFalling from 26th place to 128th place due to weak CV design.\n\nIn this competition, I decide to focus on writing my own pipeline and get less distraction. With 1-2 months, I have built 4 pipelines : \n\nChemberta, Molformer, [2D Edge-GAT GNN](https://docs.dgl.ai/en/0.8.x/generated/dgl.nn.pytorch.conv.EGATConv.html), [3D-Equivariance GNN](https://arxiv.org/pdf/2102.09844.pdf)\n\nI have to learn a lot on RDKits, DGLLife to make EGAT and EGNN works. EGNN are totally difficult to applied as 3D structure is so unreliable with RDKits construction and requires much space and computation resources.\n\n(Toward the end, I prefered 2D-GNN over Transformer because it doesn't need SMILES syntax augmentation.)\n\nI tried to fight overfitting with pseudo labeling, external BindDB and sEH data, but it does not help due to too vast space of unknown. I investigated 2d-UMAP of my best model (EGAT) and found that my model mostly have no clue on non-triazine and non-shared BB data.\n\nSimilar to many participants, my [1-fold Molformer alone would get gold](https://www.kaggle.com/competitions/leash-BELKA/discussion/518943#2912665), but all other models did not generalize well. So, averaging on all models overfits the public LB.  \n\nWhat I learned for this short-term competition still a rookie mistake, though I already have some experience. I should have built 2 separated CVs to measure both public and private LB.\n\nTotal cost I rent an RTX-4090 machine so that I can trained 98M data in the last 2 weeks after all the pipelines are successfully built on Kaggle. Total cost was around 110 USD.\n\nLooking forward on the long-term goal of Belka\n\n- Would love to understand more on \"non-triazine\" and \"non-shared BB\" performance. [As the host mentioned](https://www.kaggle.com/competitions/leash-BELKA/discussion/503232), the private LB consists of 3 parts \"non-triazine\", \"shared BB\" and \"non-shared BB\". \n\n\nTherefore, what if we eliminate the shared-BB contribution and focus solely on the 2 unknowns?? \n\nWhat are the best model scores on this competition regarding this? Is the best model even reach 0.1 on the total unknown? \n\n[@andrewdblevins](https://www.kaggle.com/andrewdblevins), I would be much appreciate if you can provide insights on this aspect.\n\nPossible future direction of dataset: As we known, physics of binding are based on surface interaction of the target protein and ligands. Is it possible/practical to design dataset / goal to predict this 3D information?\n\nIf we are still predict targets with classification/regression, it would needs billions of training data to generalize over different ranges of BBs and molecules-cores, similar to the scale of training data used by ChatGPT and Diffusion models."
+      },
+      {
+        "author": "chemdatafarmer",
+        "date": "2024-07-09 00:49:41.613000",
+        "votes": 6,
+        "content": "Thanks for hosting this competition and providing the community with this dataset! It was a fun comp and the first time I've had my hands on this much chemical data. I'm looking forward to seeing folks write-ups."
+      },
+      {
+        "author": "hengck23",
+        "date": "2024-09-02 06:17:14.257000",
+        "votes": 4,
+        "content": "[@andrewdblevins](https://www.kaggle.com/andrewdblevins) \n\nnvidia has just make a prediction of small molecule binding affinity perdiction.\n\nThis may be of interested to you!\n\nNVIDIA\n\nGenerative Virtual Screening for Drug Discovery: Search and optimize a library of small molecules to identify chemical structures that bind to a target protein.\n\n[https://build.nvidia.com/nvidia/generative-virtual-screening-for-drug-discovery](https://build.nvidia.com/nvidia/generative-virtual-screening-for-drug-discovery)"
+      },
+      {
+        "author": "Maggie",
+        "date": "2024-07-12 15:24:27.577000",
+        "votes": 4,
+        "content": "From Kaggle we would also like to thank everyone for participating!\n\nThis competition ended with 9143 registrations and 2357 participants on 1946 teams. We had 37022 submissions from 91 countries. For 500 users 21 in the top 100!), this was their first competition. Thank you all for your hard work in this competition and congratulations to our winners and to those who gained a new ranking!  \n\nThe top potential winning teams will be contacted via email for the next steps. We look forward to learning more about their winning solutions.\n\nWe've cleaned the leaderboard and disqualified some teams that have violated the rules. If you think you were removed by mistake, or believe you have evidence that suggests another team cheated, please contact [compliance](https://www.kaggle.com/compliance). Please fill in all the fields honestly.\n\nWe highly encourage you to post a solution write-up about your approach and solution in the forums (see [instructions](https://www.kaggle.com/discussions/product-feedback/373153)). You may also refer to [Kaggle Solution Write-Up Documentation](https://www.kaggle.com/solution-write-up-documentation) for guidance. You are  also encouraged to [publish your models on Kaggle Models](https://www.kaggle.com/docs/models#publishing-a-model)!\n\nThanks for continuing to make Kaggle a great place to learn, practice, and test data science techniques!\n\nHappy Modeling!"
+      },
+      {
+        "author": "slime",
+        "date": "2024-07-09 04:37:56.563000",
+        "votes": 4,
+        "content": "Greetings! I wonder if you can share per-target group scores in format of .csv for both public and private? Would be fun to analyze it."
+      },
+      {
+        "author": "joejeo1",
+        "date": "2024-07-10 02:04:00.507000",
+        "votes": 3,
+        "content": "Are any of the models and weights useful for you as the competition organizer?"
+      },
+      {
+        "author": "Vivek Joshy",
+        "date": "2024-07-09 06:52:26.633000",
+        "votes": 2,
+        "content": "What of the top student prize?"
+      },
+      {
+        "author": "Matt McDonagh",
+        "date": "2024-07-09 01:26:15.883000",
+        "votes": 2,
+        "content": "Thanks for the debrief.\n\nThis was my first Kaggle competition and I am hooked.\n\nIt's such a thrill to navigate all the possible paths to victory, and then engineer your way through the mechanics.\n\nHaving NO domain expertise made this a double thrill. I learned a lot in the 20 or so days I worked on this.\n\nCitizen science is rad."
+      },
+      {
+        "author": "Robert Hatch",
+        "date": "2024-07-09 00:51:49.457000",
+        "votes": 2,
+        "content": "With how far we have to go, I wonder if a future competition aiming predict three (not as hard) buckets would, ironically, do better at advancing generality?\n\n- Shared BBs (1, 2, 3) -> (1, 2, 3)\n\n- 2/3rds shared (1, 2, 3) -> (4, 2, 3)\n\n- 1/3rd shared (1, 2, 3) -> (1, 5, 6)\n\n\nThis would force competitors to incrementally figure out how to predict unknown substitutions.\n\nI also mentioned in passing at some point, but a metric focusing on 'top 1%' predictions or something similar might also be better. We know from this competition we can't effectively predict most binding events on unseen data, but with this metric we don't really see whether or not we can predict a fairly small pool of novel candidates from which we'll get a high percentage of binding events.\n\nAnother interesting prediction task would be: given train data with these 1000 building blocks, and test data comprising of 500 or 1000 other building blocks, rank each building block in test by how many binding combinations it will hit with the other bbs in the test dataset. Or instead of rank, pick the 500 out of the 1000 that will give the most binding hits or something like that. Maybe that all depends on the business goals, I guess."
+      },
+      {
+        "author": "Terra Sztain",
+        "date": "2024-08-12 16:54:58.893000",
+        "votes": 0,
+        "content": "Thank you for hosting this competition! It would be really great to continue improving our models with the ground truth data for test set and read counts would be amazing as well. Do you have a timeline for when these might become available?"
+      }
+    ]
+  },
+  "491075": {
+    "title": "Welcome to the BELKA competition!",
+    "author": "Andrew D. Blevins",
+    "post_date": "2024-04-04 14:49:11.951000",
+    "votes": 28,
+    "comment_count": 5,
+    "content": "Welcome to this competition! We are looking forward to seeing your solutions. We have provided ~300M protein/molecule interactions to train on. But even with 100M, chemical space is vast (10^60), so the true challenge is showing that you can generalize to new molecules in the test sets. If you can train a model that generalizes well, that could unlock a new era of medicines! We hope this dataset provides a stepping stone in that direction, opening up this important AI task to the wider ML community.\n\nMuch ink has been shed on how to represent molecules. ECFP features, graphs, smiles transformers, 3D meshes, point clouds, spherical projections, and physics simulations, just to name a few. There are also many different ways to bring in information about the proteins. We hope to see a wide diversity of solutions attempted and compared. Please use this forum to bring up and discuss any papers you find interesting on this problem!\n\nThe team and I will keep an active eye on this forum, please bring any questions you have.\n\nGood Luck!",
+    "top_comments": [
+      {
+        "author": "Ian Quigley",
+        "date": "2024-04-04 15:00:20.540000",
+        "votes": 3,
+        "content": "Thank you for joining! We hope the challenge here will prove interesting to you all."
+      },
+      {
+        "author": "ellagale",
+        "date": "2024-04-26 17:14:18.530000",
+        "votes": 2,
+        "content": "Hello, quick question, is the test set the final test set for the competiton, or is there a hold out test set? And if there is, is there a time limit? I had a previous competition where i got nice results, but my featurisation method took to long to parse the hold out test set and I got timed out."
+      },
+      {
+        "author": "Prof. Rajiv Iyer ",
+        "date": "2024-05-14 05:13:52.640000",
+        "votes": 0,
+        "content": "Hello, I am Rajiv from Mumbai. I am not able to open the xl input as it is very large. Can you help?"
+      },
+      {
+        "author": "Rodrigo Freitas",
+        "date": "2024-05-13 20:48:16.160000",
+        "votes": 0,
+        "content": "Hi! Simple question here. \n\nOnce I submit 5 times in a day, the next time I will be able to make another submission will be: \n\n24 hours after my last submission or at a specific time in a specific timezone?"
+      }
+    ]
+  },
+  "519801": {
+    "title": "Recap of Competition - Congratulations to the Winners!",
+    "author": "Elizabeth Park",
+    "post_date": "2024-07-12 21:39:37.922000",
+    "votes": 8,
+    "comment_count": 0,
+    "content": "Hi Kagglers,\n\nWe’re happy to announce the conclusion of the NeurIPS 2024 - Predict New Medicines with BELKA competition. Thank you everyone for your participation!\n\nThis competition ended with 9143 registrations and 2357 participants on 1946 teams. We had 37022 submissions from 91 countries. For 500 users 21 in the top 100!), this was their first competition. Thank you all for your hard work in this competition and congratulations to our winners and to those who gained a new ranking!  \n\nThe top potential winning teams will be contacted via email for the next steps. We look forward to learning more about their winning solutions.\n\nWe've cleaned the leaderboard and disqualified some teams that have violated the rules. If you think you were removed by mistake, or believe you have evidence that suggests another team cheated, please contact [compliance](https://www.kaggle.com/compliance). Please fill in all the fields honestly.\n\nWe highly encourage you to post a solution write-up about your approach and solution in the forums (see [instructions](https://www.kaggle.com/discussions/product-feedback/373153)). You may also refer to [Kaggle Solution Write-Up Documentation](https://www.kaggle.com/solution-write-up-documentation) for guidance. You are  also encouraged to [publish your models on Kaggle Models](https://www.kaggle.com/docs/models#publishing-a-model)!\n\nThanks for continuing to make Kaggle a great place to learn, practice, and test data science techniques!\n\nHappy Modeling!\n\nKaggle Team",
+    "top_comments": []
+  },
+  "523779": {
+    "title": "Average precision scores by protein and subgroup",
+    "author": "KirkDCO",
+    "post_date": "2024-08-02 16:35:40.911000",
+    "votes": 9,
+    "comment_count": 10,
+    "content": "Thanks to [@andrewdblevins](https://www.kaggle.com/andrewdblevins) for posting the [answer key](https://www.kaggle.com/competitions/leash-BELKA/discussion/523644).  \n\nIt would be very interesting to see exactly how different models performed across proteins and subsets of the data.  I've created [this notebook](https://www.kaggle.com/code/kirkdco/precision-by-protein-and-group?scriptVersionId=190931649) to calculate the Average Precision across those 9 different groups. \n\nI think it would be incredibly informative to see how the different models performed especially in the non-triazine sets of test compounds.  The conclusion was that models did not generalize well to that group, but I'm curious how any of the models generalize if at all, especially the top performing ones.  Please run the notebook and post your results here.\n\nFor me, I tried to be clever and use [pharmacophore similarities to represent the R-groups](https://www.kaggle.com/competitions/leash-BELKA/discussion/519152) which didn't work as hoped.  Here are my results.  I notice that my Mean Average Precision does not match that posted for the Private LB.  It isn't that different but I'm curious if there are any ideas why they don't match.  I'm using the same SciKit-Learn function as shown in the [evaluation notebook](https://www.kaggle.com/code/metric/leash-average-map).  EDIT - I realized that this is due to the fact that I did not separate the Public and Private sets, but used the entire dataset.\n\nThanks again to [@andrewdblevins](https://www.kaggle.com/andrewdblevins), the Kaggle organizers and all the participants.  This has been a great experience.\n\nBTW - in the table produced by the notebook, kin0 refers to the non-triazine set, non_share refers to the triazine core but with non-shared BBs, and share refers to the triazine core with shared BBs.  \n\nUpdate 24.08.05  [A dataset](https://www.kaggle.com/datasets/kirkdco/leashbio-competition-subs/data) was created with the 21 submission files gathered from the Code section, and a .csv with performances (shown below in table form).\n Average Precision:  .\n          non_share   share\n    .    .    .\n    .    .    .\n    .    .    .",
+    "top_comments": [
+      {
+        "author": "Swikwislkdjc",
+        "date": "2024-08-03 23:29:19.617000",
+        "votes": 6,
+        "content": "Use your methods to check [@hengck23](https://www.kaggle.com/hengck23) 's submissions , check this [notebook](https://www.kaggle.com/code/lililycai/ap-score-by-protein-and-group)"
+      },
+      {
+        "author": "Antonina Dolgorukova",
+        "date": "2024-09-01 03:08:41.950000",
+        "votes": 5,
+        "content": "Hi! Sorry for the late reply, was busy with another competition :)\n\nI scored >90 submissions, which I saved, and the top models are here: [https://www.kaggle.com/code/antoninadolgorukova/belka-score-submissions](https://www.kaggle.com/code/antoninadolgorukova/belka-score-submissions).\n\nI have come to the following conclusions:\n\n- No Single Best Model Across All Contexts: The analysis highlights that there is no single best model that performs optimally across all proteins and test groups:\n\n\n\n- CNNs are the best models for all proteins but only for molecules with shared building blocks  \n\n- ChemBerta models and XGBoost models showed the strongest performance on molecules with unseen building blocks, though their success depends on specific parameters and training settings  \n\n- Chemprop models perform relatively better than other models in the highly challenging non-triazines group, although all models struggle in this category\n\n\n2.Limitations of Private mAP Scores: When considering private mAP scores averaged across both share and non-share groups, the overall reliability of these scores as indicators of generalization ability may be misleading. It might overestimate generalization ability if dominated by the more consistent performance in share groups or underestimate it if heavily influenced by variability in non-share groups."
+      },
+      {
+        "author": "KirkDCO",
+        "date": "2024-08-03 22:11:57.957000",
+        "votes": 5,
+        "content": "From the Code section I gathered 20 submissions with Private LB scores noted from 0.210 to 0.310 and ran my evaluation notebook to get a comparison of how they all did across the various proteins and groups. I also added one of my own submissions which had the highest Private LB score, but which I hadn't selected as a possible submission.  🫠  Below is the table of results.\n\nNote that [one of these submissions, from Ah,](https://www.kaggle.com/code/ahsuna123/belka1dcnn-0-310-private-based-on-ah-s-notebook) had a higher Private LB score than the 1st place solution.  It appears to have been a late submission - perhaps one that hadn't been selected for judging.\n\nThe general conclusion is the same and described by the organizers, that Private LB scores were largely driven by the triazines with shared BBs, and some submissions had comparable scores for the triazine non-shared BB group.  They all did poorly on the non-triazine group, however, even the high scoring submission by Ah I mentioned above.  I had hoped than some of the better scoring algorithms showed some degree of generalization to the non-triazine compounds, alas, it was not to be.\n\nThis result is troubling to me as this is exactly what computational chemistry and cheminformatics is supposed to do - translate to previously unseen structures.  While there is certainly a benefit and enrichment for the triazine non-shared BBs, the non-triazine set shows no enrichment for hits based on predictions.  It is an interesting result and certainly an interesting problem that remains to be solved.\n\nI will create a dataset shortly containing all the submissions I hand scraped from the Code section along with a file with tabulated results. I'll update this thread with a link to the dataset."
+      },
+      {
+        "author": "Swikwislkdjc",
+        "date": "2024-08-03 20:18:21.343000",
+        "votes": 2,
+        "content": "Thanks for the notebook! Just to confirm, \"kin0\" is non-triazine, \"share\" is triazine with shared BBs, and \"non-share\" is triazine core with non-shared BBs?"
+      }
+    ]
+  },
+  "518943": {
+    "title": "How about we share our best private LB results here? (current best: 0.347 from @Maciej Sypetkowski)",
+    "author": "Yifan Wu",
+    "post_date": "2024-07-09 00:52:23.598000",
+    "votes": 13,
+    "comment_count": 68,
+    "content": "This is really a fucking crazy shuffle in private LB. And we can check all of our private LB results now. My best private LB is from my customed pretrained LM using only SMILES. In public LB, it is only 0.391 but in private LB, it's 0.294!. (SHIT, I should trust my dream! Why not trust my own pretrained model!!! )",
+    "top_comments": [
+      {
+        "author": "Ogurtsov",
+        "date": "2024-07-09 07:26:21.470000",
+        "votes": 8,
+        "content": "All this scores mean nothing until we will see separate metrics for each of 9 parts averaged in total LB score. Just small random (!) variation in scores for less predictable (or almost unpredictable) non-triazine part can lead to diferences like 0.03 or larger in total scores."
+      },
+      {
+        "author": "hengck23",
+        "date": "2024-07-09 01:14:39.230000",
+        "votes": 8,
+        "content": "tx= transformer too (fa is flash attention)\n\ntransformer is the king … actually"
+      },
+      {
+        "author": "Maciej Sypetkowski",
+        "date": "2024-07-09 12:21:29.897000",
+        "votes": 5,
+        "content": "I have a model (not ensemble!) that got 0.347 on private and 0.352 on public. Basically it was a MLP on concatenation of Morgan fingerprints, MACCS and embeddings from a pretrained ChemBERT_chEMBL. It was also pretty bad on a local evaluation, especially on splits with unseen blocks (compared to my other models). That competition was so noisy…"
+      },
+      {
+        "author": "Mikhail Pershin",
+        "date": "2024-07-09 07:26:05.880000",
+        "votes": 5,
+        "content": "Had one model that scored 0.330 on private, though only 0.355 on public - so it wasn't selected as a final submission 🥲!"
+      },
+      {
+        "author": "Hideaki Ogasawara",
+        "date": "2024-07-09 03:18:37.743000",
+        "votes": 3,
+        "content": "I submitted a total of 65 entries. But after all, I got my best score of 0.275 (public score 0.403) when I just ran the shared code [BELKA 1DCNN Starter with all data](https://www.kaggle.com/code/ahmedelfazouan/belka-1dcnn-starter-with-all-data) using a different random seed. I’m left with mixed feelings."
+      },
+      {
+        "author": "hengck23",
+        "date": "2024-07-09 04:23:25.267000",
+        "votes": 2,
+        "content": "i think the host/kaggle have all the backend results. you can request the host/kaggle staff to reveal submiited score, not private scores; eg, just scores without names?"
+      },
+      {
+        "author": "Robert Hatch",
+        "date": "2024-07-09 00:59:41.023000",
+        "votes": 2,
+        "content": "0.261 was my best… it was my own 1dCNN before the 15 fold public notebook came out. And did no better than the 15fold 20 epoch public notebook! Crazy enough, I guess no one submitted the highest scoring public single model as is! Only eight people at 261 on the LB, the clearly best run of the clearly best model would've gotten in the 70s place (71-77 range) and silver."
+      },
+      {
+        "author": "Kaiser",
+        "date": "2024-07-09 06:38:59.943000",
+        "votes": 1,
+        "content": "0.309!\n\n\n\nI read some paper that described the 1DCNN method but the authors had removed the last dropout layer."
+      },
+      {
+        "author": "AC",
+        "date": "2024-07-09 04:07:05.080000",
+        "votes": 1,
+        "content": "My best 0.310 lol! \n\nMore details of the solution in here! [0.310 private lb](https://www.kaggle.com/competitions/leash-BELKA/discussion/518957)"
+      },
+      {
+        "author": "Elahi",
+        "date": "2024-07-09 02:33:34.627000",
+        "votes": 1,
+        "content": "Transformer:\n\nStep 1: pretrain - Masked input prediction on test data\n\nStep 2: Morgan Fingerprint prediction on test data\n\nStep 3: Single epoch on full train data"
+      }
+    ]
+  },
+  "523644": {
+    "title": "Full Answer Key",
+    "author": "Andrew D. Blevins",
+    "post_date": "2024-08-01 22:24:09.311000",
+    "votes": 8,
+    "comment_count": 7,
+    "content": "The full answer key by group is here, for those that want to see how they did on each category\n\n[https://www.kaggle.com/datasets/andrewdblevins/belka-solution-key](https://www.kaggle.com/datasets/andrewdblevins/belka-solution-key)",
+    "top_comments": [
+      {
+        "author": "AC",
+        "date": "2024-08-04 09:43:25.973000",
+        "votes": 1,
+        "content": "I ran a couple of experiments after the deadline, got a private highest over 0.312 which was better than my best 0.310 on private lb (in the competition timeframe) which I didn't select as the final submission. \n\nGot group wise results for the same :\n\nPrivate Score : 0.31236"
+      },
+      {
+        "author": "Swikwislkdjc",
+        "date": "2024-08-06 19:40:57.733000",
+        "votes": 0,
+        "content": "Thanks for providing the full answer key! Will you release the read counts for 3.6B on a public portal for your next step?\n\nTo facilitate deeper exploration, we’ll be releasing all of the replicates of sequencing read counts for all molecule/protein pairs surfaced in this competition - some 3.6B physical measurements - on a public portal in the upcoming months: https://polarishub.io/."
+      },
+      {
+        "author": "KirkDCO",
+        "date": "2024-08-02 14:23:20.020000",
+        "votes": 0,
+        "content": "Excellent!  Thank you for this and the entire competition, [@andrewdblevins](https://www.kaggle.com/andrewdblevins) .  It has been immensely rewarding and educational!!"
+      }
+    ]
+  }
+}

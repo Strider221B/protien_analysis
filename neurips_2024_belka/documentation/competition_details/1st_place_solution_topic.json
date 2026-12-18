@@ -1,0 +1,285 @@
+{
+  "topic": {
+    "id": 519020,
+    "title": "1st place solution [UPDATED]",
+    "authorName": "Victor Shlepov",
+    "commentCount": 39,
+    "votes": 86,
+    "postDate": "2024-07-09T11:04:51.178000"
+  },
+  "comments": [
+    {
+      "id": 2914580,
+      "authorName": "C R Suthikshn Kumar",
+      "votes": 2,
+      "postDate": "2024-07-10T03:54:50.357000",
+      "content": "<p>Congratulations on winning this competition. Thanks for sharing details of your approach. </p>"
+    },
+    {
+      "id": 2914468,
+      "authorName": "Jack Li",
+      "votes": 2,
+      "postDate": "2024-07-10T00:38:06.353000",
+      "content": "<p>Congratulations on winning the competition! Your innovative approach and persistence have paid off. Well done!</p>"
+    },
+    {
+      "id": 2913593,
+      "authorName": "Robert Hatch",
+      "votes": 2,
+      "postDate": "2024-07-09T15:08:59.210000",
+      "content": "<p>So you pretrained the model to predict ECFP first, and then with same inputs (smiles in both case) that took the pretrained final output layer as input to the transformer?</p>\n<p>Or something like that?</p>\n<p>Smart! As much randomness as there was, honestly something like that is what I would've expected to win, something that avoids just learning the character strings matched to \"good BBs\". </p>"
+    },
+    {
+      "id": 2913653,
+      "authorName": "Victor Shlepov",
+      "votes": 6,
+      "postDate": "2024-07-09T15:36:08.037000",
+      "content": "<p>Almost like that. I've pre-trained transformer on MLM/ECFP tasks (input - SMILES, outputs - SMILES and ECFP) and then just changed the head (dense layer with 3 units and sigmoid activation). </p>\n<p>Well, you never know, but pre-training on a larger task with low overfitting risks is usually my first move\u2026</p>"
+    },
+    {
+      "id": 2918029,
+      "authorName": "Frenio Redeker",
+      "votes": 1,
+      "postDate": "2024-07-12T01:00:39.283000",
+      "content": "<p>What a brilliant approach, congratulations on your win! Would you mind sharing how much data you used and how many epochs you spent on pre-training and post-training, respectively?</p>"
+    },
+    {
+      "id": 2930876,
+      "authorName": "Victor Shlepov",
+      "votes": 1,
+      "postDate": "2024-07-21T13:42:28.600000",
+      "content": "<p>Done :) Let me know if missed some of the questions, OK?</p>"
+    },
+    {
+      "id": 2931394,
+      "authorName": "Frenio Redeker",
+      "votes": 0,
+      "postDate": "2024-07-22T02:19:29.280000",
+      "content": "<p>Thank you! No further questions for now. Congratulations again!</p>"
+    },
+    {
+      "id": 2931387,
+      "authorName": "Francois Berenger",
+      "votes": 1,
+      "postDate": "2024-07-22T01:57:14.293000",
+      "content": "<p>I think the extracted tokens (and so your use of atomInSMILES) are correct. I know SMILES pretty well and I looked at your tokens dictionary.</p>"
+    },
+    {
+      "id": 2930971,
+      "authorName": "Luigi Brancati",
+      "votes": 1,
+      "postDate": "2024-07-21T14:56:06.050000",
+      "content": "<p>Quite informative post, congrats on the win!</p>"
+    },
+    {
+      "id": 2928252,
+      "authorName": "Rishit Jakharia",
+      "votes": 1,
+      "postDate": "2024-07-19T05:00:26.220000",
+      "content": "<p>Congratulations!</p>\n<p>And thank you, the post sure is insightful </p>"
+    },
+    {
+      "id": 2926996,
+      "authorName": "amulya_incorrigible",
+      "votes": 1,
+      "postDate": "2024-07-18T07:35:21.537000",
+      "content": "<p>Woww! Simple approach and yet powerful\u2026.can you share your notebook if possible?</p>"
+    },
+    {
+      "id": 2931010,
+      "authorName": "Victor Shlepov",
+      "votes": 0,
+      "postDate": "2024-07-21T15:25:53.887000",
+      "content": "<p>Sure, just published it</p>"
+    },
+    {
+      "id": 2919764,
+      "authorName": "Gitanshu Vaghasiya",
+      "votes": 1,
+      "postDate": "2024-07-13T07:27:30.923000",
+      "content": "<p>Congratulations!!! Great work!!!</p>"
+    },
+    {
+      "id": 2919433,
+      "authorName": "Kaavya Mahajan",
+      "votes": 1,
+      "postDate": "2024-07-12T21:16:46.620000",
+      "content": "<p>Congratulations on the win! Thank you for sharing the approach as well as the things that didn't work, it's truly informative.</p>"
+    },
+    {
+      "id": 2919397,
+      "authorName": "Vlad Vinogradov",
+      "votes": 1,
+      "postDate": "2024-07-12T20:37:53.230000",
+      "content": "<p>Congratulations on the winning solution! Please, link it as your team's solution using this instruction: <a href=\"https://www.kaggle.com/discussions/product-feedback/373153\" target=\"_blank\">https://www.kaggle.com/discussions/product-feedback/373153</a></p>"
+    },
+    {
+      "id": 2916777,
+      "authorName": "Francois Berenger",
+      "votes": 1,
+      "postDate": "2024-07-11T08:44:58.287000",
+      "content": "<p>Is there some code somewhere we can look at?</p>"
+    },
+    {
+      "id": 2916874,
+      "authorName": "Victor Shlepov",
+      "votes": 1,
+      "postDate": "2024-07-11T10:20:54.503000",
+      "content": "<p>Sure, I just need to recover it from Colab archives\u2026 Will do over the weekend\u2026</p>"
+    },
+    {
+      "id": 2931013,
+      "authorName": "Victor Shlepov",
+      "votes": 1,
+      "postDate": "2024-07-21T15:27:44.730000",
+      "content": "<p>Just shared.</p>"
+    },
+    {
+      "id": 2915611,
+      "authorName": "Andrius Bernatavicius",
+      "votes": 1,
+      "postDate": "2024-07-10T15:29:11.550000",
+      "content": "<p>Thanks for sharing this!</p>\n<p>I just wanted to know whether the key/value dimension that you used was per head or per attention layer?</p>"
+    },
+    {
+      "id": 2931014,
+      "authorName": "Victor Shlepov",
+      "votes": 1,
+      "postDate": "2024-07-21T15:29:09.953000",
+      "content": "<p>Hi! Just published the code, hope it addresses the question\u2026</p>"
+    },
+    {
+      "id": 2931452,
+      "authorName": "Francois Berenger",
+      "votes": 0,
+      "postDate": "2024-07-22T04:00:34.820000",
+      "content": "<p>What license is your code under?</p>"
+    },
+    {
+      "id": 2933317,
+      "authorName": "Victor Shlepov",
+      "votes": 1,
+      "postDate": "2024-07-23T15:57:39.623000",
+      "content": "<p>I don't know\u2026 I guess there's some general rules on Kaggle\u2026 Anyway, there's nothing really special about the code - not even close to \"Attention Is All You Need\" or \"ChemBERTa: Large-Scale Self-Supervised Pretraining for Molecular Property Prediction\" :)</p>"
+    },
+    {
+      "id": 2914627,
+      "authorName": "Aaron Ma",
+      "votes": 1,
+      "postDate": "2024-07-10T04:44:08.717000",
+      "content": "<p>Congrats on the win!</p>"
+    },
+    {
+      "id": 2914380,
+      "authorName": "qtx202",
+      "votes": 1,
+      "postDate": "2024-07-09T22:21:00.547000",
+      "content": "<p>Great job\uff01I learnt a lot</p>"
+    },
+    {
+      "id": 2913544,
+      "authorName": "kostopr4v",
+      "votes": 1,
+      "postDate": "2024-07-09T14:18:55.953000",
+      "content": "<p>Congratulations!!!</p>"
+    },
+    {
+      "id": 2913397,
+      "authorName": "William Zebrowski",
+      "votes": 1,
+      "postDate": "2024-07-09T13:08:10.303000",
+      "content": "<p>Great work! <a href=\"https://www.kaggle.com/victorshlepov\" target=\"_blank\">@victorshlepov</a> !! Just, wow.</p>"
+    },
+    {
+      "id": 2913277,
+      "authorName": "Antonina Dolgorukova",
+      "votes": 1,
+      "postDate": "2024-07-09T11:30:56.997000",
+      "content": "<p>WOw! thanks for sharing and congrats \ud83e\udd73! <br>\ninteresting approach :) could you please share some code?</p>\n<p>I also wonder what part of the test was most successfully predicted? (at least which one of shared, non-shared triazines, and non-triazines) <br>\n<a href=\"https://www.kaggle.com/competitions/leash-BELKA/discussion/518967\" target=\"_blank\">here</a> I have posted ours scores for non-triazines</p>"
+    },
+    {
+      "id": 2913287,
+      "authorName": "Victor Shlepov",
+      "votes": 2,
+      "postDate": "2024-07-09T11:38:16.583000",
+      "content": "<p>Sure, will do - as soon as I find it in the Colab archives\u2026 :)</p>"
+    },
+    {
+      "id": 2992794,
+      "authorName": "khaldi Abdeldjalil",
+      "votes": 0,
+      "postDate": "2024-09-19T04:46:10.933000",
+      "content": "<p>we still highly waiting \ud83e\udee0</p>"
+    },
+    {
+      "id": 2931016,
+      "authorName": "Victor Shlepov",
+      "votes": 1,
+      "postDate": "2024-07-21T15:31:21.240000",
+      "content": "<p>Frankly, I have not checked the model performance by segments yet. At the end of the day, I'm not a real data-scientist :)</p>"
+    },
+    {
+      "id": 2992793,
+      "authorName": "khaldi Abdeldjalil",
+      "votes": 0,
+      "postDate": "2024-09-19T04:44:51.130000",
+      "content": "<p>can we have a check to the winning notbook ? i'll appriciat it </p>"
+    },
+    {
+      "id": 2942176,
+      "authorName": "Akshhat Shethia",
+      "votes": 0,
+      "postDate": "2024-07-31T15:57:46.637000",
+      "content": "<p>Congratulations and thanks for sharing :)</p>"
+    },
+    {
+      "id": 2941267,
+      "authorName": "yoruoo",
+      "votes": 0,
+      "postDate": "2024-07-30T19:47:14.150000",
+      "content": "<p>Congratulations on winning this competition. Thanks for sharing your approach.</p>"
+    },
+    {
+      "id": 2937294,
+      "authorName": "Arjan Hada",
+      "votes": 0,
+      "postDate": "2024-07-26T23:07:09.620000",
+      "content": "<p>In the additional dataset, how did you decide on 1 and 0 for your labels (binding to sEH)? Did you process read_count somehow?</p>"
+    },
+    {
+      "id": 2938238,
+      "authorName": "Victor Shlepov",
+      "votes": 1,
+      "postDate": "2024-07-27T21:27:21.880000",
+      "content": "<p>Just any read_count above zero\u2026</p>"
+    },
+    {
+      "id": 2937292,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2024-07-26T23:06:04.137000",
+      "content": ""
+    },
+    {
+      "id": 2914635,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2024-07-10T04:59:08.170000",
+      "content": ""
+    },
+    {
+      "id": 2914112,
+      "authorName": "Gcdelgado",
+      "votes": 1,
+      "postDate": "2024-07-09T18:22:51.077000",
+      "content": "<p>Nice! Awesome job, thanks for sharing!</p>"
+    },
+    {
+      "id": 2932523,
+      "authorName": "rhubain mageswaran",
+      "votes": 0,
+      "postDate": "2024-07-23T04:42:23.580000",
+      "content": "<p>Congratulations!, thanks for sharing :)</p>"
+    }
+  ]
+}

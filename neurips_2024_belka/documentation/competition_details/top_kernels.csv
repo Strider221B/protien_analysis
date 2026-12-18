@@ -1,0 +1,51 @@
+ref,title,author,lastRunTime,totalVotes
+andrewdblevins/leash-tutorial-ecfps-and-random-forest,Leash Tutorial - ECFPs and Random Forest,Andrew D. Blevins,2024-04-04 19:47:24.747000,947
+ahmedelfazouan/belka-1dcnn-starter-with-all-data,BELKA 1DCNN Starter with all data,Ahmed El Fazouani,2024-05-01 20:42:42.093000,582
+yongsukprasertsuk/leash-bio-ensemble-0-601,Leash Bio - Ensemble [0.601],Yongsuk Prasertsuk,2024-06-12 07:50:16.643000,388
+cuboorandell/ensemble-pb-0-601,Ensemble pb 0.601+,LI Xiangjian,2024-05-11 07:39:46.247000,339
+andrey67/leash-bio-blender-0-440,Leash Bio - Blender 0.440+,Andrey,2024-06-27 07:33:30.243000,335
+hugowjd/belka-1dcnn-with-all-data-15-folds-20-epoch,BELKA 1DCNN with all data | 15 Folds | 20 Epoch,Jiadi Wang,2024-06-29 23:40:30.317000,296
+horikitasaku/0-589-tokenize-in-terms-of-chemical-principles,[0.589]Tokenize in terms of chemical principles,Horikita Saku,2024-05-10 11:50:07.303000,287
+tetsuya3510/leash-bio-chemberta-baseline,Leash Bio: ChemBERTa baseline,tetsuya,2024-04-23 07:43:50.907000,282
+hengck23/lb0-602-graph-nn-example,[lb0.602]Graph NN example,hengck23,2024-05-12 05:09:18.300000,230
+motono0223/leash-bio-automl-baseline,Leash Bio: AutoML Baseline,motono0223,2024-05-02 00:43:01.890000,220
+ricopue/leashbio-xgb-ecfp-10m-sample-rows,LeashBio-xgb-ecfp-10M Sample Rows,Ricardo Colomer,2024-05-31 06:05:56.680000,211
+saberghaderi/leash-bio-4149,Leash Bio 4149 - 🚀,Saber,2024-06-01 06:00:29.403000,192
+triblex/belka-blender,BELKA-Blender,Mahmoud Abdulhamid,2024-05-05 20:48:37.920000,190
+sdlee94/belka-molecule-representations-for-ml-tutorial,BELKA: Molecule Representations for ML Tutorial,Stephen Lee,2024-04-19 19:34:38.457000,189
+shlomoron/belka-shrinking-the-dataset,BELKA: Shrinking the dataset,greySnow,2024-04-06 07:08:36.937000,185
+hengck23/lb0-428-single-fold-transformer,lb0.428-single-fold-transformer,hengck23,2024-06-07 05:06:53.013000,144
+yyyu54/pytorch-version-belka-1dcnn-starter-with-all-data,[PyTorch Version]BELKA 1DCNN Starter with all data,Steven_Y,2024-05-16 03:16:01.817000,143
+mpwolke/belka-pysmiles-duckdb,BELKA - PySmiles. DuckDB,Marília Prata,2024-04-08 21:24:54.283000,138
+agastyapulapaka/leash-tutorial-molecular-graphs-and-gnns,Leash Tutorial - Molecular Graphs and GNNs,Agastya Pulapaka,2024-04-04 17:05:42.937000,123
+pjbhaumik/0-453-leash-bio-predict-new-medicines-with-belka,0.453:Leash Bio - Predict New Medicines with BELKA,"Purnajyoti ""Joe"" Bhaumik",2024-04-19 17:40:51.927000,122
+ravi20076/belka2024-blender,Belka2024|Blender,Ravi Ramakrishnan,2024-04-08 09:16:26.067000,121
+beckpro/lightgbm-fold-voting-baseline-lb-0-408,🦯[LightGBM Fold + Voting] Baseline - LB 0.408 ,Simon Beck,2024-04-05 06:41:02.357000,119
+shlomoron/belka-shrunken-train-set-loading,BELKA: Shrunken train set loading,greySnow,2024-04-06 18:37:27.320000,116
+mehrankazeminia/p-6-6-belka-competition-submission-knn,P [6/6]⚕️BELKA - Competition Submission [KNN],Mehran Kazeminia,2024-04-24 16:23:50.777000,107
+chemdatafarmer/scaffold-exploration,Scaffold Exploration,chemdatafarmer,2024-04-12 12:21:04.563000,106
+kishanvavdara/leash-bio-blender, Leash Bio - Blender,Kishan Vavdara,2024-05-04 18:45:17.023000,100
+nextnlp/belkatrain,BELKAtrain,Mingyue Zhao,2024-07-02 08:46:44.497000,91
+mehrankazeminia/5-belka-submission-autogluon-frag1-2-3,[5]⚕️BELKA - Submission⚕️AutoGluon [Frag1-2-3],Mehran Kazeminia,2024-05-01 18:15:20.310000,89
+gallo33henrique/model-ml-xgboost-90-new-medicines-belka,Model ML XGBoost 90% New Medicines BELKA,Rafael Gallo,2024-06-02 19:04:53.230000,86
+junkoda/unknowns-in-public-test-set,Unknowns in public test set,🐢 Jun Koda,2024-05-17 01:25:59.633000,84
+humaperveen/belka2024-blender,Belka2024|Blender,Huma Perveen,2024-04-23 22:35:58.960000,80
+jeffersusus/leash-bio-4149-f9adc6,Leash Bio 4149 - 🚀 f9adc6,Pwc,2024-06-02 10:15:44.937000,79
+yujansaya/chemensemble-molecular-binding-with-ensemble,ChemEnsemble: Molecular Binding with Ensemble,Zhansaya Yussupova,2024-04-22 19:01:15.117000,78
+thedrcat/belka-split-cv-like-the-host,BELKA - split CV like the host,Darek Kłeczek,2024-04-25 21:41:26.237000,77
+mehrankazeminia/p-6-6-belka-competition-submission-lgbm,P [6/6]⚕️BELKA - Competition Submission [LGBM],Mehran Kazeminia,2024-04-24 16:27:59.513000,74
+antoninadolgorukova/belka-reading-and-quick-stats,BELKA: reading and quick stats,Antonina Dolgorukova,2024-05-24 11:10:54.927000,74
+victorshlepov/belka2024-1stplacesolution,Belka2024|1stPlaceSolution,Victor Shlepov,2024-07-21 15:20:58.417000,73
+konstantinboyko/belka-1dcnn-starter-with-all-data,BELKA 1DCNN Starter with all data,AI-Cat,2024-06-07 20:21:54.247000,71
+antoninadolgorukova/belka-feature-engineering,BELKA: Feature engineering,Antonina Dolgorukova,2024-04-09 16:11:00.817000,70
+bunny11/leash-bio-belka,🚀🌟Leash Bio BELKA🌟🚀,GurpreetSingh,2024-04-07 17:23:35.977000,67
+gallo33henrique/belka-llm-bio-chemberta-new-medicines,BELKA | LLM BiO ChemBERTa New Medicines ,Rafael Gallo,2024-04-25 17:56:43.107000,60
+frenio/leashbio-belka-smiles-vs-ais,LeashBio BELKA – SMILES vs. AIS,Frenio Redeker,2024-06-14 18:30:47.650000,59
+seshurajup/eda-smiles,🔍📈📊🧬 EDA SMILES 🧬📊📈🔍,SeshuRaju 🧘‍♂️,2024-04-07 16:13:54.070000,58
+ravi20076/belka2024-baseline-submission,Belka2024|Baseline|Submission,Ravi Ramakrishnan,2024-04-06 19:52:02.990000,56
+towardsentropy/fingerprint-tips-and-tricks,Fingerprint Tips and Tricks,Karl Heyer,2024-05-31 21:35:51.317000,55
+hengck23/conforge-open-source-conformer-generator,CONFORGE: open-source conformer generator,hengck23,2024-05-21 02:39:13.493000,54
+nikolenkosergei/leash-tutorial-ecfps-and-xgboost,Leash Tutorial - ECFPs and XGBoost,Nikolenko_Sergei,2024-04-06 16:27:01.100000,54
+ravi20076/belka2024-baseline-training,Belka2024|Baseline|Training,Ravi Ramakrishnan,2024-04-06 20:14:56.767000,53
+ibkya12/map-0-98-leashmp-competition,[🔥 mAP: 0.98 🔥] LeashMP Competition,İbrahim KAYA,2024-05-31 23:10:56.907000,50
+chemdatafarmer/cheminformatics-transformations,Cheminformatics Transformations,chemdatafarmer,2024-04-26 00:57:16.130000,49
