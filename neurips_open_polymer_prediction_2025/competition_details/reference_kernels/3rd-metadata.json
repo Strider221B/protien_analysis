@@ -1,0 +1,37 @@
+{
+  "id": "fresnellll/lgbm-xgb-feature-with-bert",
+  "id_no": 87505435,
+  "title": "lgbm+xgb+feature_with_bert",
+  "code_file": "lgbm-xgb-feature-with-bert.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "",
+    "",
+    "",
+    "",
+    "fresnellll/numpy-1-26-4",
+    "fresnellll/pandarallel-1-6-5",
+    "fresnellll/polymer-extra-packages",
+    "senkin13/rdkit-2025-3-3-cp311",
+    "fresnellll/sklearn-1-4-2-patch"
+  ],
+  "kernel_sources": [
+    "fresnellll/gnn-online"
+  ],
+  "competition_sources": [
+    "neurips-open-polymer-prediction-2025"
+  ],
+  "model_sources": [
+    "seowoohyeon/bert_smile/PyTorch/default/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:320043e14c68293f1c946585b9257123385205a58af4b94b17d31868cae4e868",
+  "machine_shape": "Gpu"
+}

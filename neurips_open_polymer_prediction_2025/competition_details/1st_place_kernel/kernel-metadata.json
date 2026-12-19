@@ -1,0 +1,42 @@
+{
+  "id": "jsday96/polymers-tabular-bert-unimol",
+  "id_no": 92029234,
+  "title": "Polymers | Tabular + BERT + UniMol",
+  "code_file": "polymers-tabular-bert-unimol.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "jsday96/2-stage-polymer-bert",
+    "jsday96/chemberta-baseline-models",
+    "jsday96/d-mpnn-models",
+    "jsday96/polybert",
+    "jsday96/polymer-extra-train",
+    "jsday96/polymer-feature-prediction-models",
+    "senkin13/rdkit-2025-3-3-cp311",
+    "defdet/smiles-deberta77m-tokenizer",
+    "jsday96/tabular-polymer-models",
+    "jsday96/uni-mol-2-models",
+    "jsday96/unimol-foundation-models"
+  ],
+  "kernel_sources": [
+    "",
+    "packagemanager/pm-92029234-at-09-15-2025-12-16-40"
+  ],
+  "competition_sources": [
+    "neurips-open-polymer-prediction-2025"
+  ],
+  "model_sources": [
+    "thevixhal/chemberta-77m-mtr/PyTorch/default/1",
+    "jsday96/codebert-base/Transformers/default/1",
+    "answer-ai/modernbert/PyTorch/base/2"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:320043e14c68293f1c946585b9257123385205a58af4b94b17d31868cae4e868",
+  "machine_shape": "NvidiaTeslaT4"
+}

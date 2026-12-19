@@ -1,0 +1,51 @@
+ref,title,author,lastRunTime,totalVotes
+alexliu99/neurips-2025-open-polymer-challenge-tutorial,NeurIPS 2025 Open Polymer Challenge Tutorial,Alex Liu,2025-06-13 02:06:33.977000,995
+dmitryuarov/neurips-baseline-external-data,NeurIPS | Baseline + External data,Dmitry Uarov,2025-06-30 14:42:52.733000,434
+richolson/smiles-rdkit-lgbm-ftw,SMILES->RDKIT->LGBM->FTW  🧪⚡🚀,Rich Olson,2025-06-24 06:11:38.490000,368
+alejandrolopezrincon/extra-data-with-fs-starting-point,Extra Data with FS (Starting Point),Alejandro Lopez-Rincon,2025-08-01 20:08:00.263000,340
+mtinti/neurips-preparedataset-predict,NeurIPS_PrepareDataset_predict,MT,2025-07-08 20:57:07.170000,328
+mtinti/neurips-autogluon-predict2,NeurIPS_AutoGluon_predict2,MT,2025-07-03 19:40:17.240000,276
+adamlogman/neurips-ensemble-xgb-extratrees, NeurIPS |Ensemble XGB+ExtraTrees,Adam Logman,2025-09-16 11:59:55.807000,255
+digantabhattacharya/neurips25-opp-rdkit-xgb-baseline-model,NeurIPS25(OPP): RDKit+XGB [Baseline Model],Diganta,2025-06-22 14:13:13.233000,240
+yusuketogashi/lb-0-66-no-datasets-no-problem,🏆LB 0.66 No Datasets? No Problem,Yusuke Togashi,2025-08-31 07:37:20.517000,229
+senkin13/baseline-rdkit-descriptors-features,Baseline - RDKit descriptors features,senkin13,2025-06-17 14:15:36.567000,220
+pankajiitr/neurips-gnn-xgb-ensemble,🏆NeurIPS GNN XGB Ensemble,Pankaj Gupta,2025-09-12 13:00:54.800000,205
+seowoohyeon/neurips-lgbm-xgb-feature,NeurIPS_lgbm+xgb+feature,seowoohyeon,2025-07-10 04:01:45.073000,200
+roxhap/copinggg,Copinggg,Vasu Verma,2025-09-09 19:20:00.520000,187
+wliilamsam/ensmble-of-tree-and-bert,ensmble of TREE and BERT,sam_the_rice_cake,2025-08-12 15:02:38.193000,180
+adamlogman/neurips-rdkit-multi-models, NeurIPS|RDKIT|Multi Models,Adam Logman,2025-07-07 10:33:14.907000,168
+yutongzhang20080108/ensemble-of-extratree-with-different-seeds,Ensemble of ExtraTree with different seeds,Aaron Zhang,2025-07-16 01:38:37.800000,153
+adamlogman/neurips-just-extertrees,NeurIPS | Just ExterTrees,Adam Logman,2025-07-28 16:36:35.593000,148
+fxlcee/lb0-065-xgb-5-fold,LB0.065|XGB-5 Fold,LIH.YUN,2025-08-14 18:07:28.697000,141
+zhukovoleksiy/neurips-preprocessing-hypertuning-pipeline,🔥 NeurIPS Preprocessing + Hypertuning Pipeline,Oleksii Zhukov,2025-12-06 03:22:29.947000,134
+hengck23/extend-public-extratrees-to-ensmble,extend public ExtraTrees to ensmble,hengck23,2025-07-18 13:10:24.003000,134
+defdet/polymer-bert-inference,Polymer Bert inference,ImperfectKitto,2025-06-30 15:10:11.850000,132
+zipy42/neurips-test0623,NeurIPS：test0623,ZIP Yang,2025-06-23 14:12:47.483000,122
+konstantinboyko/opp-2025-04-03,opp-2025-04-03,AI-Cat,2025-07-12 14:21:05.557000,119
+antonoof/silver-medal,🔥 silver medal,Antonoof,2025-09-15 17:56:14.847000,118
+samithsachidanandan/neurips-rdkit-multi-models-lb-0-033, NeurIPS|RDKIT|Multi Models | LB: 0.033,Samith Chimminiyan,2025-08-06 06:29:09.557000,114
+chikonzeroselemani/neurips-rdkit-starterguide,NeurIPS|RDKIT|StarterGuide,CHIKONZERO SELEMANi,2025-12-28 23:34:19.550000,113
+jade290395/neurips-simple-baseline-with-lightgbm,NeurIPS - Simple Baseline with LightGBM,jade290395,2025-08-24 07:04:24.600000,105
+mpwolke/eco-friendly-biopolymers,Eco-Friendly BioPolymers,Marília Prata,2025-06-17 01:01:05.487000,105
+adamlogman/neurips-xgb-trees,NeurIPS | XGB&Trees,Adam Logman,2025-09-12 14:21:35.533000,97
+tasmim/neuralps-xtra-data-augment-multimodels,NeuralPS| Xtra data+Augment+Multimodels,Tasmim,2025-08-12 21:42:18.480000,94
+akihiroorita/catboost-rdkit-lb-0-035,CatBoost|RDKIT|LB:0.035,NeckBeard,2025-07-25 14:16:14.097000,85
+abdulrahmanqaten/neurips-gnns-solve-deep-learning,NeurIPS GNNs Solve |Deep Learning|,Abdulrahman Qaten,2025-06-21 04:29:32.607000,85
+michaelrowen/opp2025-chemberta-pre-trained-base,[OPP2025] ChemBERTa pre-trained base,Michael Yu,2025-06-20 06:24:15.920000,83
+xunden/neurlps-xgboost-lightgbm-catboost,NeurlPS|XGBoost&LightGBM&CatBoost,Xunden,2025-08-03 15:52:27.467000,78
+andreasbis/neurips-opp2025-a-ensemble-0-068-lb,NeurIPS - OPP2025 [A] | Ensemble [0.068 LB],Andreas Bisiadis,2025-07-08 17:10:37.607000,74
+mos3santos/neurips-third-solve,NeurIPS Third Solve,Márcio Santos,2025-09-06 18:52:18.117000,74
+riteshkumbhare11/0-032-lb-score,0.032 LB SCORE,Ritesh Kumbhare,2025-08-05 17:15:04.033000,71
+yogeshbawankar/multi-seed-ensemble-of-gbdts-and-a-neural-network,Multi-Seed Ensemble of GBDTs and a Neural Network,Yogesh Bawankar,2025-08-31 07:14:38.133000,68
+defdet/polymer-bert-train,Polymer Bert train,ImperfectKitto,2025-08-11 08:27:58.797000,68
+shivamsinghml/neurips-competition-my-input,NeurIPS competition my input,Shivam Singh,2025-09-05 21:52:05.413000,67
+eachliu/neurips-xgboost-beasline,NeurIPS: XGBoost-beasline,Each Liu,2025-09-16 17:02:22.267000,66
+mtinti/rapids-smiles,RAPIDS SMILES,MT,2025-07-16 10:44:37.527000,66
+nakanishiwataru/pb-0-088-lb-0-067-2gpu-chemberta-train,"[PB:0.088, LB:0.067] 2GPU ChemBERTa train",Nakanishi Wataru,2025-09-04 16:45:09.690000,65
+adamlogman/baseline-for-beginners,Baseline_For_Beginners,Adam Logman,2025-07-10 12:48:55.457000,64
+swandipsingha/neurips-eda-that-you-need,"NeurIPS | EDA ,That you need",Swandip Singha,2025-07-05 10:49:32.773000,63
+seowoohyeon/i-found-tg-ffv-error,"I Found Tg, FFV, error",seowoohyeon,2025-08-03 01:41:47.587000,62
+imnaho/build-a-model-using-lgbm,build a model using LGBM,ImNaho,2025-08-19 06:38:57.680000,62
+nakanishiwataru/pb-0-091-lb-0-069-tabpfnregressor,"[PB:0.091, LB:0.069] TabPFNRegressor",Nakanishi Wataru,2025-09-06 14:42:48.200000,58
+abdulrahmanqaten/neurips-opp-third-solve,NeurIPS - OPP - Third Solve,Abdulrahman Qaten,2025-06-20 08:22:09.497000,57
+ellie2811/catboost-lightgbm-neurips-simple-baseline,CatBoost + LightGBM - NeurIPS - Simple Baseline,ellie_2811,2025-08-26 08:50:39.147000,56

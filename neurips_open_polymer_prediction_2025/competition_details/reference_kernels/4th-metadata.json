@@ -1,0 +1,28 @@
+{
+  "id": "felipeporcher/4th-solution-refactor",
+  "id_no": 93292810,
+  "title": "4th Solution refactor",
+  "code_file": "4th-solution-refactor.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "tasmim/external-polymer-data",
+    "dmitryuarov/smiles-extra-data",
+    "minatoyukinaxlisa/tc-smiles",
+    "akihiroorita/tg-of-polymer-dataset"
+  ],
+  "kernel_sources": [
+    "dmitryuarov/rdkit-2025-3-3"
+  ],
+  "competition_sources": [
+    "neurips-open-polymer-prediction-2025"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:20d75b6c2a67c98a3a9f199ea97d51168548b4eb54898f30849e11d68ee06ea1",
+  "machine_shape": "None"
+}

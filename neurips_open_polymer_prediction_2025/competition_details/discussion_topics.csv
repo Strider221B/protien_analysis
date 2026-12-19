@@ -1,0 +1,22 @@
+id,title,authorName,commentCount,votes,postDate
+609070,"Next Steps on Report, Data, and Pipeline",alexliu99,24,-36,2025-09-23 16:04:49.820000
+608103,Results of the Private Data Investigation,alexliu99,70,-87,2025-09-17 19:04:39.617000
+608289,Further Clarification on the Distribution Shift,alexliu99,39,-49,2025-09-18 21:27:06.448000
+608108,Top Student Group Prize,elizabethpark,1,-51,2025-09-17 19:50:34.016000
+608105,Recap of Competition - Congratulations to the Winners!,elizabethpark,0,-65,2025-09-17 19:40:13.317000
+584948,Welcome to NeurIPS 2025 Open Polymer Prediction,alexliu99,36,21,2025-06-17 01:42:40.648000
+584928,Get started here,macruzbar,5,1,2025-06-16 22:02:58.269000
+584943,This Competition Has an Official Discord Channel,addisonhoward,0,-5,2025-06-17 00:45:58.797000
+607947,1st Place Solution,jsday96,17,116,2025-09-17 05:05:05.770000
+734755,Late-submission replication: the Tg distribution shift was worth 4x my entire 6-round modeling grind (0.0961 -> 0.0726),wukerui1006,0,0,2026-08-12 15:54:35.628000
+613964,22nd Place Solution,lzhangucb,0,0,2025-10-31 04:45:35.003000
+607919,"Feature selection, Random Forest, and things I should have done better",austinnicholas,7,18,2025-09-16 22:42:57.117000
+608303,4th Place Solution — LightGBM with SMILES-Derived Features,felipeporcher,4,1,2025-09-19 01:31:20.137000
+608069,8th Place Solution | No Tg Post Processing,dmitryuarov,10,37,2025-09-17 15:35:40.773000
+608096,A Hybrid Physics–Machine Learning Framework for Polymer Property Prediction,serkanpaker,4,10,2025-09-17 18:28:50.593000
+607881,[RFC] MLP Pipeline with Target Transformation,angantyr,1,2,2025-09-17 13:14:43.773000
+609795,Fine-Tuning of TransPolymer for Polymer Property Prediction,fjvillafuerte125,0,0,2025-09-30 03:18:59.657000
+607998,16 Public 61 Private LB Solution | Silver Medal Solution,omkarnanekarairam,2,6,2025-09-17 11:37:04.163000
+609554,4th Place Solution,felipeporcher,4,-3,2025-09-27 20:02:35.193000
+608519,Iterative Pseudo-Labeling with Multi-Architecture Ensemble LB 0.09 (0.067),alhasanabdellatif123,4,6,2025-09-20 14:28:45.240000
+Next Page Token = 2

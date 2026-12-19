@@ -1,0 +1,33 @@
+{
+  "id": "ezberch/open-polymer-prediction-2025-2nd-place",
+  "id_no": 89764258,
+  "title": "Open Polymer Prediction 2025 \u2014 2nd Place",
+  "code_file": "open-polymer-prediction-2025-2nd-place.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "",
+    "tasmim/external-polymer-data",
+    "adamlogman/modred-dataset",
+    "defdet/private-smile-bert-models",
+    "senkin13/rdkit-2025-3-3-cp311",
+    "dmitryuarov/smiles-extra-data",
+    "defdet/smiles-bert-models",
+    "defdet/smiles-deberta77m-tokenizer",
+    "minatoyukinaxlisa/tc-smiles"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "neurips-open-polymer-prediction-2025"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:5de7f3337f4166df89b2d68f886fb08b30c4260df90e55e6587be5fd7648cf3f",
+  "machine_shape": "Gpu"
+}

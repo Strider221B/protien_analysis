@@ -1,0 +1,641 @@
+{
+  "584948": {
+    "title": "Welcome to NeurIPS 2025 Open Polymer Prediction",
+    "author": "Alex Liu",
+    "post_date": "2025-06-17 01:42:40.648000",
+    "votes": 21,
+    "comment_count": 36,
+    "content": "Hello, everyone,\n\nWe (ML & polymer researchers from the University of Notre Dame and the University of Wisconsin–Madison) are excited to present this challenge to you. Machine learning (ML) techniques such as sequence-to-sequence models and graph neural networks have transformed many fields, including chat services and recommender systems. These advances are now moving into the sciences, where even experts may find the complexity difficult to manage.\n\nDedicated ML models for polymer discovery have received less attention because high-quality open-source polymer data are rare. Unlike images or text, annotating polymers requires specialized expertise. That work is more expensive and takes more time. Thanks to the efforts of polymer scientists on our team, we have annotated polymers along multiple dimensions using molecular dynamics. Based on these data, we are launching this challenge with open datasets and tasks that reflect real-world applications. We hope it will inspire new work on ML models for polymers.\n\nWe have prepared the following resources to help you get started:\n\n- Tutorial:\n\n[Neurips 2025 Open Polymer Challenge Tutorial](https://www.kaggle.com/code/alexliu99/neurips-2025-open-polymer-challenge-tutorial)\n\n- Python library for molecular property prediction, representation learning, and generation:\n\n[GitHub Page](https://github.com/liugangcode/torch-molecule). It could be used via pip install torch-molecule.\n\n\nOpen Problem and Research Ideas\nModeling polymers presents several challenges. We have listed some ideas and open problems based on our previous work. We hope they can serve as good starting points for you to dive deeper into this challenge.\n\n- Data perspective. Annotating polymer properties is time-consuming, resulting in small datasets with imbalanced label and task distributions. Can we effectively address these issues using data augmentation [1], pseudo-labeling [2], or data generation [5,6]? Polymer materials often must meet multiple constraints at once, which leads to a multi-task learning problem. How can we model the relationships among these tasks?\n\n- Model perspective. One polymer can have multiple sequence representations (e.g., SMILES) with different atom orders. Would a sequence model be sensitive to the atom order in these strings? Modeling polymers as graphs is permutation-invariant. Graph neural networks can leverage the inductive bias of molecular graphs and treat polymerization points as special nodes. Different from small molecules, there are many inductive biases from the polymerization process [3,4]—including chain architecture, monomer stoichiometry, degree of polymerization, and three-dimensional structure. Could we use them for improved performance? \n\n- Learning perspective. Building polymer ML models with limited label supervision may benefit from transfer learning between small molecules and polymers. Polymer datasets often show dataset shifts (for example, varying atom counts) and task shifts (for example, diverse property types) compared to small molecules. Can we use shared chemical knowledge—such as rules for chemical validity—to improve polymer property prediction? Advances in cross-domain transfer learning offer additional potential for model development [5].\n\n\nThere is much more to explore. We are excited to share this problem with the Kaggle community and look forward to learning from your new ideas.\n\nThis competition will also be hosted at NeurIPS 2025. We will post updates on [the competition site](https://open-polymer-challenge.github.io/). You can check it for the latest information.\n\nLast but not least, we hope you enjoy the competition. We cannot wait to see your models. We strongly encourage you to open-source your code and solutions so that the entire community—including the ML and polymer science fields—can learn from your work.\n\n— On behalf of all organizers,\n\nThe NeurIPS 2025 Open Polymer Challenge Team\n\n---\n\nReferences\n\n[1] [Graph Rationalization with Environment-based Augmentations](https://dl.acm.org/doi/10.1145/3534678.3539347). KDD 2022.\n\n[2] [Semi-Supervised Graph Imbalanced Regression](https://dl.acm.org/doi/10.1145/3580305.3599497). KDD 2023.\n\n[3] [Learning Repetition-Invariant Representations for Polymer Informatics](https://arxiv.org/abs/2505.10726).\n\n[4] [A Graph Representation of Molecular Ensembles for Polymer Property Prediction](https://pubs.rsc.org/en/content/articlelanding/2022/sc/d2sc02839e). Chemical Science 2022.\n\n[5] [Data-Centric Learning from Unlabeled Graphs with Diffusion Model](https://arxiv.org/abs/2303.10108). NeurIPS 2023.\n\n[6] [Graph Diffusion Transformers for Multi-Conditional Molecular Generation](https://openreview.net/forum?id=cfrDLD1wfO&referrer=%5Bthe%20profile%20of%20Meng%20Jiang%5D(%2Fprofile%3Fid%3D~Meng_Jiang3). NeurIPS 2024.",
+    "top_comments": [
+      {
+        "author": "Aleksey Trepetsky",
+        "date": "2025-06-17 08:54:57.187000",
+        "votes": 10,
+        "content": "Hello [@alexliu99](https://www.kaggle.com/alexliu99)!\n\nCould you please provide more details about the molecular dynamics (MD) simulations used to generate the data? Specifically, I’m interested in the software, force field, integrator, time step, ensemble type, temperatures, cooling rate for Tg, chain length, whether polydispersity was considered, and other relevant parameters.\n\nWould it be possible for you to share the code or parameter files used for these simulations?"
+      },
+      {
+        "author": "The Swimmer",
+        "date": "2025-09-11 14:52:34.973000",
+        "votes": 1,
+        "content": "Hi all, I know it's quite late now to say something about this - but I will anyway. \n\nI did some research on the properties of polymers online, and I found that the common Fractional Free Volume (FFV) of polymers is 10-25%. Also, the sources I consulted said that it was rare for a polymer to have a FFV close to 35%. \n\nThe problem with this is that the data we were given mostly had FFV data points that were MOSTLY above the 10-25% threshold. (I looked through the comp data and for train.csv the FFV values were usually >0.3, or >30%)\n\nWas there some issue with the data we were given, or am I missing something? If I'm right, this could also be a reason for the leaderboard having such low scores."
+      },
+      {
+        "author": "光辉的赛罗",
+        "date": "2025-07-03 11:33:12.220000",
+        "votes": -2,
+        "content": "HELP HELP HILP"
+      },
+      {
+        "author": "Burhanuddin008",
+        "date": "2025-07-16 06:40:41.157000",
+        "votes": 0,
+        "content": "If molecular dynamic simulation can predict the required properties why us Machine learning ?"
+      },
+      {
+        "author": "Dhamodharan R",
+        "date": "2025-07-15 07:51:21.677000",
+        "votes": 0,
+        "content": "Pls help me to resolve this.\n\nI tried to submit the notebook, after 20minits it shows \"Notebook Threw Exception\". I don't know the reason for exception is there any way to see the exception or how to solve this issue. I used the submission.csv format even all the data types are same. The row and column order are also same. Also the notebook is successful while saving versions without internet."
+      },
+      {
+        "author": "k u",
+        "date": "2025-06-20 17:12:46.213000",
+        "votes": 0,
+        "content": "Within the context of \"Top Student Group: $5,000 to the highest performing student team. A team would be considered a student team if majority members (e.g. at least 3 out of a 5 member team) are students enrolled in a high school or university degree. In the case of an even number of members, half of them must be students.\" What would qualify as a student enrolled in a high school or university degree? Would someone who is pursuing a Graduate Education fall under this category of competitors? How is this status verified?"
+      },
+      {
+        "author": "DonMD",
+        "date": "2025-06-19 11:39:54.113000",
+        "votes": 0,
+        "content": "Hi, my notebook runs successfully and creates submission.csv file under the working directory. Now, when I submit the notebook (with internet disabled), it fails. Any fix? Thanks"
+      },
+      {
+        "author": "Aarya Talgaonkar",
+        "date": "2025-06-19 05:45:10.107000",
+        "votes": 0,
+        "content": "Are we allowed to use rdkit ?"
+      },
+      {
+        "author": "Khalid Ali",
+        "date": "2025-06-17 19:56:43.413000",
+        "votes": 0,
+        "content": "I just want to know whether we should use the same dataset that the Kaggle team has provided, or if we can get one dataset from different resources. Please let me know as soon as possible"
+      },
+      {
+        "author": "gowtham-dd",
+        "date": "2025-06-17 15:10:50.330000",
+        "votes": 0,
+        "content": "No possibility of uploading a file instead of notebook ?"
+      }
+    ]
+  },
+  "585178": {
+    "title": "Addtional dataset for target 'Tg' and 'Tc'",
+    "author": "Natsume",
+    "post_date": "2025-06-18 14:04:57.747000",
+    "votes": 24,
+    "comment_count": 23,
+    "content": "Tg🚫: Confirmed as unusable.\n\nTc:[https://www.kaggle.com/datasets/minatoyukinaxlisa/tc-smiles](https://www.kaggle.com/datasets/minatoyukinaxlisa/tc-smiles) \n\n⚠️Please note: Whether the additional dataset can still be used is being determined. Once it is determined that it cannot be used, I will delete the dataset",
+    "top_comments": [
+      {
+        "author": "rmse_inf",
+        "date": "2025-06-20 16:15:49.700000",
+        "votes": 2,
+        "content": "Be careful there is a slight difference between train and extra data."
+      },
+      {
+        "author": "Rich Olson",
+        "date": "2025-06-19 23:25:42.997000",
+        "votes": 2,
+        "content": "I just added this data to my public notebook.\n\nSignificant improvements for both Tg and Tc / jump on LB.\n\nHighly recommend folks give it a try…"
+      },
+      {
+        "author": "Spiritmilk",
+        "date": "2025-06-18 14:49:01.530000",
+        "votes": 1,
+        "content": "May I ask the source of the data? There is  a similar dataset [here](https://github.com/Jiaxin-Xu/POINT2/blob/main/data/labeled/polyinfo/Tg_SMILES_class_pid_polyinfo_median.csv), but it appears to have some differences."
+      },
+      {
+        "author": "PC Jimmmy",
+        "date": "2025-06-24 15:38:35.207000",
+        "votes": 0,
+        "content": "[Natsume](https://www.kaggle.com/minatoyukinaxlisa)\n\nI understand from other posts that issues exist regarding use of this data.  \n\nCan you share what made the Tg dataset not useable?"
+      },
+      {
+        "author": "Félix Truong",
+        "date": "2025-06-22 05:27:19.550000",
+        "votes": 0,
+        "content": "Thanks you for providing the two datasets. [https://www.kaggle.com/datasets/minatoyukinaxlisa/smiles-tg](https://www.kaggle.com/datasets/minatoyukinaxlisa/smiles-tg) came from this [https://github.com/Jiaxin-Xu/POINT2/blob/main/data/labeled/polyinfo/Tg_SMILES_class_pid_polyinfo_median.csv](https://github.com/Jiaxin-Xu/POINT2/blob/main/data/labeled/polyinfo/Tg_SMILES_class_pid_polyinfo_median.csv) (this datasets has been deleted from github yesterday). And [https://www.kaggle.com/datasets/minatoyukinaxlisa/tc-smiles](https://www.kaggle.com/datasets/minatoyukinaxlisa/tc-smiles) came from [https://github.com/Jiaxin-Xu/POINT2/blob/main/data/labeled/nd/TC_MD_20240306.xlsx](https://github.com/Jiaxin-Xu/POINT2/blob/main/data/labeled/nd/TC_MD_20240306.xlsx) (also deleted from github). Originaly the extra_tc_df doesn't has SMILES, only PID and Tc. How did you match PID with SMILES ? We can use extra_tg_df to match SMILES and PID but how could you associate a SMILES to 471 unknow PID ?"
+      },
+      {
+        "author": "Rich Olson",
+        "date": "2025-06-19 16:11:31.007000",
+        "votes": 0,
+        "content": "Those links seem broken, but I think I found the data sets on your profile.\n\nCan you share anything about the source of this data?  I didn’t see anything in the data set description."
+      }
+    ]
+  },
+  "608103": {
+    "title": "Results of the Private Data Investigation",
+    "author": "Alex Liu",
+    "post_date": "2025-09-17 19:04:39.617000",
+    "votes": -87,
+    "comment_count": 70,
+    "content": "Dear Participants,\n\nWe sincerely thank everyone for the thoughtful feedback and patience. We understand that the recent changes in the leaderboard may have raised concerns about possible unit errors. After carefully reviewing the data generation process, we confirm that there are no unit issues, and all Tg values in the private test data are generated in Celsius.\n\nThe differences you observed may be due to several known factors:\n\n(1) The inclusion of newly generated polymer structures that were not present in the earlier data.\n\n(2) The use of different methods to extract glass transition temperatures (Tg) from molecular dynamics data, which allows us to handle varying levels of noise.\n\nBecause of these differences, a shift in the target distribution between datasets is expected. With smaller datasets, this can sometimes lead to noticeable leaderboard movement, which is a common outcome in such settings.\n\nWe truly appreciate your engagement in the competition and the effort you put into analyzing and sharing your observations. Your contributions help strengthen the community and make the competition better for everyone.\n\nSincerely,\n\nThe Organizers",
+    "top_comments": [
+      {
+        "author": "senkin13",
+        "date": "2025-09-17 23:59:53.950000",
+        "votes": 41,
+        "content": "I am very disappointed with this decision. Do you really think a casual remark like “it’s just a normal shift” is enough to brush off all the participants’ concerns? If, as you say, it is truly just a normal shift, then why not disclose the private data and the code used to generate it? \n\nFrom a competition perspective, this decision undermines months of effort by many participants who now cannot receive a fair evaluation. It raises the question of whether Kaggle competitions are even worth joining. From a scientific research perspective, truly excellent models will go unrewarded and unpublished, while gambling-style post-processing methods are rewarded instead. The entire scientific research competition community will gain nothing positive from this."
+      },
+      {
+        "author": "Carl McBride Ellis",
+        "date": "2025-09-17 19:40:47.350000",
+        "votes": 27,
+        "content": "Dear Organizers,\n\nGiven the potentially non i.i.d data (\"structures that were not present in the earlier data\") which could lead to covariate shift in engineered features, and the significant concept drift (\"use of different methods to extract glass transition temperatures\"), neither of which are known to be conducive to good model building (and with all due respect, post hoc multiplication of the point predictions by a 'fudge factor' is not generally thought of as good machine learning praxis), ¿In retrospect do you consider this competition to have been a worthwhile exercise, helping towards the stated objectives \"…redefine polymer discovery, accelerating sustainable polymer research through virtual screening and driving significant advancements in materials science.\"?\n\nAll the best,\n\ncarl"
+      },
+      {
+        "author": "Duc Nguyen",
+        "date": "2025-09-18 18:20:38.897000",
+        "votes": 22,
+        "content": "I can't wait for the groundbreaking NeurIPS paper on addressing data shift. I hear the revolutionary new approach is to train your model with Celsius and then convert the output back to Fahrenheit."
+      },
+      {
+        "author": "Murat Cihan Sorkun",
+        "date": "2025-09-17 19:50:29.450000",
+        "votes": 23,
+        "content": "Yet another waste of time on a low-quality competition. Kaggle competitions are turning less into data science challenges and more into bug-exploiting tournaments. Hopefully, the organizers actually use these Tg*2 top models in their scientific research!"
+      },
+      {
+        "author": "ImperfectKitto",
+        "date": "2025-09-17 20:09:23.010000",
+        "votes": 23,
+        "content": "Such a wonderfull competition! What is that I hear, scientists? You're having trouble predicting polymer properties because of the lack of experimental data? Well, have you tried multiplying predictions by 2?\n\nIs this really an outcome that is useful for the community? An outcome you hoped for?"
+      },
+      {
+        "author": "ImperfectKitto",
+        "date": "2025-09-17 19:45:54.023000",
+        "votes": 19,
+        "content": "I find that very hard to believe.\n\n- You've already made quite a few mistakes regarding unit conversion. Flawed data belonged to the public dataset, so the mistake was quickly found out. It would be completely unsurprising if you made a similar mistake on a private dataset, where competitors couldn't see the results of your negligence up untill now.\n\n- Is it really a coincidence that [converting Tg predictions from C to fahrenheit](https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/discussion/607814) improves the score so drastically? I find that challenging to believe.\n\nUnfortunately, this seems like a case of \"we investigated ourselves and found out that we did nothing wrong\". I think that you can't actually determine for sure whether you've messed up the units conversion or not, and you're just taking an easy route. It's really a shame that I've wasted 3 months on this competition, where I was haunted by the organizers incompetence throughout the whole journey. This is a lesson to choose competitions you participate in."
+      },
+      {
+        "author": "Gaopeng Ren",
+        "date": "2025-09-17 19:38:26.320000",
+        "votes": 15,
+        "content": "The first time we joined the Kaggle Competition, but this event makes us feel disappointed. It seems models are not important, data is not important, training stategies are not important, all you need is times 2.5 to the Tg predictions. Of course we congrats to the people who realize this problem, and we learned a lot from this competition. I am just disappointtd with this amateur host. What we have done seems to be meaningless given this host."
+      },
+      {
+        "author": "Khoi Nguyen",
+        "date": "2025-09-18 02:56:58.737000",
+        "votes": 16,
+        "content": "\"Wow, a NeurIPS competition, I'm sure its gonna be fun AND fair and I'm gonna learn a lot of things\"\n\nKaggle:"
+      },
+      {
+        "author": "Gronk",
+        "date": "2025-09-18 03:23:00.007000",
+        "votes": 14,
+        "content": "Thank you for letting me, a newbie in Kaggle, know what kind of competitions I should not touch. 😀"
+      },
+      {
+        "author": "Pavlos Ntais",
+        "date": "2025-09-17 21:49:23.440000",
+        "votes": 15,
+        "content": "I find it very hard to believe that a simple C→F conversion could cause such a shift in scores. Are we really supposed to just ignore our own eyes when the numbers clearly suggest something is off?\n\nThis being my first competition, I have to say the experience has been really disappointing. I joined excited to learn, compete fairly, and see how my models stacked up against others. Instead, what we’ve had is constant confusion around the target data, huge leaderboard swings caused by something that looks like a basic unit/scale problem, and explanations that don’t line up with the evidence we can clearly see ourselves.\n\nA fair competition should reward skill and thoughtful modeling, not luck in stumbling onto post-processing tricks or data quirks. Watching months of effort come down to what feels like a lottery because of questionable target handling makes it hard to trust the outcome or the process. For a first-time experience, that’s disheartening."
+      }
+    ]
+  },
+  "608289": {
+    "title": "Further Clarification on the Distribution Shift",
+    "author": "Alex Liu",
+    "post_date": "2025-09-18 21:27:06.448000",
+    "votes": -49,
+    "comment_count": 39,
+    "content": "Dear Participants,\n\nWe sincerely thank your participants and feedback. We understand that the changes on the private leaderboard may have been surprising, and we recognize the concern that some of you raised regarding a possible unit conversion error between Celsius and Fahrenheit in the glass transition temperature (Tg).\n\nSince the competition has now concluded, we would like to provide additional clarity. In the figures below, we show the distributions of properties across the training, public, and private datasets. Each row presents three plots comparing the initial training data, the public test data, and the private test data.\n\n\n\nAfter carefully reviewing the data generation pipeline, we can confirm that there is no issue with unit conversion. None of us on the team uses Fahrenheit in our research. To illustrate this further, we also provide an additional plot where the Fahrenheit-to-Celsius conversion (x−32)/1.8 was applied. After conversion, the overall distribution is more concentrated, which looks different from the training data. This comparison is just to show that the observed shift is not caused by a unit mismatch but rather reflects natural differences between sets.\n\n\n\nWe greatly appreciate the dedication and effort all participants put into this challenge over the past two months. Congratulations to the winning teams on their outstanding performance. Distribution shift is a well-known challenge in machine learning and competitions. Some teams, including the top performers, developed creative strategies to address these shifts based on their careful observations of the data, and we are grateful for their willingness to share their approaches in their solution write-ups.\n\nThere are also some observations on the final leader board: 7 out of 10 top performers in the final board were in the top 21 ranks in the public leader board. \n\nIf you are interested in the data generation procedure from molecular dynamics simulations, they are discussed in details in the following two papers: \n\n- (Tg) Article: Benchmarking Machine Learning Models for Polymer Informatics: An Example of Glass Transition Temperature. Link: [https://pubs.acs.org/doi/full/10.1021/acs.jcim.1c01031](https://pubs.acs.org/doi/full/10.1021/acs.jcim.1c01031)\n\n- (Tc, Density, Rg) Article: Machine learning-assisted exploration of thermally conductive polymers based on high-throughput molecular dynamics simulations. Link: [https://www.sciencedirect.com/science/article/pii/S2542529322002486](https://www.sciencedirect.com/science/article/pii/S2542529322002486)\n\n\nThank you again for your participation, contributions, and patience. Your engagement strengthens the competition community, and we look forward to seeing you at NeurIPS as well as in future challenges.",
+    "top_comments": [
+      {
+        "author": "zihan",
+        "date": "2025-09-19 03:21:39.253000",
+        "votes": 34,
+        "content": "With all due respect, calling a simple linear transformation a \"creative strategy\" is an insult to all participants who spent months on this competition. You're actually praising participants for discovering your data pipeline errors rather than acknowledging the fundamental flaws in the competition design.\n\nThe Tg train set has a mean of 96°C, the test set 180°C - nearly a 2x difference. Interestingly, the formula y = 1.8x + 32 makes all Tg predictions miraculously accurate. You explain this as new polymer structures and different Tg extraction methods.\n\nBut here's the problem: this competition has already had K-to-C conversion and FFV unit errors. We spent three months not optimizing models, but reverse-engineering your data processing mistakes. Now you admit to changing Tg measurement methods without notification - this isn't testing model generalization, it's testing our ability to predict your next error.\n\nThree months of deep learning research, carefully crafted neural networks, countless cross-validation runs, all beaten by a single line of post-processing code for Tg. This is no longer a machine learning competition, but a telepathy game about data processing puzzles.\n\nOur demands are simple:\n\n1.Release all data generation code and MD parameters\n\n2.Acknowledge the Tg problems and take corrective action\n\nYour response reads like \"we investigated ourselves and found nothing wrong.\" The statement \"distribution shift is a well-known challenge in ML\" is particularly condescending - we know what distribution shift is. This isn't distribution shift. This is data generation failure packaged as a feature.\n\nThis competition didn't \"strengthen the community\" - it wasted hundreds of researchers' time and computational resources on \"guessing the Tg multiplication factor.\" That you're still defending this as valid scientific practice shows a troubling disconnect from basic research integrity."
+      },
+      {
+        "author": "ImperfectKitto",
+        "date": "2025-09-19 08:04:29.967000",
+        "votes": 25,
+        "content": "What are you even trying to accomplish with this? Instead of admitting your mistakes, you're just angering the community even more.\n\nThis half-assed \"analysis\" only proves that you definitely screwed up either by making a units conversion mistake or some other mistake.\n\nProbing LB and adding random numbers is NOT a creative strategy. It should not be rewarded like this. It benefits absolutely no one."
+      },
+      {
+        "author": "Andrey Chankin",
+        "date": "2025-09-18 21:37:08.393000",
+        "votes": 13,
+        "content": "yeah, quality of the first screenshot tells everything about attention to details\n\nsimple PSI test would save this competition\n\nto save readers time:\n\nTg train: 96 mean, 74 median\n\nTg private: 179 mean, 169 median"
+      },
+      {
+        "author": "Alhasan Abdellatif",
+        "date": "2025-09-18 21:47:12.767000",
+        "votes": 13,
+        "content": "It is really funny calling a simple multiplication by 2 a \"creative strategy\". The fact that such a basic transformation was among the top-performing strategies probably says more about the data pipeline than about the creativity of the participants!\n\nA well-designed competition would use consistent methodology throughout (training and testing), or if you intentionally wanted to test domain adaptation, you'd be transparent about it from the start. Calling this \"creative\" in the post-mortem just sounds like trying to save face after realizing you messed up the data consistency."
+      },
+      {
+        "author": "J.D. Garcia Lasheras",
+        "date": "2025-09-18 23:04:21.597000",
+        "votes": 11,
+        "content": "I really think there is something weird here…\n\nMy best try was a carefully selected ensemble of the best GNN models I was able to train by using Torch Molecule… and the private score increased 0.03 points and I got a drop of 376 positions.\n\n\n\nI couldn't believe the Celsius vs Fahrenheit stuff, but I had to try it… and now my solution gets a better private score than the 1st place one!?\n\n\n\nThe weirdest thing is that the private and public score in the corrected solution are very similar."
+      },
+      {
+        "author": "Oleg Gromov",
+        "date": "2025-09-19 07:49:36.537000",
+        "votes": 10,
+        "content": "Train data distribution vs private test data distribution with applied F ->  C transformation as provided by the host\n\nSo, we have two unexpectedly different distributions (supposedly the units are the same), but if we change the units in one of them, the distributions suddenly coincide even in their shape. Idk what could this mean? Anybody?\n\nP.S. as for the tails, it looks like they are artificially clipped e.g. because it was too complicated to quickly but reliably compute those higher-end values or the computed values turned out to be too noisy idk"
+      },
+      {
+        "author": "Oleg Gromov",
+        "date": "2025-09-19 06:07:53.927000",
+        "votes": 10,
+        "content": "Some teams, including the top performers, developed creative strategies to address these shifts based on their careful observations of the data, and we are grateful for their willingness to share their approaches in their solution write-ups."
+      },
+      {
+        "author": "Mohamed Eltayeb",
+        "date": "2025-09-18 22:42:50.997000",
+        "votes": 10,
+        "content": "Given that the distribution shift in Tg appears so large that it seems practically unpredictable by any machine learning model trained on the provided data, wouldn’t it have been fairer to exclude it and instead calculate the scores based on the other targets, so as to save the competitors’ efforts?"
+      },
+      {
+        "author": "Carl McBride Ellis",
+        "date": "2025-09-19 07:21:20.693000",
+        "votes": 9,
+        "content": "Regarding the reporting of distributions and histogram plots:\n\n\n\nThe two Gaussian distributions above have exactly the same mean, but they are clearly different. One should always report the dispersion (in this case the standard deviation) as well as the central tendency when describing a distribution.\n\nThe same goes when working with the median; one should also report the corresponding dispersion measure, in this case the MAD.\n\nAlso, when it comes to histograms, one should overlay the empirical cumulative distribution function (eCDF), which is independent of the bin width."
+      },
+      {
+        "author": "Mikhail Kotyushev",
+        "date": "2025-09-19 13:00:10.463000",
+        "votes": 7,
+        "content": "There is a very simple way to check if the simulation pipeline for test Tg labels generation contains any errors: run the same pipeline for all the train SMILES with Tg and compare. We should have ~ the same Tg values as in train.csv.\n\nCould you please make the Tg label generation pipeline that you used for test public? Also, that would be nice to have the test Tg values too, to check that we run the pipeline in a right way"
+      }
+    ]
+  },
+  "609070": {
+    "title": "Next Steps on Report, Data, and Pipeline",
+    "author": "Alex Liu",
+    "post_date": "2025-09-23 16:04:49.820000",
+    "votes": -36,
+    "comment_count": 24,
+    "content": "Dear participants,\n\nWe truly appreciate your feedback and understand the concerns raised throughout the competition. The number of responses has been very high, which makes it difficult for us to reply to each one individually. As a general response, we would like to share our next steps.\n\nWe will prepare a detailed post-competition report that will include the full pipeline and datasets. The MD pipelines have already been described in the papers we referenced in the post. All components are open source, and the procedures are described in detail in those two papers. \n\nReferences:\n\n- Benchmarking Machine Learning Models for Polymer Informatics: An Example of Glass Transition Temperature. Link: [https://pubs.acs.org/doi/full/10.1021/acs.jcim.1c01031](https://pubs.acs.org/doi/full/10.1021/acs.jcim.1c01031)\n\n- Machine learning-assisted exploration of thermally conductive polymers based on high-throughput molecular dynamics simulations. Link: [https://www.sciencedirect.com/science/article/pii/S2542529322002486](https://www.sciencedirect.com/science/article/pii/S2542529322002486)\n\n\nFinally, there will be an onsite workshop at NeurIPS focused on this competition, and we warmly welcome in-person discussions with the community. Thank you again for your engagement and contributions to the competition.\n\nThe Organizers",
+    "top_comments": [
+      {
+        "author": "zihan",
+        "date": "2025-09-24 12:01:00.220000",
+        "votes": 17,
+        "content": "Stalling for PR purposes must end. An apology is not required, but the truth and the data must be disclosed.\n\n- In Reference 1: Data set_1 consists of experimentally measured Tg values, while Data set_2 contains polymers without measured Tg, validated by MD simulations in LAMMPS to evaluate model generalization. In this framework, the best model achieved MAE ≈ 30 °C on Data set_1 and MAE ≈ 50 °C on Data set_2 — a reasonable error in the tens of degrees, not the absurd Tg×2 discrepancy.\n\n- In Reference 2: LAMMPS-based MD simulations were again employed, with force fields and simulation protocols explicitly documented, showing that simply releasing SMILES and the MD parameters would already allow the community to reproduce and audit the results.\n\n\nIf the data are indeed correct, then the complete failure of Tg models on the private set, together with the prior complete failure of FFV on the public set, represents a systematic phenomenon — and itself constitutes an important scientific question worthy of deeper investigation.\n\nTherefore, please release verifiable data immediately, just Public/Private SMILES and target values. This is far simpler than generating the distribution plots you previously provided. We can conduct provisional validation using the MD parameters described in the literature, and later confirm with your officially released parameters. Doing so would demonstrate basic research integrity and reproducibility, instead of continued stalling for PR purposes.\n\nFurther delay should already be regarded as an ethics violation. Kaggle and the University of Notre Dame have already suffered reputational damage, and the next test will be for NeurIPS."
+      },
+      {
+        "author": "Oleg Gromov",
+        "date": "2025-09-23 17:21:14.410000",
+        "votes": 14,
+        "content": "Just open the test data at kaggle. Sharing pipeline codes will prove nothing e.g. because at least once you've definitely done post-hoc data adjustments (K -> C). \n\nShould this statement be interpreted as an implicit refusal to make accessible the information required to enable external scrutiny and auditing? I guess, it looks like it should."
+      },
+      {
+        "author": "MT",
+        "date": "2025-09-24 07:49:32.503000",
+        "votes": 12,
+        "content": "Do We Really Need to Wait Until NeurIPS?\nDear [@alexliu99](https://www.kaggle.com/alexliu99) and organisers,\n\nThanks for promising a post-competition report. \n\nBut here's a simple question that shouldn't require a workshop to answer:\n\n- Are you verifying that all the winning solutions are MIT-compliant and are using a properly licensed dataset?\n\n\nLooking forward to a direct answer."
+      },
+      {
+        "author": "Angantyr",
+        "date": "2025-09-23 22:39:00.553000",
+        "votes": 12,
+        "content": "I feel this is brushing off the problem, yet again…\n\nDespite the Communities concerns, you have not provided the explanations of:\n\n- what was the underlying problem with the FFV data (lack of this response erodes the trust in your MD simulations and/or the pipeline that you are using)?\n\n- why did you decide to change the procedures regarding Tg mid-way the Competition?\n\n- why are the Rg distributions so different across Train/Public/Private sets?\n\n- why did you not provide the MD data in the numerical format, so that each and every Competitor could verify the truth behind your words (this is especially important since the trust was broken on several occassions, including the invalid SMILES strings caused by old RDKit version)?\n\n\nAd 2) The general answer of \"wanting to account for more noise\" contradicts the \"Ground Truth\" rule which you established at the very beginning. Why would you decide to break your own rule and depart from the original distribution, risking failure of the entire Competition?\n\nEDIT: added clarification in pt 3 \"across Train/Public/Private sets\""
+      },
+      {
+        "author": "ImperfectKitto",
+        "date": "2025-09-25 09:43:02.410000",
+        "votes": 6,
+        "content": "How hard is it to just share the datasets? The fact that you aren't doing that proves you couldn't care less about the competition, only about PR."
+      },
+      {
+        "author": "Oleg Gromov",
+        "date": "2025-09-25 17:19:48.543000",
+        "votes": 0,
+        "content": "My bad, sorry. Still\n\nWhere's the data Lebowski?"
+      },
+      {
+        "author": "",
+        "date": "2025-09-25 10:41:52.913000",
+        "votes": 0,
+        "content": ""
+      },
+      {
+        "author": "",
+        "date": "2025-09-24 11:25:37.417000",
+        "votes": 10,
+        "content": ""
+      }
+    ]
+  },
+  "608105": {
+    "title": "Recap of Competition - Congratulations to the Winners!",
+    "author": "Elizabeth Park",
+    "post_date": "2025-09-17 19:40:13.317000",
+    "votes": -65,
+    "comment_count": 0,
+    "content": "Hi Kagglers,\n\nWe’re happy to announce the conclusion of the NeurIPS - Open Polymer Prediction 2025 competition. Thank you everyone for your participation!\n\nThis competition ended with 10,400 registrations and 2,704 participants on 2,285 teams. We had 53,464 submissions from 101 countries. For 637 users (including 33 in the top 100!), this was their first competition. Thank you all for your hard work in this competition and congratulations to our winners and to those who gained a new ranking!  \n\nThe top potential winning teams will be contacted via email for the next steps. We look forward to learning more about their winning solutions.\n\nWe've cleaned the leaderboard and disqualified some teams that have violated the rules. If you think you were removed by mistake, or believe you have evidence that suggests another team cheated, please contact [compliance](https://www.kaggle.com/compliance). Please fill in all the fields honestly.\n\nWe highly encourage you to post a solution write-up about your approach and solution in the forums (see [instructions](https://www.kaggle.com/discussions/product-feedback/373153)). You may also refer to [Kaggle Solution Write-Up Documentation](https://www.kaggle.com/solution-write-up-documentation) for guidance. You are  also encouraged to [publish your models on Kaggle Models](https://www.kaggle.com/docs/models#publishing-a-model)!\n\nThanks for continuing to make Kaggle a great place to learn, practice, and test data science techniques!\n\nHappy Modeling!\n\nKaggle Team",
+    "top_comments": []
+  },
+  "608108": {
+    "title": "Top Student Group Prize",
+    "author": "Elizabeth Park",
+    "post_date": "2025-09-17 19:50:34.016000",
+    "votes": -51,
+    "comment_count": 1,
+    "content": "Hi all,\n\nA special prize of $5,000 is to be given to the highest performing student team. A team would be considered a student team if a majority of team members (e.g. at least 3 out of a 5 member team) are students enrolled in a high school or university degree, grad school included. In the case of an even number of members, half of them must be students.\n\nIf you would like to self nominate your team, please have each student member submit [this form](https://forms.gle/7oQV2Vi9dXqnXYxQ9) to upload a proof of enrollment.\n\nNote: We will be accepting nominations through Wednesday, October 1 at 11:59pm UTC.\n\nThank you!",
+    "top_comments": [
+      {
+        "author": "",
+        "date": "2025-09-21 08:24:48.697000",
+        "votes": 0,
+        "content": ""
+      }
+    ]
+  },
+  "607921": {
+    "title": "[RESOLVED] We are looking into the concerns manifested at the close of this competition",
+    "author": "María Cruz",
+    "post_date": "2025-09-16 22:16:27.950000",
+    "votes": -13,
+    "comment_count": 8,
+    "content": "Update: please see [the message](https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/discussion/608103) posted by the competition host. \n\nHi competition participants, \n\nthis is a short message to say we are investigating concerns and will have an update shortly. Thank you for your patience.",
+    "top_comments": [
+      {
+        "author": "Omkar Nanekar",
+        "date": "2025-09-17 06:53:59.177000",
+        "votes": 2,
+        "content": "Hope to get some relief."
+      },
+      {
+        "author": "Evan",
+        "date": "2025-09-17 00:26:32.897000",
+        "votes": 2,
+        "content": "Hello, I would like to know if the organizer is currently verifying the plan. I am very surprised that yesterday I was still ranked 96th, but now when I want to share my silver medal plan, I find that I am no longer on the ranking list. It is not that my score has been re evaluated and my ranking has dropped, but that I have completely disappeared from the ranking list"
+      },
+      {
+        "author": "Jiayang Sean",
+        "date": "2025-09-17 16:18:25.253000",
+        "votes": -1,
+        "content": "Hello,\n\nI had submitted my notebook files at least an hour before the competition closing, but the system was keeping showing that it was scoring, and it did not complete until closing of competition. I wonder if this can be counted into the final score? Thank you!\n\nSincerely,\n\nSean"
+      },
+      {
+        "author": "Muhammad Altaf Khan",
+        "date": "2025-09-17 06:15:05.637000",
+        "votes": -3,
+        "content": "Intresting"
+      }
+    ]
+  },
+  "607784": {
+    "title": "Strongly recommend removing Tg and recalculating the scores to rescue this competition",
+    "author": "senkin13",
+    "post_date": "2025-09-16 03:59:18.517000",
+    "votes": 71,
+    "comment_count": 63,
+    "content": "[@alexliu99](https://www.kaggle.com/alexliu99) [@addisonhoward](https://www.kaggle.com/addisonhoward) [@inversion](https://www.kaggle.com/inversion) \n\nThis competition has experienced such a huge shake entirely because Tg’s data has a massive shift. This happened because of a leak at the early stage of the competition, which forced the organizers to prepare data in a hurry. Whether it was due to a bug or just the short, rushed preparation, the data turned out to be problematic, turning what was originally a very good competition into a lottery game and ruining months of effort for many participants. Just by looking at the distribution of the data below, it’s clear that this is no longer a normal machine learning competition. It might be impossible to replace the data at this point, but could removing Tg and recalculating the other four labels still help rescue this competition?\n\n[Internal Train Data]\n\noriginal Tg Mean 96.45231368400195\n\noriginal Tg Median 74.04018308\n\n[External Data]\n\ntgss Tg Mean 140.19062769836628\n\ntgss Tg Median 132.0\n\nfrom this [discussion](https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/discussion/607778),we know Tg distribution of LB have larger values\n\n[Best Public LB]\n\npreds * 1.5\n\n[Best Private LB]\n\nPreds * 2.5",
+    "top_comments": [
+      {
+        "author": "Sergey Bryansky",
+        "date": "2025-09-16 10:11:29.043000",
+        "votes": 15,
+        "content": "Yep, Seems Tg is still FaaaaakhrenHATEit on private dataset xD But data descripription said about C data mesure. So host should rescore with Celcius."
+      },
+      {
+        "author": "Pavlos Ntais",
+        "date": "2025-09-16 12:21:25.320000",
+        "votes": 7,
+        "content": "[@alexliu99](https://www.kaggle.com/alexliu99) [@addisonhoward](https://www.kaggle.com/addisonhoward) [@inversion](https://www.kaggle.com/inversion)\n\nWe appreciate the effort that went into running this competition, but we need to address a serious fairness issue before finalizing results.\n\nHowever as many others have pointed out, there appears to be a mismatch in the Tg target that is causing the private leaderboard to be unreliable. Could you please pause final scoring and take one of the following restorative actions:\n\n- If possible, correct the Tg values (e.g., fix unit/scale errors) and rescore using the corrected private set;\n\n- If correction isn’t possible or safe, remove Tg from the scoring function and rescore using the remaining targets (or publish both the original and rescored leaderboards so participants can compare).\n\n\nIf you choose to rescore or run again, please also:\n\n- Allow teams a reasonable retraining/tuning window and the option to change their chosen final notebook;\n\n- Share the rescoring methodology and the resulting leaderboards transparently.\n\n\nMany teams invested significant time on this; transparency and a fair opportunity to adapt will preserve the integrity of the contest."
+      },
+      {
+        "author": "Oleg Gromov",
+        "date": "2025-09-17 07:07:33.463000",
+        "votes": 6,
+        "content": "In this competition, we've been through three major issues with the test data (K in Tg, something with FFV and Fahrenheits in Tg again). And what's most frustrating is that the community's average choice is to quietly and unmindingly craft  some obscure adjustments (like **= 3.8 lol) to improve the personal score. Meanwhile, the number of enthusiasts willing to sacrifice a (transient mostly) score boost, publicly report the problem, and spend a little time debugging was steadily decreasing. Until there's no one left. The latest bug with Fahrenheit was noticed and exploited by some, but not a single person in the entire community was willing to bring the problem to the hosts' attention. Aaaand here we are. \n\nOf course, all the responsibility is on the host (three unit issues in a row, seriously?), and it would be strange to blame the community or anyone personally, but the persistent mass irrational choice of such selfish behavior is simply heartbreaking."
+      },
+      {
+        "author": "Each Liu",
+        "date": "2025-09-16 17:23:59.367000",
+        "votes": 5,
+        "content": "I used my baseline model and just added this line of code to improve the score by 0.074, surpassing the current top score. There must be an issue with the hidden test set of the competition, and the organizers should take this problem seriously!!!"
+      },
+      {
+        "author": "zihan",
+        "date": "2025-09-16 10:44:11.367000",
+        "votes": 5,
+        "content": "(Tg * 9/5)+32 is almost certain to be correct\n\nNow I think deleting TG is the fairest solution, and there is reason to suspect that PB also has some Fahrenheit data"
+      },
+      {
+        "author": "Ogurtsov",
+        "date": "2025-09-16 06:09:24.543000",
+        "votes": 5,
+        "content": "0.061/0.090 --> 0.079/0.077 (top2), but no way to choose this transformation via CV or public LB scores."
+      },
+      {
+        "author": "hongyu Guo",
+        "date": "2025-09-16 04:30:11.213000",
+        "votes": 5,
+        "content": "I'm fine with a re-run. If that happens, please let me select a different notebook. My final submission was picked based on the public LB score, but I have a more stable version I would prefer to use for the final result."
+      },
+      {
+        "author": "Duc Nguyen",
+        "date": "2025-09-16 20:37:48.347000",
+        "votes": 4,
+        "content": "Tg in °C is all we need."
+      },
+      {
+        "author": "hongyu Guo",
+        "date": "2025-09-16 04:44:03.737000",
+        "votes": 1,
+        "content": "I believe that simply removing the 'Tg' target and re-running the test would be unfair to many participants, myself included.\n\nI had also noticed the issue of smaller 'Tg' values in the official train set, and my final notebook selection was a strategic decision to use a version that I believed was better suited to the test data's characteristics. If 'Tg' is simply removed, my current model would no longer be optimal. Specifically, the loss function I used would need to be changed, and it's likely my model would underfit the remaining four properties.\n\nTherefore, if the organizers plan to adopt the Grandmaster's suggestion, I strongly request that you grant an extension of at least three days for us to tune and retrain new models. Re-scoring our current submissions immediately would unfairly penalize participants who identified the 'Tg' distribution shift and implemented specific strategies (like post-processing or targeted model selection) to address it."
+      },
+      {
+        "author": "MaxMuster42",
+        "date": "2025-09-16 11:11:03.960000",
+        "votes": 1,
+        "content": "I also experience significant improvements in the private score when multiplying the predictions for Tg by 2.5."
+      }
+    ]
+  },
+  "607769": {
+    "title": "Why shakeup?Why Domain Shift?Some Bugs?",
+    "author": "senkin13",
+    "post_date": "2025-09-16 01:10:15.688000",
+    "votes": 36,
+    "comment_count": 22,
+    "content": "I’m a bit shocked by this result. Because of the leak, the data had to be temporarily swapped, and is this the reason the new data is completely domain-shifted from the old one? I found in my old submissions,If I multiply Tg by 1.3, that’s a gold medal; if I multiply it by 1.5, that’s top 5. What the heck is this?",
+    "top_comments": [
+      {
+        "author": "Psi",
+        "date": "2025-09-16 07:48:30.940000",
+        "votes": 8,
+        "content": "To be fair, this is not the first time a scaling factor decides MAE/RMSE competitions, which is why I usually think very hard whether to join those or not.\n\nBut of course it should not happen that public and private have such a stark shift. But nothing that can be done after the competition ends."
+      },
+      {
+        "author": "James Day",
+        "date": "2025-09-16 01:26:12.267000",
+        "votes": 4,
+        "content": "I added a constant bias factor to my Tg predictions. That worked better than 3 approaches which applied various slopes to the offset.\n\nIt seems the distribution shift was larger in the private data than the public data. I suspect the host had a bug in their generation pipeline."
+      },
+      {
+        "author": "seowoohyeon",
+        "date": "2025-09-16 03:52:22.153000",
+        "votes": 3,
+        "content": "base LB=0.91\n\nTg*1.5 LB=0.8\n\nI think there’s still a bug even after fixing FFV and Tg. Tg is negative, and when I multiply it by 2.3 it goes past −273 °C (absolute zero). In that case the score should go down, but it’s actually going up, which makes me think something’s wrong."
+      },
+      {
+        "author": "sam_the_rice_cake",
+        "date": "2025-09-16 02:19:59.977000",
+        "votes": 3,
+        "content": "did a quick test\n\nJust simple KNN with TG times 1.5 will reach a gold medal score in PB"
+      },
+      {
+        "author": "Gaurav Kushwaha",
+        "date": "2025-09-16 04:14:08.980000",
+        "votes": 1,
+        "content": "I read a few comments saying scores below 0.070 on public LB are over-fitted models. \n\nThis GNN-based model, which scored 0.064-0.068 on public LB, could have taken me to the Gold League.\n\nOhh, man, why did I trust those comments. 😭"
+      },
+      {
+        "author": "Aic",
+        "date": "2025-09-16 04:55:28.247000",
+        "votes": 1,
+        "content": "To put it bluntly, this competition is completely ruined."
+      },
+      {
+        "author": "hongyu Guo",
+        "date": "2025-09-16 01:16:27.133000",
+        "votes": 1,
+        "content": "I also discovered the problem of the predicted Tg values being skewed low. A solution was also provided by hengck23; a relatively conservative post-processing method is to perform a data shift based on the validation set during CV (Cross-Validation), and then to shift all 5 folds during the CV prediction. It has been proven that after this operation, the predicted Tg value will be slightly higher than the original."
+      },
+      {
+        "author": "hongyu Guo",
+        "date": "2025-09-16 03:08:47.680000",
+        "votes": 0,
+        "content": "[https://www.kaggle.com/code/fresnellll/lgbm-xgb-feature-with-bert](https://www.kaggle.com/code/fresnellll/lgbm-xgb-feature-with-bert)\n\n[https://www.kaggle.com/code/seowoohyeon/neurips-lgbm-xgb-feature](https://www.kaggle.com/code/seowoohyeon/neurips-lgbm-xgb-feature)\n\n机器学习方法[https://www.kaggle.com/code/fresnellll/lgbm-xgb-feature-with-bert](https://www.kaggle.com/code/fresnellll/lgbm-xgb-feature-with-bert)\n\n在PB上分数是0.084，没有采用任何数据的后处理，说明鲁棒性更好？考虑到时间成本，甚至更优越？"
+      },
+      {
+        "author": "",
+        "date": "2025-09-16 04:54:54.163000",
+        "votes": 0,
+        "content": ""
+      },
+      {
+        "author": "",
+        "date": "2025-09-16 04:54:17.063000",
+        "votes": 0,
+        "content": ""
+      }
+    ]
+  },
+  "607811": {
+    "title": "i.i.d dataset split sanity check",
+    "author": "Carl McBride Ellis",
+    "post_date": "2025-09-16 09:18:26.907000",
+    "votes": 21,
+    "comment_count": 16,
+    "content": "Kind of \"Machine Learning 101\", but just to mention that when preparing [iid dataset splits](https://en.wikipedia.org/wiki/Independent_and_identically_distributed_random_variables) (for example for use in a Kaggle competition) one basic sanity check is that the mean or median of the target(s) in each split should be in agreement….",
+    "top_comments": [
+      {
+        "author": "Rafał Pawłowski",
+        "date": "2025-09-16 09:50:40.303000",
+        "votes": 4,
+        "content": "This should be a community competition, if kaggle doesn't care about data quality."
+      },
+      {
+        "author": "Ravi Ramakrishnan",
+        "date": "2025-09-16 10:59:26.863000",
+        "votes": 2,
+        "content": "Just 1 question - what sort of pre-competition data checks happen here on Kaggle? Can't this be found out while approving a use-case and a dataset for a competition? All of this and the unnecessary data leaks / changes / lack of engagement from the host/ unclear comments on external datasets and the latest round of comical distribution shifts and the degree Celsius and Farenheit calibration for Tg makes this an uncomfortable experience for most of us [@carlmcbrideellis](https://www.kaggle.com/carlmcbrideellis)! \n\nIn cricket, we have a team called well left (not attempting a shot correctly is considered good defence while batting) - I think this competition should have been well left for myself at least."
+      },
+      {
+        "author": "Ángel Jacinto Sánchez Ruiz",
+        "date": "2025-09-16 10:26:15.770000",
+        "votes": 0,
+        "content": "Most of the data was modeled after launch. Statistics unknown."
+      }
+    ]
+  },
+  "608182": {
+    "title": "What went SO WRONG with NeurIPS - Open Polymer Prediction 2025?",
+    "author": "Oleg Gromov",
+    "post_date": "2025-09-18 07:45:53.888000",
+    "votes": 23,
+    "comment_count": 21,
+    "content": "A wasted summer, or a tale of how failure to timely acknowledge unfortunate but easily correctable mistakes ruins everything\nIt is recommended that only SI units be used in science and technology.\nWhere there are special reasons for making an exception to this rule,\nit is recommended always to define the units used in terms of SI units.\n\n*The IUPAC Compendium of Chemical Terminology\nTL;DR\nA well designed competition with some early spotted and easily fixable technical issues was ruined by the lack of transparency and meaningful communication with the community. \nTest data\nTwo month ago, on the introduction of the new test data instead of the old leaked test, the community readily realized, that the host mistakenly uploaded the Tg data in Kelvin (K)*, the standard units for any scientific software, instead of Celsius (C) which for some reason was  chosen to be used in the competition. The issue was really obvious because it resulted in an enormous distribution shift by 3-4 SD (K =C - 273.15)\n\nMy best guess is that while fixing that C->K issue, which for some reason took a whole week to confirm, the host mistakenly converted K to Fahrenheit (F, the default temperature scale in the USA) instead of C.** Most likely, the unit conversion was done outside hosts computational pipelines, as it is a very simple operation, load the table, add a value to a column, save the table. Hence, it may have left no traces. \n\nTaking into account the track record of attempts to sweep the matter under the carpet and keep things silent throughout the whole competition, (e.g. the second issue with units concerning the FFV target***, which also cost the community a whole week of attempts to identify and track back, was just silently fixed and never explained or even acknowledged) one can assume that the host is likely was very reluctant to acknowledge a third in a row data units mistake and decided to take the opportunity to ignore any data irregularity evidence provided by the community and hastily closed the competition leaving the severe participants outrage behind. \n\nI.e. the probable chain of events is:\n\n- the host mistakenly updates the test with the values in K (because that's the standard for any MD software)\n\n- the problem readily becomes apparent as it is an enormous distribution shift \n\n- the host mistakenly converts the test values from K to F instead of C (quite possible as the host is based in the USA)\n\n- the problem is no longer that obvious, because it is a moderate scaling plus a moderate shift of the distribution (F = 9/5*C + 32, the shift is comparable to a typical CV MAE of ~40C). Still noticeable enough for some participants to introduce empirical corrections (praised by the host as creative strategies in the official statement) and hence win the competition. \n\n\nUnfortunately, it was discovered too late and, hence, was neither made public nor properly analyzed.  \n\nConversely, I don't think that the flawed computational protocol explanation by the host is right**** because it seems to be a very unlikely coincidence that the newly computed data is  shifted exactly in the way that the application of a transformation exactly corresponding to the switch from Celsius to Fahrenheit leads in average to the largest score improvement . \n\nSimilarly, I don't believe that, unlike claimed by the host, some new exotic polymer structures and extreme target values within the private test set are able to make to fail in a so uniform way the whole variety of different model architectures trained on all possible combinations of the available external datasets used by more than 2000 participants. It seems to be an impossible event.  \n\nThis is best illustrated by comparison of the train and test data distributions:\n\n\n\nTrain data distribution vs private test data distribution with applied F->C transformation. Figures provided by the host without underlying data.\n\nThe host believes that this should somehow prove that there is no error in the units. However, we have two unexpectedly different distributions (supposedly the units are the same), but if we change the units in one of them, the distributions suddenly coincide***** even in their shape. \n\nThe tails of the test data distribution look artificially clipped (the host called it the overall distribution is more concentrated) e.g. because it was too complicated to quickly but reliably compute those higher-end values or the computed values turned out to be too noisy, or while plotting the graphs, the host could have simply truncated the entire dataframe in the original supposedly incorrect units, instead of setting limits for the axes, so that the scaled distribution turned out like this.\n\nAs a side note, whoever composed the test data did a brilliant job in terms of reproducing the train data distribution. It's unclear why the organizers are now claiming otherwise.\n\n* For Kelvin issue story see [https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/discussion/591394](https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/discussion/591394)\n\n** I guess [@ezberch](https://www.kaggle.com/ezberch) was the first to propose Fahrenheit version here [https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/discussion/607814](https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/discussion/607814)\n\n*** I believe the FFV issue was first made public by [@seowoohyeon](https://www.kaggle.com/seowoohyeon) here [https://www.kaggle.com/code/seowoohyeon/i-found-tg-ffv-error/notebook](https://www.kaggle.com/code/seowoohyeon/i-found-tg-ffv-error/notebook)\n\n**** however in the case the modifications of the computational protocol indeed caused the modeled values shift of 30-40 K as claimed by the host, it would be an even worse  disaster which would render the whole competition absolutely and irreversibly meaningless. In any case, there doesn't seem to be an issue with Tg target. The most sensitive to the MD protocol details target is Rg (radius of gyration), it is especially sensitive to the details of the pre-production stages, the first ones to sacrifice. So the effect of these protocol modifications on the Rg distribution is apparent, but it needs further investigation.\n\n\n\nFigures provided by the host without underlying data.\n\n***** A brilliant observation by [@nagibator666](https://www.kaggle.com/nagibator666) here [https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/discussion/608289#3291046](https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/discussion/608289#3291046)\nExternal data restrictions\nThe competition rules allowed the use of external tools and data given these are accessible by all participants, open source, e.t.c. The external tools were also explicitly required to be licensed to allow commercial use. Regarding the data, there seems to be no such explicit requirement. However, the participants solutions should have been generated under the MIT license, hence in theory severely limiting what can be used. Still this is a very delicate matter.\n\nSuch an ambiguity naturally triggered numerous requests for the organizers for clarifications. Ignored mostly. Till the last day of the competition, nobody had a clear understanding of what was allowed and what was not. Neither do we have such an understanding now. \n\nAs an extreme example  let's look at a massive dataset from [https://github.com/Jiaxin-Xu/POINT2](https://github.com/Jiaxin-Xu/POINT2) repo (affiliated with the organizers). Licensed under MIT and openly available it should rise no questions. But let's look at the provenance:\n\n- the data we are interested in came to POINT2 from PI1M ([https://github.com/RUIMINMA1996/PI1M](https://github.com/RUIMINMA1996/PI1M)) licensed under MIT and also affiliated with the organizers\n\n- PI1M data is ~12,000 polymers manually collected from the largest existing polymer database PolyInfo\n\n- PolyInfo policy regarding such data collection is: The acquisition of large amounts of data, whether by manual or mechanical means, is prohibited by the MatNavi Service Terms of Use\n\n\nThe use of such a massive dataset naturally would have given a big advantage, and there were many requests for the organizers to clarify if this particular dataset could be used*. Simple yes/no requests. The host never gave a direct answer. So many participants consciously refused to use the data because it wasn't even a license question, it was completely unclear whether it had a legal origin at all. By pure coincidence, most of the winning solutions as far as I know chose to use POINT2 data. \n\n* It's a rather murky story, with data apparently being deleted(?) from the repository during the competition, and countless copies of the dataset reappearing on Kaggle, but restoring the entire chronology is not essential now.\nTransparency and communication\nDuring the competition, a variety of issues were encountered, which required a quick response from the host rather then a statement from e.g. kaggle stuff. Just because these questions needed more technical answers and, if unanswered, significantly slowed down the participants work. These include (with the host reactions count):\n\n- inconsistent test set SMILES format issue: 2 quick comments with explanations, a notebook, later, a statement; good job \n\n- Tg data units issue: 0 comments, 1 statement a week after the first report\n\n- FFV data issue: 0 comments, 0 statements\n\n- external data related questions: 1 comment, 0 statements\n\n\nRegarding external data, mid-competition, the host commented only once on particular files with no attempt to introduce some general clarity and ignored the subsequent requests. And even a comment on specific cases cannot be considered satisfactory in any way. Please check out point 3 here:\n\n\n\nWhat does that even mean? How did the organizers plan to conclude the competition without a clear understanding of the precise boundary between acceptable and unacceptable ? Or were such decisions to be made on the fly, leaving participants to play a game of chance?                     \n\nRegarding the Tg and FFV data issues, the host avoided common discussions and let the participants spend weeks in unrelated to the competition experiments. And this is despite the fact that, having access to the test data, checking for these errors and notifying participants would have taken about 10 minutes.\n\nMoreover, from some patterns it looks like someone who was online around the same time as [@alexliu99](https://www.kaggle.com/alexliu99) towards the end of the competition started to systematically downvote the comments of different participants specifically with issue reports and discussions. Probably to push the most inconvenient things down (the downvoted comments become less 'hot'). But maybe I'm just paranoid.\n\nOverall, this looks more like not even a failed communication, but an attempt to ignore, keep things quiet, and avoid any responsibility.\nThe inglorious end of the journey\nAfter the submission deadline, while the community started to realize the scale and the nature of yet another test data problem, it took the host only one single day to come with an absurd final statement unfoundedly dismissing participants concerns, finalizing the competition and praising post-processing as creative strategies.\n\n\n\nAnd then the silence came. Awkward silence in the organizers socials. No greeting releases from Kaggle or Notre Dame. Even on LinkedIn almost nobody is thrilled. What happened? Nothing. Nothing happened. It was a bad dream. Wake up, samurai, we have another city to burn. And only the concluding competition statements skyrocketing to the Kaggle's all-time most downvoted threads top stay as a reminder. Reminder that transparency is not just a buzz-word but a basic principle without which any progress will very quickly turn into a farce.\nAs a conclusion\nFinishing this, I clearly realize that this post-mortem analysis is very different from when we were collectively debugging the test data the previous times. There is nothing anybody can really do, everything is irreversibly ruined. Still it needs to be somehow documented so that the lessons could be learnt.  \n\nAnyways, see you on the other side\n\nSincerely,\n\nOleg",
+    "top_comments": [
+      {
+        "author": "Sergey Bryansky",
+        "date": "2025-09-22 13:52:53.590000",
+        "votes": 6,
+        "content": "I think we can challenge the host. Just ask him to simulate train dataset by new MD protocol that was used for new test data and compare old and new Tg values. That would be fair. Or may be disaster."
+      },
+      {
+        "author": "Andrey Chankin",
+        "date": "2025-09-18 12:06:08.420000",
+        "votes": 4,
+        "content": "Just inform the university, thats all, unfortunately Kaggle has removed all my messages with stuff emails, but they are relatively easy to find"
+      },
+      {
+        "author": "MT",
+        "date": "2025-09-20 11:47:11.810000",
+        "votes": 3,
+        "content": "Thank you, [@oleggromov](https://www.kaggle.com/oleggromov), for your thorough analysis and the significant time you've invested in examining the data, both during and after the competition. Your comprehensive summary clearly outlines the situation and brings much-needed clarity to the various issues that arose."
+      },
+      {
+        "author": "Mikhail Kotyushev",
+        "date": "2025-09-18 10:25:44.407000",
+        "votes": 2,
+        "content": "I could believe that there are no Fahrenheits in data (I do not think anyone uses that in MD in any regime, so you need to deliberately convert to it) as hosts confirmed after the investigation, just different simulation setup, thus domain shift, as between competition data and external datasets. As for exact match it is not clear yet, I personally only seen results for some of y = x * a + b transforms, optimal a and b are not known"
+      },
+      {
+        "author": "linadxng",
+        "date": "2025-09-18 15:53:49.907000",
+        "votes": 1,
+        "content": "Thanks for the post, I think the scenario you describe is exactly what happened. I also tried C to F conversion today, my score went from 0,097 to 0,078 on private (basically from the 1270th place to the 2nd place with this simple conversion). I can't see how an exotic polymer structure could cause such a shift."
+      },
+      {
+        "author": "Angantyr",
+        "date": "2025-09-18 08:33:29.013000",
+        "votes": 1,
+        "content": "Prior to the competition announcement the Host should already have the Molecular Dynamics results calculated and verified.\n\nAfter that, just split the datasets into Train/Test, Public Test, Private Test.\n\nI'd personally go for some form of stratification to ensure that all targets are representative of their original distribution. This would result in greater similarty between the 3 datasets and little to no shake-ups."
+      },
+      {
+        "author": "Oleg Gromov",
+        "date": "2025-09-20 10:36:47.583000",
+        "votes": 0,
+        "content": "Updated the story regarding the external data"
+      },
+      {
+        "author": "Oleg Gromov",
+        "date": "2025-09-20 08:00:42.513000",
+        "votes": 0,
+        "content": "Updated the topic with the recent findings."
+      },
+      {
+        "author": "Oleg Gromov",
+        "date": "2025-09-18 08:17:04.210000",
+        "votes": 0,
+        "content": "Res ipsa loquitur"
+      },
+      {
+        "author": "",
+        "date": "2025-09-19 11:03:17.273000",
+        "votes": 0,
+        "content": ""
+      }
+    ]
+  },
+  "607786": {
+    "title": "at Tg × 2.3, are the public LB and private LB the same?",
+    "author": "seowoohyeon",
+    "post_date": "2025-09-16 04:44:04.078000",
+    "votes": 8,
+    "comment_count": 10,
+    "content": "Same for me, and others too",
+    "top_comments": [
+      {
+        "author": "Ravi Ramakrishnan",
+        "date": "2025-09-16 09:05:31.837000",
+        "votes": 5,
+        "content": "I learn how to choose competitions after this experience. I will be careful to choose assignments and leave out the rest [@seowoohyeon](https://www.kaggle.com/seowoohyeon)"
+      },
+      {
+        "author": "JK-Piece",
+        "date": "2025-09-16 04:55:45.713000",
+        "votes": 0,
+        "content": "What does it mean they are the same? Do you mean the private leaderboard goes towards 0.06-… then?"
+      },
+      {
+        "author": "",
+        "date": "2025-09-16 05:17:27.103000",
+        "votes": 0,
+        "content": ""
+      }
+    ]
+  }
+}

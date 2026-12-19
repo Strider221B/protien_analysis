@@ -1,0 +1,131 @@
+{
+  "topic": {
+    "id": 607947,
+    "title": "1st Place Solution",
+    "authorName": "James Day",
+    "commentCount": 17,
+    "votes": 116,
+    "postDate": "2025-09-17T05:04:12.403000"
+  },
+  "comments": [
+    {
+      "id": 3290292,
+      "authorName": "Fanjin Wang",
+      "votes": 2,
+      "postDate": "2025-09-17T14:24:32.830000",
+      "content": "<p>Congrats James! This is very impressive and a lot to learn from your solution. Very much appreciated. And it's quite interesting to see that polyBert/chemberta performed worse than general ones - any clue?</p>"
+    },
+    {
+      "id": 3290294,
+      "authorName": "Fanjin Wang",
+      "votes": 1,
+      "postDate": "2025-09-17T14:29:11.267000",
+      "content": "<p>Also may I ask if you've done anything to those SMILES with multiple stars (*&gt;2) in your data cleaning? Did you notice any performance change excluding/augmenting them?</p>"
+    },
+    {
+      "id": 3290315,
+      "authorName": "James Day",
+      "votes": 1,
+      "postDate": "2025-09-17T15:21:02.390000",
+      "content": "<p>Good questions.</p>\n<p><strong>\"it's quite interesting to see that polyBert/chemberta performed worse than general ones - any clue?\"</strong> - I suspect it was likely a combination of two factors:</p>\n<ul>\n<li>My \"bigger is not better\" observation might only be true for models in the regime of 100+ million parameters. polyBERT and ChemBERTa are both quite small even in comparison to medium sized BERT models from other domains, so they might not have enough capacity to fit the data properly (i.e. they might be below the threshold at which scaling up is no longer beneficial). The way to check this theory would be to compare against something like ModernBERT-small, but ModernBERT doesn't have a \"-small\" variant, I wasn't impressed by the DeBERTa large results,  and CodeBERT only comes in a single size, so I didn't check that.</li>\n<li>The pretraining strategies used by ChemBERTa and polyBERT might not teach the models any useful high-level concepts. I sometimes find that pretraining models on <em>anything</em> is better than using random initial weights (similar to how pretraining convnets on image classification tasks can boost audio classification accuracy), so it is quite possible the pretraining strategies used by the original researches didn't teach the models any useful domain-specific information. Any accuracy gains observed by the original researchers stemmed from other factors (like having a better initial weight distribution, or token embeddings that are more orthogonal to one another).</li>\n</ul>\n<p><strong>\"may I ask if you've done anything to those SMILES with multiple stars (*&gt;2) in your data cleaning? Did you notice any performance change excluding/augmenting them?\"</strong> - I didn't try anything special to account for the variations in placeholder counts. However, I did try replacing all the placeholders with C or At atoms. That seemed to yield small accuracy gains for some properties, but there was no replacement strategy that outperformed the baseline for all properties, and just leaving the placeholders/attachment points as-is had better overall wMAE scores, so I didn't do anything to replace them in my final solution.</p>"
+    },
+    {
+      "id": 3293121,
+      "authorName": "yuhui Yao",
+      "votes": 1,
+      "postDate": "2025-09-23T03:27:54.850000",
+      "content": "<p>thanks for nice information,very nice work</p>"
+    },
+    {
+      "id": 3292004,
+      "authorName": "Zach Chn",
+      "votes": 1,
+      "postDate": "2025-09-20T19:36:43.607000",
+      "content": "<p>Deserved, very nice work</p>"
+    },
+    {
+      "id": 3290480,
+      "authorName": "Guanshuo Xu",
+      "votes": 0,
+      "postDate": "2025-09-17T21:29:01.557000",
+      "content": "<p>Congrats to your second solo win!</p>"
+    },
+    {
+      "id": 3290413,
+      "authorName": "Hamza Abbas",
+      "votes": 0,
+      "postDate": "2025-09-17T19:29:47.173000",
+      "content": "<p>Amazing work James <a href=\"https://www.kaggle.com/jsday96\" target=\"_blank\">@jsday96</a> ! \ud83d\ude80 The way you tackled distribution shifts and label noise with such a thoughtful ensemble of BERT, AutoGluon, and Uni-Mol is super impressive. The Tg post-processing trick was especially clever. \ud83d\udc4f Curious .. did you find AutoGluon consistently outperform your manual ensembles across all properties, or were there cases where the handcrafted approach still held an edge?</p>"
+    },
+    {
+      "id": 3290519,
+      "authorName": "James Day",
+      "votes": 1,
+      "postDate": "2025-09-17T23:49:49.417000",
+      "content": "<p>It is a bit hard to answer your question precisely because:</p>\n<ol>\n<li>Most of my 5-fold cross validation runs with AutoGluon used the \"good\" quality preset &amp; 5 minute time limit for each tabular predictor not \"best\" quality and 2-3 hour time limit. And no \"best\" quality 5-fold run ever had GPU acceleration enabled. I only used heavy configurations like that once I was done tuning all the data preparation settings, at which point I no longer held any data in reserve for testing purposes. </li>\n<li>All of my hyperparameter tuning for most models was done to directly improve my 5-fold cross validation scores, whereas AutoGluon does its own internal cross-validation, which I believe caused the results for other models to be relatively prone to overfitting to my cross validation, thereby causing their scores to be unrealistically \"good\". They had bigger search spaces and ~10x more Optuna trials, thereby letting them viciously exploit any random noise that is present in the test results, possibly in ways that can't be fully mitigated by changing the data partitioning seed after the tuning is done. The existence of AG's internal cross validation means my CV scores for AutoGluon are more analogous to <em>nested</em> 5-fold cross validation than standard 5-fold cross validation, and the number of Optuna trials done to improve them was lower, so I believe my CV results for AutoGluon were more robust.</li>\n</ol>\n<p>That being said, a comparison between a CPU-only \"best\" quality AutoGluon run with a quarter of the usual runtime limit and one of my stronger LightGBM runs is included below.</p>\n<table>\n<thead>\n<tr>\n<th>Property</th>\n<th>AutoGluon score</th>\n<th>LightGBM score</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Tg</td>\n<td>43.1</td>\n<td>42.5</td>\n</tr>\n<tr>\n<td>FFV</td>\n<td>0.0048</td>\n<td>0.0047</td>\n</tr>\n<tr>\n<td>Tc</td>\n<td>0.0241</td>\n<td>0.0241</td>\n</tr>\n<tr>\n<td>Density</td>\n<td>0.022</td>\n<td>0.023</td>\n</tr>\n<tr>\n<td>Rg</td>\n<td>1.27</td>\n<td>1.25</td>\n</tr>\n</tbody>\n</table>\n<p><br></p>\n<p>So, if you take the results at face value, it seems LGBM beat AG on 3/5 properties, with 1 tie, but I'd take those results with a huge grain of salt for the reasons above. Heavy AG configurations beat an ensemble of LGBM + XGB + TabM by a margin of 0.001 - 0.002 on the public leaderboard, and ensembling with the manual models did not yield a public LB improvement, which I viewed as a fairly credible indicator that the manual ensemble was not worth using, more credible than anything observed in cross validation results that I viewed as less-trustworthy. They were perfectly tied on the private leaderboard, so this decision wound up not mattering much - there was no \"wrong\" answer when deciding which semi-final tabular ensemble to incorporate into the final mega-ensemble.</p>\n<p>Broadly speaking, I think the main benefits of my manual involvement were located in the data preparation, post-processing, and non-tabular model selection/tuning aspects of the competition. AutoGluon was embarrassingly hard to beat on the tabular modeling side of things.</p>"
+    },
+    {
+      "id": 3290150,
+      "authorName": "tennogh",
+      "votes": 0,
+      "postDate": "2025-09-17T09:37:19.993000",
+      "content": "<p>Congrats and thank you for sharing.<br>\nInterestingly I tried a similar approach to clean the extra data and it ended it up worsening my LB (possibly because the bias in the datasets is actually good for the final score).</p>\n<p>I had the same experience with Autogluon outperforming my own models, it favored a lot of Tabm for most targets. I wasn't able to exploit the extreme quality setting either, I think it requires &lt;500 features and too much memory for Kaggle notebooks.</p>\n<p>It would be interesting to see scores without Tg to know how much the postprocessing affected the end result (since the scores with no processing are still not reliable due to the data issues). </p>"
+    },
+    {
+      "id": 3290198,
+      "authorName": "James Day",
+      "votes": 0,
+      "postDate": "2025-09-17T12:00:42.637000",
+      "content": "<p>Thanks! You did really well yourself. A few thoughts about your observations:</p>\n<ul>\n<li>I recall getting a <em>slight</em> public LB gain from the external data cleaning &amp; reweighting, but looking back at old submissions it appears to have backfired on the private LB. My best submissions without post-processing are all ones which used a lot of uncleaned external datasets. A haphazardly constructed ensemble that was originally meant to exploit the data leaks scored ~0.087, which is better than my final solution (~0.089 without post-processing). I have a suspicion this means the private LB suffered from some problems similar to the external datasets, it might be more than just the singular Tg bug. I wish they'd share their LB data so we could investigate \ud83d\ude41. </li>\n<li>Interesting that you saw AutoGluon favoring TabM - I didn't pay much attention to what it was using. In manual experiments, pytabkit's TabM implementation worked better than RealMLP or random forests, ~on-par with CatBoost, and a bit worse than XGBoost or LightGBM. pytabkit doesn't support setting sample weights, which may have put it at a disadvantage vs. other libraries; I recall wondering if maybe TabM could beat the other models if I worked around that limitation (similar to how I used TabM in the UM MCTS competition, prior to pytabkit's initial release), but never got around to prioritizing that.</li>\n<li>AutoGluon's \"extreme\" quality preset is capable of running with &gt; 500 features, it just skips some of the models it would ordinarily try. I ran it on a local machine with 96 GB RAM &amp; a 32 GB GPU, so I wasn't constrained by Kaggle notebook memory limits. It still wasn't better than \"best\" quality though.</li>\n<li>Yeah, I'd also be very curious how all the solutions score on clean data. The prospect of a rescore is a bit scary to me though; the problem with being #1 is there's nowhere for me to go but down \ud83d\ude02.</li>\n</ul>"
+    },
+    {
+      "id": 3290244,
+      "authorName": "tennogh",
+      "votes": 0,
+      "postDate": "2025-09-17T12:48:05.123000",
+      "content": "<p>I think extreme quality is identical to best if it skips those models. I wonder if there is really a benefit to using them but I didn't get around testing that.</p>\n<p>Anecdotally my tabular models with no pre or post processing scored between .86 and .91, but they might still benefit from the data problems in some hidden way (I got pretty lucky with the final score). </p>"
+    },
+    {
+      "id": 3519803,
+      "authorName": "EasonDD",
+      "votes": 0,
+      "postDate": "2026-09-02T08:57:46.860000",
+      "content": "<p>Hi jsday96 \u2014 congratulations again on the 1st place finish! I've been studying your open-sourced repo and learned a ton from it. While reading the feature code I noticed something small I wanted to share with you:</p>\n<p>In tabular/train.py, get_feature_vector(), the # GET TORSION FINGERPRINT. block (~line 198) creates the generator with\n<strong>torsion_generator = rdFingerprintGenerator.GetAtomPairGenerator(fpSize=torsion_dim)</strong>\nwhile the variable name and config key suggest it was intended to be GetTorsionGenerator(fpSize=torsion_dim). As written, the \"torsion\" fingerprint is actually a second atom-pair fingerprint at a different size. The same snippet also appears in data_preprocessing/relabeling.py (~line 552) and several old_experiments/fingerprinting_*.py versions.</p>\n<p>Totally not questioning the results \u2014 since the whole pipeline was tuned around the actual computed features, everything remains perfectly valid and reproducible as-is. I just thought you might like to know, in case you want to fix the naming or correct it in a future update. \ud83d\ude0a</p>\n<p>Thanks again for sharing such a complete and educational solution!</p>"
+    },
+    {
+      "id": 3295414,
+      "authorName": "Sterolose",
+      "votes": 0,
+      "postDate": "2025-09-28T17:48:17.053000",
+      "content": "<p>Really deserved, thanks for sharing! From your perspective, what made your solution so robust and stable \u2014 the careful dataset merging, the diverse ensemble, or mainly the Tg post-processing trick?</p>"
+    },
+    {
+      "id": 3295422,
+      "authorName": "James Day",
+      "votes": 2,
+      "postDate": "2025-09-28T18:13:57.347000",
+      "content": "<p>I think post-processing was the main factor.</p>\n<p>More broadly speaking, in most competitions I like to diversify my final submissions by having one that's purely optimized for my local CV (\"trust CV\") + one that's a bit overfitted to the public LB (\"trust LB\"). I think that's a pretty good way to survive shakeup. In this case, the private LB data was more similar to the public LB data than the data I was using for local cross-validation, so the \"trust LB\" submission won.</p>"
+    },
+    {
+      "id": 3292320,
+      "authorName": "rezayov",
+      "votes": 0,
+      "postDate": "2025-09-21T15:38:02.523000",
+      "content": "<p>Tunak Tunak tun tunak tunak tun tunak tunak tun da da da</p>"
+    },
+    {
+      "id": 3290111,
+      "authorName": "Quang D\u0169ng",
+      "votes": 0,
+      "postDate": "2025-09-17T07:17:53.553000",
+      "content": "<p>It\u2019s beautiful! Looking forward to the code \ud83d\udc40</p>"
+    },
+    {
+      "id": 3290120,
+      "authorName": "Kaiser",
+      "votes": 0,
+      "postDate": "2025-09-17T07:55:40.653000",
+      "content": "<p>Woa , thank for sharing solution </p>"
+    }
+  ]
+}
