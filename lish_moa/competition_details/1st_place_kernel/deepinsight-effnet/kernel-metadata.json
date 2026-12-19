@@ -1,0 +1,29 @@
+{
+  "id": "markpeng/deepinsight-efficientnet-b3-noisystudent",
+  "id_no": 12669855,
+  "title": "DeepInsight EfficientNet-B3 NoisyStudent",
+  "code_file": "deepinsight-efficientnet-b3-noisystudent.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "",
+    "markpeng/gen-efficientnet-pretrained",
+    "markpeng/gen-efficientnet-pytorch",
+    "markpeng/iterative-stratification",
+    "markpeng/pytorch-lightning"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "lish-moa"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:a5275e61744eea414cf20f7188839b454cb4e9abfaaba6693bfb2ffb58fb4d2c",
+  "machine_shape": "Gpu"
+}

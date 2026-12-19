@@ -1,0 +1,44 @@
+{
+  "id": "markpeng/final-best-lb-cleaned",
+  "id_no": 13316384,
+  "title": "final_best_LB_cleaned",
+  "code_file": "final-best-lb-cleaned.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "markpeng/2heads-looper-super-puper-markpeng",
+    "markpeng/deepinsight-efficientnet-v7-b3",
+    "markpeng/deepinsight-resnest-v2-resnest50-output",
+    "markpeng/gen-efficientnet-pretrained",
+    "markpeng/gen-efficientnet-pytorch",
+    "nischaydnk/inference-best-lb",
+    "yasufuminakama/iterative-stratification",
+    "markpeng/pytorch-ranger",
+    "markpeng/pytorch-lightning",
+    "markpeng/pytorch-optimizer",
+    "ryati131457/pytorchtabnet",
+    "markpeng/resnest",
+    "kozistr/umaplearn"
+  ],
+  "kernel_sources": [
+    "",
+    "nischaydnk/fork-of-moa-pytorch-feature-engineering-7dd1e3",
+    "nischaydnk/simple-nn-using-old-cv",
+    "kibuna/dummytestfeatures",
+    "kibuna/503-203-tabnet-with-nonscored-features-train",
+    "kibuna/kibuna-nn-hs-1024-last-train"
+  ],
+  "competition_sources": [
+    "lish-moa"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:c87ecab24a46ae164699eab2d5627a2a09fea4462dabf57c3034cd43c46c7cb8",
+  "machine_shape": "Gpu"
+}

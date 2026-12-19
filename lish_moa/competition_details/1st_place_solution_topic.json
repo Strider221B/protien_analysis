@@ -1,0 +1,222 @@
+{
+  "topic": {
+    "id": 201510,
+    "title": "1st Place Winning Solution - Hungry for Gold",
+    "authorName": "Mark Peng",
+    "commentCount": 30,
+    "votes": 297,
+    "postDate": "2020-12-05T11:33:45.121000"
+  },
+  "comments": [
+    {
+      "id": 2257058,
+      "authorName": "Aryan Garg",
+      "votes": 3,
+      "postDate": "2023-05-13T01:15:59.333000",
+      "content": "<p>Still relevant, super informative and loads to learn from this!! Thank you so much!</p>"
+    },
+    {
+      "id": 1106133,
+      "authorName": "Mark Peng",
+      "votes": 12,
+      "postDate": "2020-12-08T15:05:44.660000",
+      "content": "<p>Hi Everyone,</p>\n<p>We have also made our best submission notebook public!</p>\n<p><strong>Original Version:</strong><br>\n<a href=\"https://www.kaggle.com/nischaydnk/fork-of-blending-with-6-models-5old-1new/\" target=\"_blank\">https://www.kaggle.com/nischaydnk/fork-of-blending-with-6-models-5old-1new/</a><br>\n<strong>Cleaned Version:</strong><br>\n<a href=\"https://www.kaggle.com/markpeng/final-best-lb-cleaned/\" target=\"_blank\">https://www.kaggle.com/markpeng/final-best-lb-cleaned/</a></p>\n<p>Cheers!</p>"
+    },
+    {
+      "id": 1104209,
+      "authorName": "Yassine Alouini",
+      "votes": 4,
+      "postDate": "2020-12-06T17:50:08.867000",
+      "content": "<p>That's a brilliant solution and probably the best write-up I have read over the last months. Congratulations again!<br>\nOne question: which tool did you use to make the diagrams? :p <br>\nIs it <a href=\"https://docs.google.com/drawings\" target=\"_blank\">https://docs.google.com/drawings</a> or <a href=\"https://app.diagrams.net/\" target=\"_blank\">https://app.diagrams.net/</a> maybe? </p>"
+    },
+    {
+      "id": 1105132,
+      "authorName": "Mark Peng",
+      "votes": 4,
+      "postDate": "2020-12-07T14:44:09.580000",
+      "content": "<p><a href=\"https://www.kaggle.com/yassinealouini\" target=\"_blank\">@yassinealouini</a> Thanks! I'm glad that you like it!<br>\nMaybe it is a bit hard to believe, but the diagrams were just drawn by a mouse using <a href=\"https://docs.google.com/presentation/u/0/\" target=\"_blank\">Google Slides</a>. I didn't use any tools. It took some time and patience though!</p>"
+    },
+    {
+      "id": 2216670,
+      "authorName": "Raja_Hussain53",
+      "votes": 0,
+      "postDate": "2023-04-10T09:01:44.117000",
+      "content": "<p>The code is brilliant. could you please guide me what are Multi-labels or (Y-variables), which to be predicted ? either they are drugs or protein targets ?</p>"
+    },
+    {
+      "id": 1106749,
+      "authorName": "Yassine Alouini",
+      "votes": 1,
+      "postDate": "2020-12-09T05:00:03.663000",
+      "content": "<p>Google slides for the win then. Content + patience beats tools I guess. ;)<br>\nCongrats again.</p>"
+    },
+    {
+      "id": 1103268,
+      "authorName": "Aditya Soni",
+      "votes": 3,
+      "postDate": "2020-12-05T19:17:24.837000",
+      "content": "<p>Congratulations! This is one of the most detailed write-up with open source code  for the first place that I have seen here!<br>\nThanks!</p>"
+    },
+    {
+      "id": 1102883,
+      "authorName": "Ahmed Sabry",
+      "votes": 3,
+      "postDate": "2020-12-05T12:45:14.233000",
+      "content": "<p>congratulations, needs a quiet place to read it and learn from it.<br>\nnice acheivement! </p>"
+    },
+    {
+      "id": 1105060,
+      "authorName": "Gryffindor",
+      "votes": 2,
+      "postDate": "2020-12-07T13:49:18.767000",
+      "content": "<p>Congratulations..and Thanks for sharing such a detailed explanation.</p>"
+    },
+    {
+      "id": 1104139,
+      "authorName": "Theo Viel",
+      "votes": 2,
+      "postDate": "2020-12-06T16:47:55.760000",
+      "content": "<p>Congratz again, and thanks for the very nice &amp; detailed write-up!</p>"
+    },
+    {
+      "id": 1105128,
+      "authorName": "Mark Peng",
+      "votes": 1,
+      "postDate": "2020-12-07T14:38:46.970000",
+      "content": "<p><a href=\"https://www.kaggle.com/theoviel\" target=\"_blank\">@theoviel</a> Thanks!</p>"
+    },
+    {
+      "id": 1103469,
+      "authorName": "Kouki",
+      "votes": 2,
+      "postDate": "2020-12-05T23:44:43.450000",
+      "content": "<p>Congratulations! Mark and the team!<br>\nThank you for sharing this detailed explanation. I'm going to read the codes, thank you sooo much!<br>\nI'm curious that you used only 1 seed for some single models. What's the reason behind it? Intuitively, more seeds, better in my beginner's feeling. </p>\n<p>Deep Insight performed so well, amazing! <br>\nWhen you shared the idea in discussion, it looked amazing but I couldn't understand it. I mean, I'm too inexperienced. I try to understand it again. </p>\n<p>Again, thank you and congratulations! </p>"
+    },
+    {
+      "id": 1103474,
+      "authorName": "Mark Peng",
+      "votes": 2,
+      "postDate": "2020-12-05T23:56:02.577000",
+      "content": "<p>Thanks <a href=\"https://www.kaggle.com/kokitanisaka\" target=\"_blank\">@kokitanisaka</a> ! Regarding the reason of using only 1 seed, the major problem is regarding the 2-hours inference time limit in the submission, or we would like to use multiple seeds for sure!</p>\n<p>Each DeepInsight CNN took about 8 minutes to generate the public test set, and around 20 minutes for the private test set. Therefore, we need to spare our inference time for other powerful models! </p>\n<p>Although in our Best CV blend (5th place on private LB), we do have trained two DeepInsight ResNeSt models with different seeds!</p>"
+    },
+    {
+      "id": 1103144,
+      "authorName": "Annie Tran",
+      "votes": 2,
+      "postDate": "2020-12-05T16:52:24.400000",
+      "content": "<p>This is amazing. Thank you for sharing :)</p>"
+    },
+    {
+      "id": 1102965,
+      "authorName": "Jagadish Sivakumar",
+      "votes": 2,
+      "postDate": "2020-12-05T14:17:50.717000",
+      "content": "<p>Congrats team: Hungry for Gold \ud83d\udc4d</p>"
+    },
+    {
+      "id": 1102899,
+      "authorName": "REWE-XM",
+      "votes": 2,
+      "postDate": "2020-12-05T13:09:07.397000",
+      "content": "<p>Congratulation to your team! Thanks a lot for the clear and details description!</p>"
+    },
+    {
+      "id": 1102878,
+      "authorName": "kushal Agrawal",
+      "votes": 2,
+      "postDate": "2020-12-05T12:38:29.007000",
+      "content": "<p><a href=\"https://www.kaggle.com/markpeng\" target=\"_blank\">@markpeng</a> Congratulations Mark and team.</p>"
+    },
+    {
+      "id": 1102846,
+      "authorName": "Never$",
+      "votes": 2,
+      "postDate": "2020-12-05T11:43:05.233000",
+      "content": "<p>Congratulations Mark!<br>\nThank you for sharing the details of your solution.<br>\nI'll read and study your code!</p>"
+    },
+    {
+      "id": 1159426,
+      "authorName": "Jun Kudo",
+      "votes": 1,
+      "postDate": "2021-01-19T08:44:23.023000",
+      "content": "<p>Congratulation to your team!! thank you for sharing</p>"
+    },
+    {
+      "id": 1109671,
+      "authorName": "Sharlto Cope",
+      "votes": 1,
+      "postDate": "2020-12-12T00:09:32.343000",
+      "content": "<p>Congratulation for the 1st position. Thank you for detail explanation for the solution.</p>"
+    },
+    {
+      "id": 1109628,
+      "authorName": "Sripaad Srinivasan",
+      "votes": 1,
+      "postDate": "2020-12-11T22:27:11.043000",
+      "content": "<p>Congratulations on the win <a href=\"https://www.kaggle.com/markpeng\" target=\"_blank\">@markpeng</a>!!! Thank you for such a detailed explanation. It showed me how much work there is to be done.\ud83d\ude04 </p>"
+    },
+    {
+      "id": 1103601,
+      "authorName": "something4kag",
+      "votes": 1,
+      "postDate": "2020-12-06T04:14:15.883000",
+      "content": "<p>Congratulations to the 1st place team!  Excellent write up here Mark, was looking forward to the parts on DeepInsight and of course the overall solution.  Do you think the Swap Noise augmentation contributed to the diversity of these models? Or were CNNs better predictors for some targets than other NNs/TabNet?  Thanks for bringing awareness of DeepInsight and all your contributions (and all in the team) here.  </p>"
+    },
+    {
+      "id": 1105129,
+      "authorName": "Mark Peng",
+      "votes": 0,
+      "postDate": "2020-12-07T14:40:55.340000",
+      "content": "<p>Thanks, I think Swap Noise mainly plays the role of regularization and making the model more robust. I won't say that CNNs are better predictors for some targets than NN/TabNets.</p>"
+    },
+    {
+      "id": 1103337,
+      "authorName": "Helen",
+      "votes": 1,
+      "postDate": "2020-12-05T20:32:39.153000",
+      "content": "<p>Congrats! Thanks for sharing such a detailed solution! Even with the source code! Bravo!</p>"
+    },
+    {
+      "id": 3121898,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2025-02-12T04:42:12.450000",
+      "content": ""
+    },
+    {
+      "id": 1111977,
+      "authorName": "",
+      "votes": 1,
+      "postDate": "2020-12-14T07:16:12.127000",
+      "content": ""
+    },
+    {
+      "id": 2377752,
+      "authorName": "Sahil Shah19",
+      "votes": 1,
+      "postDate": "2023-08-07T10:09:27.690000",
+      "content": "<p>Thanks very much \ud83d\ude03</p>"
+    },
+    {
+      "id": 1157019,
+      "authorName": "PiotrMechli\u0144ski",
+      "votes": 1,
+      "postDate": "2021-01-17T15:30:56.560000",
+      "content": "<p>Thanks for sharing, great article.</p>"
+    },
+    {
+      "id": 1115923,
+      "authorName": "Zi-Yuan Hu",
+      "votes": 1,
+      "postDate": "2020-12-16T17:14:45.587000",
+      "content": "<p>Thanks for sharing! Congratulation!</p>"
+    },
+    {
+      "id": 1108448,
+      "authorName": "AdrienB",
+      "votes": 1,
+      "postDate": "2020-12-10T16:52:29.197000",
+      "content": "<p>What an explanation ! Thanks !</p>"
+    }
+  ]
+}

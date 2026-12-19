@@ -1,0 +1,22 @@
+id,title,authorName,commentCount,votes,postDate
+180381,Looking for a Team Megathread,maggiemd,221,48,2020-09-04 19:18:53.241000
+181436,Welcome to the MOA Prediction Challenge!,mrbhbs,63,71,2020-09-08 19:46:24.751000
+195170,New data file available: train_drug.csv,inversion,57,116,2020-11-03 20:35:08.322000
+180383,New to Machine Learning or to Kaggle? Check this out.,maggiemd,26,29,2020-09-04 19:19:36.312000
+201510,1st Place Winning Solution - Hungry for Gold,markpeng,30,297,2020-12-15 13:12:01.243000
+196913,Some tips to avoid overfitting,cpmpml,129,285,2020-11-13 10:50:05.395000
+184005,Competition Insights,matthewmasters,137,500,2020-09-19 00:47:57.640000
+198602,Probability Calibration,tolgadincer,6,32,2020-11-22 03:31:48.718000
+233838,Please share drug names also ,,1,4,2021-04-21 12:01:14.689000
+202256,2nd Place Solution - with 1D-CNN (Private LB: 0.01601) ,baosenguo,37,218,2020-12-09 07:17:54.520000
+190467,TabNet vs NODE,gogo827jz,15,49,2020-10-11 22:37:41.508000
+195378,DeepInsight: Transforming MoA Tabular Data to Images for CNNs,markpeng,38,135,2020-11-05 04:47:30.428000
+200540,[Update]Augmentation is all you need,daishu,32,82,2020-12-01 00:38:41.933000
+191621,A list of tips,yassinealouini,98,166,2020-10-17 14:44:43.391000
+200525,Congratulations to the final winners!,gogo827jz,31,79,2020-12-01 00:11:10.168000
+201437,Feature Engineering: Independent vs. Dependent FE's,yuqizheng,3,2,2020-12-05 03:11:36.615000
+312975,PyTorch newly added built-in CrossEntropyLoss function with Label Smoothing,mehrdadghafoori,0,3,2022-03-15 03:07:30.964000
+192211,(L.B.- 0.01839) Single NN Model---Useful Links,kushal1506,142,222,2020-10-20 15:54:51.780000
+200609,Post-Processing Based on Drug Classification (15th place),dmitryvyudin,11,23,2020-12-01 15:33:53
+190175,"Fixing ""Submission CSV Not Found"" and similar errors",sudhanshuraheja,10,19,2020-10-10 13:47:09.452000
+Next Page Token = 2

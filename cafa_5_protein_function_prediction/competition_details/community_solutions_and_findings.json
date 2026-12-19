@@ -1,0 +1,392 @@
+{
+  "434064": {
+    "title": "Private 2nd/Public 5th solution: Py-Boost and GCN",
+    "author": "Btbpanda",
+    "post_date": "2023-08-23 20:42:14.987000",
+    "votes": 59,
+    "comment_count": 7,
+    "content": "Hi everyone!\n\nFirst, thanks to Kaggle and CAFA teams for the competition. The task we were solving was both important and challenging and even though there were some frustrating moments such as low protein amount in the LB and unobvious evaluation code, we enjoyed a lot while solving this problem.\n\nHere is a brief overview of public 5th place solution:\n1) Sequence embedding\nWe tried to use the following embedding list: T5, esm2-large, ankh-large. Finally, the most of the models used only T5, but some of them used concat of T5+ESM. In addition, we concatenated one-hot taxon features to embedding. We selected only taxons that are good enough represented in both train and test features, around 30 totally, other taxons where merged into single group.\n2) Base models\nValidation\nWe were not able to create a validation scheme better than a simple 5 fold CV. We had some experiments on the topic but other CV schemes lead to the models with less LB score.\nPy-boost\nThe best performed models on both CV and LB are from Gradient Boosting family. We used my own GBDT implementation called py-boost. I made it few years ago especially to deal with extreme multi-output datasets since it was my main research area at that time. It works on GPU only and it is able to train multi-label tens on even hundreds times faster than  popular well known implementations. You can check py-boost on the [github](https://github.com/sb-ai-lab/Py-Boost) or read our NeurIPS [paper](https://arxiv.org/pdf/2211.12858.pdf) where we explain all the strategies to speed-up multi-output training.\n\nLocally I was able to fit 4.5к output (3000/1000/500) py-boost on a single V100 32GB GPU and it takes about 1.5 hour for a single fold.\nLogistic Regression\nWe also trained a simple 13к output Logistic Regression. It shows much less performance than GBDT on the popular terms, but is able to perform on rare outputs.\nNeural networks\nIn the ensemble of models, we used a slightly modified version of the public notebook [Pytorch,Keras,Etc 3 Blend, CAFA metric, etc](https://www.kaggle.com/code/alexandervc/pytorch-keras-etc-3-blend-cafa-metric-etc#Optimizer-%22Sophia%22-sometimes-better-than-Adam). The only difference was the best cross-validated combination of hyperparameters averaged many times.\n3) Alternative modelling approach - predicting the conditional probabilities\nThis approach was discovered at the beginning of the competition thats why it makes some wrong assumptions about the data. But somehow it becomes useful for us for both CV and LB. The main advantage of this approach is utilising the OBO graph on the inference phase and it helps to make a prediction even for terms that were not used in training. Here are the main points:\n\n- We assume, that term can exist for the protein only if at least one of its parents exist. This is wrong. In real, if term exists, all its parents exist too because of the propagation rules.\n\n- We reformulate classic multi-label scheme where target matrix of shape (n_protein, n_terms) consists of 0 and 1 to the new scheme. Now targets can be 0, 1 and NaN. Term for the protein will have NaN value in matrix if there is no parent term with value 1. \n\n- During model training phase NaN cells in the target matrix are masked and ignored\n\n- Now, our model outputs the conditional probabilities of term in case of at least one of its parents exist. On the inference phase we need to transform it back to the raw probabilities\n\n- Transformation is made in the order defined by graph. When we process the term, all its parents are already processed and have raw probabilities. All terms are included to the scheme, even they are not used in training. For the terms that were not used for training, we used prior mean.\n\n- While processing the term, we make another wrong assumption, that parents probabilities for the term are independent. But if we assume that, according to [1], we can calculate raw probability for term as\n\n p_term_raw = p_term_cond * (1 - (1 - p_parent_0_raw) * (1 - p_parent_1_raw) * ... * (1 - p_parent_N_raw)). \n\n Remember that while we processing the term, all its parents already have raw probabilities calculated.\n\n\nThat approach scores better on both CV and LB, but not to much. The main advantage of it is that models are very different from classic multi-label approach and combining it all together boosts our score a lot. We apply this technique for GBDTs and LogRegs, so finally we had 2 GBDTs, 2 LogRegs and single blended NN as the base models\n4) Stacking with GCN\nWe used graph convolution network to aggregate all the predictions. It is trained for the node classification task where each node is a term and each protein is a graph (but all the proteins have the same adjastency matrix). As the node features we used base models predictions together with node embedding trained from scratch. We also added GO annotations features described in the next section.\n\nOne interesting feature we discovered by just making a mistake. On the inference stage we have wrong model ids but still get a good score, so we made a kind of test time augmentations by averaging the predictions with shuffled models.\n\nAnother important thing I should mention is about the metric. As far as I understand, we are evaluated only on protein/ontology pairs that are experimentally found. So, if ones we predict a term from ontology that does not exist, we will not get any penalty at all! That means, that we need actually to estimate the conditional probability of term in case when its ontology exists.  So the correct way to fit a final stacker model for ontology X is to truncate the sample and take only the proteins that contain the terms from ontology X. It gives some small boost to the score and speed-up the computations. \n5) GO annotations\nWe discovered the GO annotations dataset provided by the [link](http://ftp.ebi.ac.uk/pub/databases/GO/goa/UNIPROT/goa_uniprot_all.gaf.gz). They provide not only labelling but also the evidence codes of each term. We separated the codes that Kaggle suppose to be experimental (hope we understood it correctly) from the electronic codes. So we can use electronic labelling as the features to predict experimental given by Kaggle. From our analysis we discovered that about 30% of electronic labels becomes experimental, so using it as model feature performs better than just adding it as is. Experimental labelling was added as is for about 500 proteins we were able to find in this dataset. We also added raw labelling that MT provided if we can not observe it in our dataset. The last step almost didn't change our score, so that sources are almost the same. \n6) Postprocessing\nWe also used the OBO graph to make a post processing. The problem of ML model prediction of protein terms is that it is inconsistent. Following to propagation rule that is applied to the target (I checked it in the CAFA-Evaluator [repo](https://github.com/BioComputingUP/CAFA-evaluator)) if term exists, all its parents assumed to exist too. So, consistent model will never predict the probability for parent lower than term probability. But our models don't care about it at all. So we can manually fix this situation. Our final term prediction is the average of term probability, maximum propagated children probability, and minimum propagated parents probability. That trick boosts score just a little on the LB but hope it makes model a little bit more stable.\nP.S.\nWe wish a good luck for all the competitors since of course as many of you we expect a big shake up this time. I hope all our work will not be wasted :). Looking forward to see the final results\n\nUpdate All the solution code is open source now and available at [Github](https://github.com/btbpanda/CAFA5-protein-function-prediction-2nd-place)",
+    "top_comments": [
+      {
+        "author": "Marília Prata",
+        "date": "2023-08-23 20:57:01.880000",
+        "votes": 7,
+        "content": "Thank you for sharing yours Py-Boost and GCN solution, on such high level competition.\n\nCongratulations too for the 5th position."
+      },
+      {
+        "author": "hoho",
+        "date": "2023-08-24 02:04:51.050000",
+        "votes": 6,
+        "content": "Thanks for sharing!\n\n- 1. I think using taxons is a great idea, but I didn't see anyone using it in public notebook. Selecting the features in taxons is critical, could you please give me more information about it? Did you use term label or ESM features to determine which \"are good enough represented\"? How much improvement when concat these 30 features?\n\n- 3 and 6. Great idea. I think they were not wrong assumptions, but some hidden condition in the propagation rules and priori knowledge. But very difficult to understand and implement into the model or pre-/post-processing. Especially the postprocessing part, I think it is the \"simplest\" way to boost the score, but I didn't make it work. I'm still trying to understand it better. \n\n\nBTW, I expect a big shake-up, but the shake-up will not \"shake\" you, haha, congratulations in advance!"
+      },
+      {
+        "author": "Slow",
+        "date": "2023-08-24 01:15:49.527000",
+        "votes": 6,
+        "content": "Thank you for sharing yours sharing btbpanda! Congratulations! Your GCN solution is so amazing!"
+      },
+      {
+        "author": "Mystic Shadow",
+        "date": "2023-08-24 17:41:41.017000",
+        "votes": 4,
+        "content": "So great! Nice learning for me :)"
+      },
+      {
+        "author": "Muhammad Usman",
+        "date": "2023-08-24 03:30:46.917000",
+        "votes": 4,
+        "content": "Congratulations on your 5th position. \n\nYour solution was amazing."
+      },
+      {
+        "author": "Henri Upton",
+        "date": "2023-08-29 13:35:24.443000",
+        "votes": 2,
+        "content": "so nice approach, i am so shocked of the level of your ideas so far. Will definitely check for py-boost documentation ! Congratulations for your work :)"
+      }
+    ]
+  },
+  "552065": {
+    "title": "Preprint Top2 solution ",
+    "author": "",
+    "post_date": "2024-12-17 13:16:14.906000",
+    "votes": 9,
+    "comment_count": 0,
+    "content": "Happy to share the paper on the top2 solution for CAFA5.\n\n[https://arxiv.org/abs/2412.04529](https://arxiv.org/abs/2412.04529)\n\nShort write-up is here: [https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/434064](https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/434064)\n\nGithub link: [https://github.com/btbpanda/CAFA5-protein-function-prediction-2nd-place](https://github.com/btbpanda/CAFA5-protein-function-prediction-2nd-place)",
+    "top_comments": []
+  },
+  "464437": {
+    "title": "3rd Place Solution for the CAFA 5 Protein Function Prediction",
+    "author": "tito",
+    "post_date": "2023-12-30 12:41:08.658000",
+    "votes": 31,
+    "comment_count": 9,
+    "content": "Thanks to Kaggle and hosts for organising such an interesting competition.\n\nThis competition task:\"Predict the function of this protein using any available data\" was linked to the fundamental of biology, making it a very exciting experience for me.\n\nThanks also to the community, the discussions and notebooks were very helpful.\nOverview\nI used the following NN models.\n\n\nProtein Sequence\nI have extracted embeddings using protein language models from a protein sequence.\n\nThe models I used include T5, ESM2t36, ESM2t48, and combinations of these.\nTaxonomy Data\nI one-hot encoded the taxonomy data and combined it with embeddings generated by protein language models. \n\nDuring this process, only the 90 taxonomy IDs included in the test data were used.\nNon-Experimental Annotation\nThe [evidence codes](https://geneontology.org/docs/guide-go-evidence-codes/) of UniProt GOA annotations consist of 13 experimental labels and 11 non-experimental labels.\n\nExperimental labels are used as GT and non-experimental labels are not used in training data.\n\nSo I extracted non-experimental labels from UniProt GOA data and used it  as additional features. \n\nThe non-experimental labels were one-hot encoded and transformed into a tensor of dimensions (batch size, 11, number of GT labels). \n\nThen this tensor is processed using a 1D-CNN which kernel_size is 1.\n\n\nValidation Data\nThe training data was created from experimental annotations in UniProtKB as of November 17, 2022, and the test data (private leaderboard) consists of data experimentally verified after August 22, 2023. \n\n\n\nTherefore, I approached the validation strategy as if it were time-series data.\n\nValidation data was created by extracting experimental annotations from the latest UniProtKB data at the time of the competition, and any sub-ontology data which wrere annotated in the training data was excluded from the validation data.",
+    "top_comments": [
+      {
+        "author": "Dan Ofer",
+        "date": "2024-01-14 10:01:45.040000",
+        "votes": 1,
+        "content": "Did you make multiple DL models, per embedding source? Or did you concatenate all the embeddings from the different PLM models together and use that as one model? \n\n- Did you do CV predictions?"
+      },
+      {
+        "author": "Dan Ofer",
+        "date": "2024-01-08 11:27:11.497000",
+        "votes": 1,
+        "content": "For the Non-Experimental Annotations, why did you use a 1d CNN, rather than embeddings or an MLP to transform them?"
+      },
+      {
+        "author": "yangfa",
+        "date": "2024-05-28 12:56:25.773000",
+        "votes": 0,
+        "content": "can you please provide your code? I'll learn a lot from it😀"
+      },
+      {
+        "author": "Dan Ofer",
+        "date": "2024-05-06 08:20:00.993000",
+        "votes": 0,
+        "content": "Has your code/repo been made available yet?\n\nThanks!"
+      },
+      {
+        "author": "",
+        "date": "2025-11-09 15:36:25.197000",
+        "votes": 0,
+        "content": ""
+      },
+      {
+        "author": "",
+        "date": "2024-02-06 15:44:45.683000",
+        "votes": 0,
+        "content": ""
+      }
+    ]
+  },
+  "433732": {
+    "title": "First Kaggle competition : 10th place public leaderboard; Nth place private leaderboard",
+    "author": "ZMC",
+    "post_date": "2023-08-22 18:01:30.364000",
+    "votes": 25,
+    "comment_count": 17,
+    "content": "Introduction\nFirstly I want to thank the organizers for a very nice competition - having it based on Kaggle opened up submissions to a wider range of people compared to previous iterations when mainly specialist labs showed results so the wider net of people being exposed to CAFA is really gratifying to see. My team worked hard on this problem and although we fell short in the rankings it is humbling to look back at the progress we made. Both of us are molecular biologists with only limited bioinformatics and machine learning experience - so this competition was something of a trial by fire and we learned a lot from taking part.\nApproach\nWe used these datasets in our model: \n\n1) Prot-T5, ESM2, and Ankh Protein Language Model (PLM) embeddings. We carried out no further modifications or finetuning on the output of PLMs, only conversion to float32 to save memory. \n\n2) A single binary matrix representing species taxonomy for each protein.\n\n3) Text information obtained by tf-idf of abstract information from academic papers associated with each protein\n\nFor GO labels, we separately identified 1500 BPO, 800 CCO, and 800 MFO terms from each ontology for each model to classify by taking the top N labels sorted by IA*frequency. \n\nDatasets were sorted in alphabetical order to ensure identical ordering across datasets as well as removal of single duplicate row in test data. \n\nWe made a simple dense neural network in keras that takes these as separate inputs before concatenating them into a final layer that attempts to predict every label from a single GO ontology/domain. We used binary cross entropy (BCE) as our loss function and Adam optimizer with lr=0.0003 and a simple lr scheduler. We further used the IA weights as class_weight when calling model.fit(). We added dropout and batch normalization layers to our model as well.\n\nOur model was trained with KFold = 5 across 5 different random splits of the training data before a simple average of predictions was made for each ontology/domain and the results concatenated. \n\nOne interesting thing we observed is that Ridge regression sometimes performed better on PLM embeddings compared to a neural network for some ontologies, which was unexpected and might indicate underfitting for the neural network. \nWhat didn't work\nProtBert embeddings performed poorly and were not utilized at all. \n\nData from STRING did not prove helpful in the final model. \n\nWe attempted to use a separate transformer layer that takes in label embeddings created with Anc2Vec ([https://academic.oup.com/bib/article/23/2/bbac003/6523148](https://academic.oup.com/bib/article/23/2/bbac003/6523148)) but it did not improve model performance.\n\nWe attempted to use a hierarchy aware loss function ([https://papers.nips.cc/paper/2020/file/6dd4e10e3296fa63738371ec0d5df818-Paper.pdf](https://papers.nips.cc/paper/2020/file/6dd4e10e3296fa63738371ec0d5df818-Paper.pdf)) but it did not perform better than BCE.\nScores\nUsing merely the PLM embeddings along with taxonomic information we obtained a public leaderboard (PL) score of about 0.55. Including text information increases the PL score to ~0.58.\n\nEnsembling with a public ensemble notebook ([https://www.kaggle.com/code/adaluodao/merge-datasets](https://www.kaggle.com/code/adaluodao/merge-datasets)) increases PL score to ~0.62.\nEDIT\n4th place overall! \n\nCode used to generate our models can be found here:\n\n[https://github.com/zongmingchua/cafa5](https://github.com/zongmingchua/cafa5) \n\nFinal ensembling is shown here:\n\n[https://www.kaggle.com/code/zmcxjt/merge-datasets](https://www.kaggle.com/code/zmcxjt/merge-datasets)",
+    "top_comments": [
+      {
+        "author": "Slow",
+        "date": "2023-08-23 07:13:09.137000",
+        "votes": 2,
+        "content": "Congratulations, [@zmcxjt](https://www.kaggle.com/zmcxjt) ! Although this is your first time participating, you have achieved such a good ranking! Your plan is very helpful, especially using \"2) A single binary matrix representing species taxonomy for each protein\" and \"3) Text information obtained by tf-idf of abstract information from academic papers associated with each protein\"."
+      },
+      {
+        "author": "Tilii",
+        "date": "2023-08-22 18:26:36.487000",
+        "votes": 2,
+        "content": "My team worked hard on this problem and although we fell short in the rankings it is humbling to look back at the progress we made.\n\nGiven your background, I would hardly consider that you fell short.\n\nThere are many nice ideas in your solution. I haven't thought about adding text-based information, though it makes sense in retrospect. I don't think that would necessarily work as a general solution because many proteins are not correctly annotated. Still, for relatively well studied organisms that are targeted in this competition it should work."
+      },
+      {
+        "author": "KUMMARI VASANTHI",
+        "date": "2023-08-23 14:38:38.467000",
+        "votes": 1,
+        "content": "Congratulations on your impressive 10th place finish on the public leaderboard!!!"
+      },
+      {
+        "author": "ISAKA Tsuyoshi",
+        "date": "2023-08-23 08:59:35.027000",
+        "votes": 1,
+        "content": "Congratulations on achieving a high ranking in your first participation! Thank you for always contributing to the discussions with valuable insights.\n\n  \"3) Information about the academic abstracts related to each protein, obtained through tf-idf processing of the text.\"\n\nThis idea is absolutely brilliant! I never thought of that.\n\n  \"ProtBert embedding performance was low, and it was not used at all.\"\n\nIn my experiments as well, concatenating ProtBERT rather led to a decline in score. I suspect this might be due to a lower information density compared to others like T5. However, when I reduced the dimensions of ProtBERT to 3dims using UMAP/tSNE and added it, the score improved. I think this was because the information was compressed."
+      },
+      {
+        "author": "Darek Kłeczek",
+        "date": "2023-08-22 21:17:49.330000",
+        "votes": 1,
+        "content": "Congratulations and thanks for a detailed write up! STRING and Anc2Vec didn't work for us either, glad to see your experience is consistent here."
+      },
+      {
+        "author": "Anton M",
+        "date": "2023-08-22 19:23:10.947000",
+        "votes": 1,
+        "content": "Hi [@zmcxjt](https://www.kaggle.com/zmcxjt), thank you for sharing details on your approach. I'm new to these kind of competitions and don't have possess any domain knowledge, so may I ask a few questions:\n\n  For GO labels, we separately identified 1500 BPO, 800 CCO, and 800 MFO terms from each ontology for each model \n\nWere you submitting  all 1500+800+800  for each protein or did further pre-selection?\n\nI was banging my head a lot about how to do the final selection for submission due to this  [line](https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/overview/evaluation), which I probably misunderstood\n\n  Finally, to limit prediction file sizes, one target cannot be associated with more than 1500 terms for MF, BP, and CC subontologies combined. \n\nI read it as: for each protein, the evaluation code will take up to 500 labels from each ontology, so  there is no point to provide more than 1,500 per protein and one needs to come up with a ranking scheme.\n\n  We further used the IA weights as class_weight when calling model.fit(). We added dropout and batch normalization layers to our model as well.\n\nDid you experiment with other schemes to weigh positive labels? (maybe  IA*frequency that you mentioned above)? In my not-so-ideal validation scheme, I was comparing the inverse frequency scheme with IA*frequencyfor an MLP  but my validation scheme is not ideal, and I forgot to test the simpler IA weights.\n\n  We further used the IA weights as class_weight when calling model.fit(). We added dropout and batch normalization layers to our model as well\n\nI've seen people  [arguing](http://karpathy.github.io/2019/04/25/recipe/) against combining batch norm and dropout citing this [paper](https://arxiv.org/abs/1801.05134) but your stellar results suggest that potential drop in performance is limited after all!"
+      },
+      {
+        "author": "common-people",
+        "date": "2025-11-06 07:57:36.273000",
+        "votes": 0,
+        "content": "hello, sir, I am wondering if the 3 specialists is better than a generalist model, did you do annealing experiment in this side. Then I also have a question, how you choose the topk label for 3 specialist, if it is IA * frequency?Then the loss should also be multiply with the weight of IA, simply multiply with IA?Im I correct, because I tried this in CAFA6 and found it did not work in my experiment"
+      },
+      {
+        "author": "common-people",
+        "date": "2025-11-05 05:21:59.767000",
+        "votes": 0,
+        "content": "Hello， sir， did you have the esemble notebook offline, because the link could not be used now"
+      },
+      {
+        "author": "Dan Ofer",
+        "date": "2024-01-08 09:41:52.800000",
+        "votes": 0,
+        "content": "Didja try [ProteinBert](https://doi.org/10.1093/bioinformatics/btac020) (not ProtBert!) embeddings? (e.g. Global layer rep)?\n\n[https://github.com/nadavbra/protein_bert](https://github.com/nadavbra/protein_bert)"
+      },
+      {
+        "author": "Tilii",
+        "date": "2023-12-20 18:34:33.203000",
+        "votes": 0,
+        "content": "Congratulations to your team!"
+      }
+    ]
+  },
+  "491172": {
+    "title": "Pre-print of 4th place solution",
+    "author": "ZMC",
+    "post_date": "2024-04-04 22:12:17.867000",
+    "votes": 3,
+    "comment_count": 1,
+    "content": "Hi everyone, we have released a short article on biorxiv describing our 4th place solution (PROTGOAT) that can be found here : [https://www.biorxiv.org/content/10.1101/2024.04.01.587572v1](https://www.biorxiv.org/content/10.1101/2024.04.01.587572v1) \n\nFeel free to ask us any questions you might have about our model!",
+    "top_comments": [
+      {
+        "author": "",
+        "date": "2024-04-25 05:57:14.530000",
+        "votes": 0,
+        "content": ""
+      }
+    ]
+  },
+  "463009": {
+    "title": "5th Place Solution for the CAFA 5 Protein Function Prediction Challenge",
+    "author": "hfm7zc",
+    "post_date": "2023-12-22 18:49:17.607000",
+    "votes": 21,
+    "comment_count": 0,
+    "content": "A. MODEL SUMMARY\n\nA1. Background on you/your team\n\nCompetition Name: CAFA 5 Protein Function Prediction\n\nTeam Name: hfm7zc\n\nPrivate Leaderboard Score: 0.56171 (maximum weighted F-measure, wFmax)\n\nPrivate Leaderboard Place: 5\n\nName: Chengxin Zhang\n\nLocation: Department of Computational Medicine and Bioinformatics, University of Michigan – Ann Arbor, MI, USA\n\nEmail: [zcx@umich.edu](mailto:zcx@umich.edu) \n\nName: P Lydia Freddolino\n\nLocation: Department of Biological Chemistry, University of Michigan – Ann Arbor, MI, USA\n\nEmail: [lydsf@umich.edu](mailto:lydsf@umich.edu)\n\nA2. Background on you/your team\n\nOur team consists of two faculty members working on algorithm development of protein function annotation tools as well as their proteome-wide application to microbes and human. We have previously participated in the CAFA3 challenge as team Zhang-Freddolino lab, which was ranked first in the CAFA3 limited knowledge Biological Process category in CAFA3 [1]. We participated in CAFA5 to benchmark our latest protein function prediction methods, with a particular focus on the assessment of utility of structure templates and deep learning in function prediction. C.Z. and P.L.F. conceived the project and designed the pipeline. C.Z. developed the method, performed the CAFA5 prediction and submitted the prediction result.\n\nA3. Summary\n\nOur workflow, StarFunc, first independently generates five sets of Gene Ontology (GO) predictions for a query protein using five component methods:\n\n- Sequence homolog search through the UniProt-GOA database by BLASTp [2].\n\n- Structure alignment between the AlphaFold2 model [3] of the query protein and template structure from the BioLiP2 [4] and AlphaFold databases [5] by Foldseek [6] plus TM-align [7].\n\n- Protein-protein interaction (PPI) partners recorded by the STRING database [8].\n\n- Logistic regression models (one model per GO term) which use Pfam family matches as the input features.\n\n- Prediction from a deep learning model (SPROF-GO) [9].\n\nThe prediction scores from these five components, as well as the background frequency of the GO term in the UniProt-GOA database (i.e., the “Naïve” method in CAFA3 evaluation [1]), are used as six input features to train three random forest models (one model per GO aspect) to derive the consensus score used for final submission. \n\n\nA4. Features Selection / Engineering\n\nBased on wFmax of the component methods in an independent test set, the features (i.e., predictions from component methods) ranked in descending order of importance are sequence, deep learning, structure, Pfam, PPI and Naïve (Figure 1). \n\n\n\nFigure 1. Importance of different features, as measured by the wFmax of GO prediction on independent test set.\n\nA major reason for the high performance of the sequence-based component method is the introduction of a new scoring function that weights each BLASTp hit by both the bit-score and the sequence identity [10]. \n\nFor the component methods and the consensus prediction, only experimental GO terms (evidence codes EXP, IDA, IPI, IMP, IGI, IEP, HTP, HDA, HMP, HGI, HEP, TAS, and IC) are included in the training dataset. On the other hand, during training, if a protein has already has a non-experimental GO annotation in UniProt-GOA, this GO annotation is also included in the final result, where the prediction score is calculated as one minus the error rate associated with the evidence code, as determined by our previous study [11]. Note that GO annotations with IBA evidence are always excluded as they are found to have higher error rate than other types of GO annotations [11].\n\nA5. Training Method(s)\n\nWe tested traditional Gradient Boosting Decision Tree (GBDT), Random Forest (RF), and Dropouts meet Multiple Additive Regression Trees (DART) implemented by LightGBM to ensemble the predictions from the five component methods. On an independent test set based on UniProt-GOA release 2023-05-18, we found that comparable results can be achieved by GBDT with 1000 trees and RF with 4000 trees, both of which are more accurate than DART. We eventually selected RF to derives the consensus prediction.\n\nA6. Interesting findings\n\nThe treatment of term GO:0005515 “protein binding” is different from previous CAFA challenges. In previous CAFA challenges (CAFA1 to CAFA3), proteins whose only Molecular Function (MF) leaf term is \"protein binding\" will be excluded from MF evaluation. According to the CAFA3 paper, \"protein binding is a highly generalized function description, does not provide more specific information about the actual function of a protein, and in many cases may indicate a non-functional, non-specific binding. If it is the only annotation that a protein has gained, … we deleted these annotations from our benchmark set.\" \n\nHowever, the CAFA5 Kaggle challenge does not treat the “protein binding” term differently, while it is unclear whether the “protein binding” term will be treated differently in the academic paper reporting CAFA5 official assessment. Due to these discrepancies, we submitted two different models using the same architecture to CAFA5, where model “zcx” exclude protein binding-only proteins when training the MF prediction model while model “hfm7zc” include these training proteins. Model “hfm7zc” seems to achieve better Leaderboard score (0.56171, ranked 5) than “zcx” (0.55539, ranked 8), showing that different treatment of “protein binding” can give a significant impact on the final Leaderboard ranking. We would like to register our opinion, however, that for the academic CAFA5 assessment, the exclusion of protein binding as a leaf term would be more appropriate and biologically useful . \n\nWe also note, in contrast to the findings reported below in section A7, that based on our prior experience we expect that for more challenging annotation targets, it is likely that the non-sequence pipelines will be more important  [12, 13].\n\nA7. Simple Features and Methods\n\nBased on independent test, 98.7% of the performance (in terms of wFmax) can be achieved by the sequence-based component alone.\n\nA8. Model Execution Time\n\nThe random forest models as well as the logistic regression models mentioned in section A3 can be trained within < 1 day using the CAFA5 training set. To perform inference, the overall pipeline takes a few minutes per protein, where most of the time is spent by the structure template alignment component. If only the sequence-based component is run, it takes at most a few seconds per protein in large-scale inference.\n\nA9. Acknowledgement\n\nWe thank Quancheng Liu and Dr Xiaoqiong Wei for technical supports and insightful discussions. This work used the Advanced Cyberinfrastructure Coordination Ecosystem: Services & Support (ACCESS) program, which is supported by National Science Foundation grants #2138259, #2138286, #2138307, #2137603, and #2138296.\n\nA10. References\n\n- Zhou NH, et al: The CAFA challenge reports improved protein function prediction and new functional annotations for hundreds of genes through experimental screens. Genome Biology 2019, 20.\n\n- Altschul SF, Madden TL, Schaffer AA, Zhang J, Zhang Z, Miller W, Lipman DJ: Gapped BLAST and PSI-BLAST: a new generation of protein database search programs. Nucleic Acids Res 1997, 25:3389-3402.\n\n- Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberger O, Tunyasuvunakool K, Bates R, Zidek A, Potapenko A, et al: Highly accurate protein structure prediction with AlphaFold. Nature 2021, 596:583-589.\n\n- Zhang C, Zhang X, Freddolino PL, Zhang Y: BioLiP2: an updated structure database for biologically relevant ligand-protein interactions. Nucleic Acids Res 2023.\n\n- Varadi M, Anyango S, Deshpande M, Nair S, Natassia C, Yordanova G, Yuan D, Stroe O, Wood G, Laydon A, et al: AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models. Nucleic Acids Res 2022, 50:D439-D444.\n\n- van Kempen M, Kim SS, Tumescheit C, Mirdita M, Lee J, Gilchrist CLM, Soding J, Steinegger M: Fast and accurate protein structure search with Foldseek. Nat Biotechnol 2023.\n\n- Zhang Y, Skolnick J: TM-align: a protein structure alignment algorithm based on the TM-score. Nucleic Acids Res 2005, 33:2302-2309.\n\n- Szklarczyk D, Kirsch R, Koutrouli M, Nastou K, Mehryary F, Hachilif R, Gable AL, Fang T, Doncheva NT, Pyysalo S, et al: The STRING database in 2023: protein-protein association networks and functional enrichment analyses for any sequenced genome of interest. Nucleic Acids Research 2023, 51:D638-D646.\n\n- Yuan Q, Xie J, Xie J, Zhao H, Yang Y: Fast and accurate protein function prediction from sequence through pretrained language model and homology-based label diffusion. Briefings in Bioinformatics 2023, 24.\n\n- Zhang C, Freddolino PL: A large-scale assessment of sequence database search tools for homology-based protein function prediction. bioRxiv 2023:2023.2011. 2014.567021.\n\n- Wei X, Zhang C, Freddolino PL, Zhang Y: Detecting Gene Ontology misannotations using taxon-specific rate ratio comparisons. Bioinformatics 2020, 36:4383-4388.\n\n- Zhang C, Freddolino PL, Zhang Y: COFACTOR: improved protein function prediction by combining structure, sequence and protein-protein interaction information. Nucleic Acids Res 2017, 45:W291-W299.\n\n- Zhang CX, Zheng W, Freddolino PL, Zhang Y: MetaGO: Predicting Gene Ontology of Non-homologous Proteins Through Low-Resolution Protein Structure Prediction and Protein Protein Network Mapping. Journal of Molecular Biology 2018, 430:2256-2265.",
+    "top_comments": []
+  },
+  "466971": {
+    "title": "6th Place Solution for the CAFA 5 Protein Function Prediction Challenge",
+    "author": "Evans",
+    "post_date": "2024-01-10 15:51:06.580000",
+    "votes": 8,
+    "comment_count": 0,
+    "content": "A. MODEL SUMMARY\n\nA1. Background on you/your team\n\nCompetition Name: CAFA 5 Protein Function Prediction\n\nTeam Name: Evans\n\nPrivate Leaderboard Score: 0.56076\n\nPrivate Leaderboard Place: 6\n\nName: Quancheng Liu\n\nLocation: Department of Computational Medicine and Bioinformatics, University of Michigan – Ann Arbor, MI, USA\n\nEmail: [quanch@umich.edu](mailto:quanch@umich.edu)\n\nA2. Background on you/your team\n\nI am a PhD student currently working under the Freddolino Lab, engaged in developing algorithms for protein function annotation tools, with a specific focus on leveraging deep learning techniques. My participation in the CAFA 5 competition was motivated by the objective to benchmark my method. This competition offered a valuable opportunity to evaluate the efficacy of my approach within a competitive, real-world context.\n\nA3. Summary\n\nInterlabelGO integrates a sequence alignment-based method with a neural network-based method.\n\n In the neural network component, the model leverages the last three layers from the ESM model as input features. The architecture of this model includes several feedforward layers.\n\nThe sequence alignment-based method utilizes blastp/diamond to query the UniProt-GOA database. Key metrics such as bitscore and sequence identity are used to compute a weighted average score from the search hits.\n\nFor the neural network models in InterlabelGO, training each model takes approximately 3 minutes on an RTX 4090 GPU\n\nA4. Features Selection / Engineering\n\nThe primary feature utilized in InterlabelGO is the embedding generated from the ESM model. These embeddings are critical as they encapsulate rich, contextual information about protein sequences, which is essential for accurate function annotation.\n\nA5. Training Method(s)\n\nInterLabelGO used 5-fold random splits of the training data and trained 5 different models for each GO aspect; the final prediction for each GO term was mean score across 5 models.\n\nInstead of using BCE loss as is often the case in comparable methods, InterLabelGO applied IA weighted soft f1 loss across both protein level and GO term level. Additionally, InterLabelGO also uses a ranked loss (Figure 1) which is the logsumexp of zero term minus positive terms plus negative term minus zero term. This rank loss was meant to capture the label correlation. During training, these loss functions are combined through simple multiplication, integrating their individual contributions to the model's learning process.\n\n\n\nFinally, the prediction from neural network method is linearly combined with the alignment-based method. The optimal weight was obtained from our validation dataset.\n\nA6. Interesting findings\n\nOne of the most significant discoveries in the development of InterlabelGO was the application of the IA weighted soft F1 loss, which led to a substantial improvement in model performance compared to the traditional BCE loss. This finding is particularly noteworthy as it may point a direction for solving the prevalent issue of label imbalance in protein function prediction.\n\nA7. Simple Features and Methods\n\nThe neural network models, utilizing ESM embeddings, and one model for each aspect, can achieve approximately 90-95% of the full model's performance, offering a simplified yet effective solution.\n\nA8. Model Execution Time\n\nIt takes around 60 minutes to train the model for 3 aspects (5 model pre aspect)\n\nIt takes less than 10 minutes to generate prediction for around 2000 target proteins for neural network method, while most of time is ESM feature extraction.\n\nIt takes less than 2 minutes to generate predictions for around 2000 target proteins for alignment-based method using diamond.\n\nAll above performance was achieved on Ubuntu 23.10 with RTX4090 and i9 13900k.\n\nA9. Acknowledgement\n\nI would like to extend my sincere thanks to Dr. Chengxin Zhang and Dr. Lydia Freddolino for their insightful discussions.\n\nA10. Reference\n\nSu, J. et al. (2022) ZLPR: A novel loss for multi-label classification, arXiv.org. Available at: [https://arxiv.org/abs/2208.02955#:~:text=Compared%20to%20other%20rank%2Dbased,the%20label%20powerset%20(LP)](https://arxiv.org/abs/2208.02955#:~:text=Compared%20to%20other%20rank%2Dbased,the%20label%20powerset%20(LP)).",
+    "top_comments": []
+  },
+  "462605": {
+    "title": "9th place solution summary",
+    "author": "jcerpent",
+    "post_date": "2023-12-20 19:32:39.149000",
+    "votes": 16,
+    "comment_count": 1,
+    "content": "Thanks to the organizers and Kaggle for an interesting competition, along with a major thanks to the community for many helpful ideas and notebooks throughout  the submission period. Also thanks to my amazing teammates [@aypyaypy](https://www.kaggle.com/aypyaypy) and [@ahmedelfazouan](https://www.kaggle.com/ahmedelfazouan).\n\nBelow a short summary of our approach. The approach is an ensemble of two different ideas, that turned out to complement eachother well after merging.\nFeed-forward NN\n\n- As input features, we went with: Prot-T5 embeddings, ESM2 embeddings, Taxo features and the (arguably more risky) QuickGO annotations.\n\n- We predict the most common x_amount of annnotations as a target after propagation. In the final solutions, we ensemble models which predict different amounts of most common annotations, varying from 2000 to 3500 targets with steps of 500. This turned out to result in an important leap in terms of public score.\n\n- Modeling: skip layers significantly increased CV and public score. In particular, each dense layer output is forwarded as input to a last layer, which receives a concatenated set of these layers.\n\n- Basic 10-fold cv scheme with seed ensembling for a slight score boost.\n\n\nOur best single model reached 0.605.\n\nBelow a representation of the shift by using different targets + seed ensembling compared to single model. The mixed sub predicts pred=1 more confidently.\n\n\nPropagation\nThe second part consists of a less ML-based  approach. \n\n- Merge SprofGO and QuickGO using the method introduced by kirill’s public NB (i.e. after taking the average, select the top45 of each aspect; [https://www.kaggle.com/code/kirilldubovik/cafa5-tuning-merge-datasets)](https://www.kaggle.com/code/kirilldubovik/cafa5-tuning-merge-datasets)).\n\n- Propagation process. If there is a gene ontology among the children whose probability is expected to be larger than its own, the probability of the parent GO is replaced by the maximum probability of the child GO. This operation is performed in such a way that it propagates from the leaf GO to the root.\n\n\nA visualization of the propagation process result is visualized below. As may be expected, a large amount of probabilities are set to 1. The individual public score of this approach reaches 0.597.\n\n\nExtra\nWe have also tried  some other approaches, but sadly can not report on their performance due to the private score being calculated for the selected submissions only, which is understandable from a computational perspective.\n\nSome of the stuff we tried:\n\n- Correct for the overlap in train/test set by including a nested CV with pseudo labels\n\n- Replace test predictions in the rows that already exist in the training test set by using the OOF values\n\n- CNNs (did not perform well at all)\n\n- Any other sort of embeddings reduced model performance",
+    "top_comments": [
+      {
+        "author": "정유석",
+        "date": "2023-12-20 23:13:34.630000",
+        "votes": 2,
+        "content": "I was deeply impressed by the summary of your solution. Your teamwork and innovative approach were particularly remarkable. Congratulations on your achievement!"
+      }
+    ]
+  },
+  "434333": {
+    "title": "A brief overview of 13th-place LB solution",
+    "author": "Antonina Dolgorukova",
+    "post_date": "2023-08-24 20:55:16.022000",
+    "votes": 30,
+    "comment_count": 3,
+    "content": "It was an incredible adventure and the first competition I ever took part in! I was very lucky to find an experienced teammate - [@ogurtsov](https://www.kaggle.com/ogurtsov) , who was the leader of our team.  This journey was not just about algorithms and data; it was a journey of exploration, curiosity, and learning, so thanks to the organizers, fellow participants, and the Kaggle community!\n\nHere is a brief overview of our 13th-place LB solution:\n\n1) Data:\n\nWe used the initial train set and also annotations from the UniProt and QuickGO databases (filtered terms with NOT qualifier, evidence code \"ND\", obsolete terms, and those that are not present in the competition OBO file) in two ways: to update the train set (proteins with experimentally confirmed terms only) and to merge with predictions (test proteins with terms never experimentally confirmed).\n\n2) Features\n\nESM2 3B protein sequence embeddings kindly shared by [@andreylalaley](https://www.kaggle.com/andreylalaley) with Z-score normalization (means and SDs of train data applied to train, validation, and test).\n\n3) Targets:\n\nOur target selection involved selecting the top 500 GO terms based on their frequency, or terms with a frequency above a certain threshold (BP > 250, MF and CC > 50).\n\n4) Neural Networks:\n\nThe modeling strategy involved multiple Multi-Layer Perceptrons (MLPs) with different hyperparameters and layers, written with Torch or Tensorflow, R language. Each was trained on the initial or updated training set and different sets of targets. To ensure robustness, we employed cross-validation (CV) with 10 folds (one for validation and 9 for training) followed by averaging the predictions. For some models, we found it more effective to validate on train proteins only, in these cases, we used randomized 10-fold CV to avoid reducing the validation set. Importantly, we trained a separate MLP for each ontology, each time only on these proteins that have at least one term of the selected top.\n\nUPD: For all MLPs we used AdamW optimizer,  [once cycle learning rate](https://torch.mlverse.org/docs/reference/lr_one_cycle.html) and early stopping callback (max 100 epoch, monitored metric - valid loss, with patience 1, 3 or 5) or [callback reducing the learning rate](https://rdrr.io/cran/keras/man/callback_reduce_lr_on_plateau.html) by a factor of 0.5 (patience = 1)\n\n5) Post-processing:\n\nFirst, we filtered the predictions using taxon constraints to eliminate terms incompatible with certain species. Also, after each step, we made corrections to ensure that the predictions of parent terms were not smaller than the predictions of child terms (in such cases we propagated max prediction of child terms). Finally, before the final merge with GO annotations, the predictions were filtered again to include only terms in the top 450 by frequency based on the original training set and also rare terms if they had predictions > 0.5.\n\n6) Ensemble:\n\nPredictions from 6 MLPs were simply averaged. The resulting predictions were averaged again with exported GO annotations (the set of test proteins with terms never experimentally confirmed).\n\nFor the secondary solution, we did weighted averaging with GO annotations and selected the top 35 predictions for each ontology.\n\nI hope that this will be beneficial for others, serving as an example of what can be done (if we shake up) or what should be avoided (if we shake down at the end) 😆.",
+    "top_comments": [
+      {
+        "author": "Victor Ogobi",
+        "date": "2023-08-24 21:35:39.870000",
+        "votes": 4,
+        "content": "Wow! That's a proper machine learning approach that is independent of ensembling with best public submission's \".tsv's\" I have seen so far."
+      },
+      {
+        "author": "Slow",
+        "date": "2023-08-27 04:06:15.030000",
+        "votes": 2,
+        "content": "Thanks for your sharing antoninadolgorukova! Your post-processing is so impressive!"
+      },
+      {
+        "author": "common-people",
+        "date": "2025-11-18 13:32:35.963000",
+        "votes": 0,
+        "content": "Hello, could I ask a question:First, we filtered the predictions using taxon constraints to eliminate terms incompatible with certain species. How you get the taxon constraints"
+      }
+    ]
+  },
+  "433603": {
+    "title": "Public 9th/Private 331st Place Solution - A Non-Bioinformatician's Journey in CAFA",
+    "author": "ISAKA Tsuyoshi",
+    "post_date": "2023-08-22 10:32:33.888000",
+    "votes": 29,
+    "comment_count": 18,
+    "content": "1. Public 9th/Private 331st Place Solution -  A Non-Bioinformatician's Journey in CAFA\nFirst and foremost, I would like to express my gratitude to my teammates, the organizers, Kaggle's management team, and everyone who participated with us. Through this contest, I have fallen in love with CAFA. I'm looking forward to CAFA6.\n\nI will introduce our best CV solution. Unlike many top Kagglers, we are not bioinformaticians, so our focus is on machine learning.\n2. Competition Overview and Impressions\n\n- This competition is a multi-target task to predict biological functions (multiple) for each protein.\n\n- An extremely imbalanced dataset where most labels exist less than 1%.\n\n- A complex competition metric, considering Information Accumulation IA for the maximum F-value.\n\n- As many participants felt, this competition was challenging. Conversely, hard work can make a difference.\n\n\n3. Data\n3.1 X(N, M): Explanatory Variables (Embedding Representation & Features)\n\n- Created data\n- Embedding representations: ESM2, T5, ProtBERT, SGT, etc.\n\n- Features: Physicochemical properties calculated from amino acid sequences using BioPython, Levenshtein distance, Species, time information features obtained from the UniProt database, is_common, annotation scores, etc.\n\n- Reduction of embedding representations and features to 3 dimensions using t-SNE/UMAP.\n\n\n- Data type: Converted to float32 (to save memory).\n\n- Preprocessing\n- Combination of standardization, MinMax transformation, logarithmic transformation, interquartile range transformation, clipping, etc., based on the distribution of each feature.\n\n- Concatenation of numerous embedding representations and features for training.\n\n\n- Feature selection\n- Removal of features with std less than 0.1 (excluding originally small values such as amino acid sequence ratios).\n\n- Removal of one of the features if corr is 0.95 or higher.\n\n- Removal of features with too different distributions between train/test.\n\n- Feature removal relying on TabNet importance and experience.\n\n\n- Examples of used datasets\n- X0: tSVD2048(ESM2, T5, Species) + time features from UniProt + annotation score + is_common + UMAP(Species) + UMAP(ProtBERT) + UMAP(Levenshtein distance)\n\n- X1: ESM\n\n- X2: T5+Species\n\n\n\n3.2 y(N, K): Target Variables & Labels\n\n- Updated some y labels using the UniProt database.\n\n- For groups with identical amino acid sequences, if one is 1, others are also assigned 1.\n\n- y is int8, labels are converted to \"<U10\" data type (to save memory).\n\n- GO terms are extracted in the order of IA × frequency, with 1100, 300, 850 items for BP, CC, MF, respectively.\n\n\n3.3 ids: Index\n\n- Removed one duplicate in test_ids.\n\n- Sorted train_ids, test_ids alphabetically (to handle all data in the same format!).\n\n- Indices for multi-label stratified cross-validation are saved in pickle (to save computation time).\n\n\n4. Validation Method\n\n- In this contest, the validation method was one of the essential elements. In conclusion, we used multi-target stratified cross-validation.\n\n- Averaged across k=4,5,6 splits in cross-validation. This not only increases robustness but also improves CV by +0.03-0.04!\n\n- In the competition's IA-weighted maximum F-value, we used 1100, 300, 850 GO terms for BP, CC, MF, respectively, for training, and 5000, 2079, 4609 GO terms for evaluation. This brings us closer to the leaderboard scoring calculated for all GOs.\n\n- Trials and errors until the exploration of other validation methods\n- First, we attempted to split by time series. We used the UniProt API to obtain the creation date for each ID. Ultimately, we did not proceed with time-series splitting.\n\n- Next, we evaluated the difference between train and test using adversarial validation. LightGBM and XGBoost had strange AUC values below 0.2, but MLP had an AUC of 0.5. This reaffirmed that embedding representations are suitable for MLP. Since the AUC was 0.5, we hypothesized that the distributions of train and test were not significantly different.\n\n- Based on the above adversarial validation results, we switched to making cross-validation more robust. Initially, we used random cross-validation.\n\n- However, since it's imbalanced data, we switched to multi-label stratified cross-validation. In conclusion, this was the best.\n\n- For tuning the model validation system, checks for ① consistency of local tests (no significant variations in errors between folds), ② correlation between local validation scores and leaderboard were necessary. ① is fine. For ②, since the number of IDs used in the public leaderboard was estimated to be around 60, we lowered the priority.\n\n- In multi-label stratified cross-validation, we calculated the IA-weighted MSE for the ratio of labels considered, but eventually, we targeted all GOs for stratification.\n\n\n\n5. Models\nThe models were inspired by the top solutions of [this competition](https://www.kaggle.com/competitions/lish-moa/overview). Additionally, we used basic models for diversity.\n\n- MLP: Multiple dataset patterns were input to create diverse MLPs.\n\n- 1D-CNN: Ensemble member.\n\n- TabNet: Used only for feature selection.\n\n- knn: Ensemble member.\n\n- Ridge: Was an ensemble member but the weight became 0.\n\n\nExample of weighted CV highest: Aspect, [MLP(X0), MLP(X1), MLP(X2), knn, 1D-CNN]=CV score\n\n- BP, [0.8, 0.1, 0.1, 0.3, 0.3]=0.5589730655644398\n\n- CC, [0.6, 0.12, 0.16, 0.12, 0.05]=0.6453054780984085\n\n- MF, [0.6, 0.12, 0.16, 0.12, 0.05]=0.6771821551\n\n\nCorrelation matrix calculated from CC's test predictions (other aspects, train predictions were also able to create diverse models)",
+    "top_comments": [
+      {
+        "author": "VeMBe",
+        "date": "2023-08-22 16:16:06.433000",
+        "votes": 2,
+        "content": "Hi!\n\nThank you for sharing how your solution works, I'm a newbie in the data science field that graduated in biology and I found this competition to be very hard and (obviously) outside of my current capabilities, and I was hoping that participants form the top teams would share how they did to learn more. Your post was super valuable in that regard, thank you for that!"
+      },
+      {
+        "author": "MT",
+        "date": "2023-08-23 17:05:18.320000",
+        "votes": 1,
+        "content": "Thanks! A delightful reading.  I wondered if you tried combining your predictions with quickgo or other external predictions/database."
+      },
+      {
+        "author": "ISAKA Tsuyoshi",
+        "date": "2023-08-23 01:19:10.397000",
+        "votes": 1,
+        "content": "I shared MultilabelStratifiedKFold code for DEMO.\n\n[https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/433805](https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/433805)"
+      },
+      {
+        "author": "Samuel Cortinhas",
+        "date": "2023-08-22 22:45:32.677000",
+        "votes": 1,
+        "content": "Thanks for sharing. That mean k-fold strategy is very interesting, I've never heard of it before"
+      },
+      {
+        "author": "Darek Kłeczek",
+        "date": "2023-08-22 21:13:35.320000",
+        "votes": 1,
+        "content": "Great solution, congratulations! It seems that approaching this as a tabular competition with all the tricks and best practices worked out really well :)"
+      },
+      {
+        "author": "Dmitriy Ershov",
+        "date": "2023-08-22 18:36:48.057000",
+        "votes": 1,
+        "content": "I think it is really good and strong solution from ML side with no bioonfirmatician background.\n\nI hope you will get your kaggle competition master"
+      },
+      {
+        "author": "BARAHMAND",
+        "date": "2023-08-22 16:33:18.543000",
+        "votes": 1,
+        "content": "Congratulations, It was great !"
+      },
+      {
+        "author": "Gabriel Bianchin de Oliveira",
+        "date": "2023-08-22 12:29:14.650000",
+        "votes": 1,
+        "content": "Congratulations, it seems to be a very strong solution"
+      },
+      {
+        "author": "JM",
+        "date": "2023-08-22 11:46:47.710000",
+        "votes": 1,
+        "content": "Great solution"
+      }
+    ]
+  },
+  "435042": {
+    "title": "[0.58 No QuickGO] A brief overview of my solution in CAFA5 Kaggle competition",
+    "author": "Dmitriy Ershov",
+    "post_date": "2023-08-27 18:53:59.912000",
+    "votes": 19,
+    "comment_count": 0,
+    "content": "First of all, I want to thank the organizers for this very important and interesting competition. It was very difficult and unusual (it's not every day you have to do multilabel classification for such a large number of classes), but that makes it even more interesting.\nData\nWhat worked for me\nIn my solution, I used data from embedding models such as the T5 and ESM2 T33 650M. BERT showed much worse results, ESM2 3B gave more overfitting. \n\nI've used this in the following variations:\n\n- Separately (only T5/only ESM)\n\n- Combined (simple concatenation)\n\n- Combined after PCA512\n\n- Combined after feature selection based on RF features importances\n\n\nAlso I have used data extracted with ProteinAnalysis from Biopython module, and amino acid count information.\nWhat didn't worked for me\n\n- K-MER data\n\n- TF-IDF\n\n- tSVD for embeddings\n\n- tSVD for labels\n\n\nTargets\nThe models were trained on different target sets selected and sorted by frequency. \n\nNo model has been trained on more than 2000 classes at a time if it is a neural network, and on 3100 classes if it is a Ridge model (due to RAM limitations on the :D). But NNs showed better results with fewer classes (1000-1500).\n\nAlso as we have a lot of classes, the clustering of targets also performed well. I used K-means.\nModeling part\nModels\nFirst I tried many sklearn, tensorflow and pytorch models, but after that I left only Ridge from sklearn, and these pytorch architectures:\n\n- FCNN\n\n- NN with both conv and FC encoders\n\n- Residual FCNN\n\n- Residual CNN\n\n- All variations mentioned above, but with 3 heads (one head for one subontology)\n\n\nI tried using a metamodel for stacking, but it didn't work out well.\nTraining\n\n- Training only on samples containing all subontologies\n\n- For data splitting I used MultilabelStratifiedKFold with 4/5/6 folds\n\n- Quantile Transformer & MinMax Scaler (0-1) from sklearn as preprocessing\n\n- Adam optimizer\n\n- MacroF1 metric for best model choosing\n\n- MacroF1Loss\n\n- Pseudo-labeling\n\n\nI tried BCE/Focal losses, but F1 performed much better for me (especially after thresholds calculation).\n\nAlso I wrote custom SampledF1Loss. The main idea is to select a random set of targets (of a given range, e.g. from 20 to 80%) from each batches, and compute the loss only on them. This increases the speed, and also increases the variety of gradients.\n\nLion optimizer, Sophia, augmentations also didn't work good enough.\nPostprocessing\n\n- For each model I calculated best thresholds based on F1 metric (I have calculated it for each class, not for each subontology).\n\n- For submission I used values only exceeding the threshold for each trained class.\n\n- Blended all submissions with pandas (group by ID & class, taking an averaged value, taking the top-50 highest values for each protein ID).\n\n\nTaking the N-top values is important, because I've noticed that models don't realize how many terms a protein actually has. I've tried to make regression on the terms count, and the results were awful.",
+    "top_comments": []
+  },
+  "433900": {
+    "title": "Embeddings for targets, embeddings for inputs (DeepGoZero-based solution)",
+    "author": "Marina Pominova",
+    "post_date": "2023-08-23 10:10:02.586000",
+    "votes": 13,
+    "comment_count": 3,
+    "content": "Firstly thanks to the organizers for this amazing competition and the huge work done to make it possible! I am quite new to the protein analysis field, and it was exciting to work on such a challenging problem and learn more about it. Also many thanks to the community for the valuable discussions and great solution ideas they shared.\n\nI was really inspired by the HoendorfLab work on the DeepGOZero model ([https://academic.oup.com/bioinformatics/article/38/Supplement_1/i238/6617515](https://academic.oup.com/bioinformatics/article/38/Supplement_1/i238/6617515)) and spent quite a lot of time tuning it for this competition.\nOriginal approach\nAs I got from the paper, the original approach was to embed GO terms into an n-d space as multidimensional balls by learning for each GO term an n-d center vector and a (1d) radius. The positions and sizes of the balls are learned in the way that they reflect real relationships in the GO ontology (for example, if A is a subclass of B, the sphere of A will lie inside the sphere of B). Then, the protein is mapped to the same embedding space and classified based on its position wrt GO term balls. \n\nIn the original architecture (published on GitHub [https://github.com/bio-ontology-research-group/deepgozero/blob/main/deepgozero.py)](https://github.com/bio-ontology-research-group/deepgozero/blob/main/deepgozero.py)), the probability of a protein belonging to the class C is computed as sigmoid(p @ (f + c).T + r_c) where p is learned protein embedding, c and r_c are center vector and radius of class C ball, and f is a relation in the ontology, also a learned vector. \n\nTo be honest, I didn’t manage to understand why this function on the C center and radius best reflects the probability of protein embedding belonging to class C (I would greatly appreciate it if the HoendorfLab team could elaborate on this). \n\nThis original approach already performed very well being even naively applied to the competition data (with T5 embeddings as protein input features) - 0.499 LB. \nModel\nAfter experiments with several different approaches to obtain classification probabilities, I omitted the direct mapping of the protein into the same space as GO term embeddings. Instead, I learned GO term embeddings with the same set of losses proposed by authors and applied attention-like mapping to transform each GO term embedding into a weight vector with weights summing to 1. The probability that protein p belongs to class C is then calculated as sigmoid(p @ attn(f + c) + r_c). \n\nI used T5 embedding as input features of the protein. I also added taxonomy_id for 48 most common species in the training set (+ taxonomy_id -1 for all the rest) and learned embeddings for their representation inside the model. Generally in my experiments, adding taxonomy_id information improved LB score by 0.01-0.02. \n\nThis model gave 0.537 LB.\nData augmentation\nI extended the training set provided by the organizers by parsing the GOA UniProt annotations. It contains annotations for >120k proteins out of 142k in the training set, and these annotations can be wider because they are not filtered by evidence codes. \n\nI also filtered them by a larger set of evidence codes, including the annotations that were inferred based on computational analysis and some others. Since annotations with different evidences may have different reliability, I assigned them reliability scores from 0 to 1. For example, annotation inferred from lab experiment (highly reliable) results in the target class probability 1, while annotation inferred from computational analysis (less reliable) results in the target class probability of only 0.4. This improved performance to 0.56 LB.\nEnsembling with GOA UniProt annotations\nI also parsed GOA UniProt annotations for the test set following the same logic and ensembled them with the model predictions using the following procedure: \n\n1) for each GO term, take an average of the model-predicted probability and GOA reliability score \n\n2) if the resulted s score is less than predicted by the model, keep the predicted score. \n\nIt gave 0.601 LB.  (Unfortunately, I think this ensembling is a kind of overfitting since I directly use existing labels for the test set)\n\nAlso, I didn’t have time to train the model on different CV splits, and my final submission only uses a single model. Probably ensembling models from different splits could improve overall model robustness and LB score.\n\nI have read through several great solutions already posted and regret a bit that I haven't spent more time experimenting with different protein embeddings like ESM or fine-tuning T5 embeddings for this competition. However, the idea of learning ontology-informed embeddings proposed in DeepGoZero was so beautiful that it captured all my attention 😅",
+    "top_comments": [
+      {
+        "author": "hoho",
+        "date": "2023-08-24 02:18:20.160000",
+        "votes": 2,
+        "content": "The \"Data augmentation\" part is also very important and valuable, maybe you can create a dataset or notebook about it?\n\nI think your solution is robust enough to survive on the private LB. Congratulations in advance!"
+      },
+      {
+        "author": "vk",
+        "date": "2023-08-30 06:33:49.773000",
+        "votes": 0,
+        "content": "Thank you very much"
+      }
+    ]
+  },
+  "433777": {
+    "title": "Let’s Meet In The Latent Space - Joint Embedding of Protein Sequences and GO Terms",
+    "author": "Darek Kłeczek",
+    "post_date": "2023-08-22 20:54:37.062000",
+    "votes": 21,
+    "comment_count": 14,
+    "content": "Thanks to Kaggle & host for bringing CAFA to the Kaggle platform, it’s an amazing competition! Also big thanks to my teammate [@samusram](https://www.kaggle.com/samusram), it’s been a pleasure working together! \n\nThis isn’t a solution writeup, but a negative result write up. We decided to stay away from tuning the PLM embeddings and explore some new directions which didn’t work out at the end (we’ve had pretty good CV/LB correlation). I think there is some further potential though, I’d love to get your feedback. \n\nThe main theme for me was trying to get proteins and functions to meet in the latent space. To do this, I mainly experimented with two approaches.\n\n1. Contrastive learning (CLIP)\n\nThe first approach was inspired by CLIP, encoding 2 different modalities (proteins and functions) and training a model to match them with contrastive loss (multiple negatives ranking loss, MNRL). Proteins were embedded with ESM, and for GO Terms I tried both PubMedBERT embeddings (using term name, description and relationships) and Anc2Vec embeddings. \n\nThe hard part of this approach is making sure that positive pairs are only on the diagonal of the illustrated matrix before calculating loss. I put some attention in data loading to ensure that, but the model still failed to converge properly. One potential improvement might be using hierarchical contrastive loss, but I got frustrated seeing no improvements and moved on to the second idea. \n\n\n\n2. Joint Sequence & Function Transformer\n\nThis approach was inspired by PFresGO, which proposed an attention-based mechanism incorporating inter-relationships among annotations. The model architecture is presented in the chart below. \n\n\n\nIn this model, the sequence and a set of GO terms is embedded and then fed into a transformer that ideally should pick up inter-relationships between specific residues and functions, as well as interactions among functions. The first experiment with this approach worked reasonably well (0.48 CV, 0.44 LB) but then every “improvement” made the results worse… Either I missed something important in the implementation, or my understanding of the problem is wrong, I’d expect this to work. \n\nSome other things that didn’t work for us: \n\n- Interpro features\n\n- STRING-based prediction based on protein interactions\n\n- Positive unlabeled learning based on CATH domains\n\n\nThe final solution is a blend of some publicly shared models and linear models on top of the ESM and Prot5 embeddings. We got a last minute boost when Raman implemented propagation of predictions to parent terms. \n\nI’m still bullish that the joint transformer approach should work, and I missed something there… if anyone working in the field would like to partner up and try to develop this method further, I’d love to collaborate!",
+    "top_comments": [
+      {
+        "author": "ZMC",
+        "date": "2023-08-22 22:05:03.660000",
+        "votes": 3,
+        "content": "Thank you for the writeup, we had some similar ideas with mimicking Pfresgo but was not able to get far. The idea of joint embedding I think is very interesting and seems similar conceptually to DeepGoZero.\n\n  if anyone working in the field would like to partner up and try to develop this method further, I’d love to collaborate!\n\nI would love to explore this further, let me know if this is something you might be keen on!"
+      },
+      {
+        "author": "Tilii",
+        "date": "2023-08-22 21:37:12.653000",
+        "votes": 3,
+        "content": "This sounds like an excellent idea, at least conceptually."
+      },
+      {
+        "author": "Dan Ofer",
+        "date": "2023-08-28 12:43:32.687000",
+        "votes": 2,
+        "content": "Neat! I did something similar in my (non published) approach, and was really surprisied that it didn't improve the model or few-shot results, even with using pretrained models for both representations."
+      },
+      {
+        "author": "devchopin",
+        "date": "2023-08-23 03:38:28.810000",
+        "votes": 2,
+        "content": "' Raman implemented propagation of predictions to parent terms.'\n\nCan you elaborate more on this part? 😀"
+      },
+      {
+        "author": "Man of the year",
+        "date": "2023-08-22 21:34:04.033000",
+        "votes": 2,
+        "content": "The final solution is a blend of some publicly shared models and linear models on top of the ESM and Prot5 embeddings\n\nDid you limit the number of predicted labels for proteins? Or did you train linear models on all labels?"
+      },
+      {
+        "author": "andreylalaley",
+        "date": "2023-08-23 13:42:18.410000",
+        "votes": 1,
+        "content": "Thank you for sharing your experience! The first part (1. Contrastive learning (CLIP)) seems to be familiar with OntoProtein approach ([paper](https://arxiv.org/pdf/2201.11147.pdf), [code](https://github.com/zjunlp/OntoProtein?ysclid=llnrpzukqr278905031)). But authors trained ProtBert encoder for sequences. We ve tried to use embedings from this  model, but also didnt achive better results. Have you seen it or maybe tried it?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "btbpanda/best-stack-and-leak",
+  "id_no": 42204060,
+  "title": "Best-stack-and-leak",
+  "code_file": "best-stack-and-leak.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "",
+    "btbpanda/cafa-terms-diff",
+    "btbpanda/cafa5-go-annotations"
+  ],
+  "kernel_sources": [
+    ""
+  ],
+  "competition_sources": [
+    "cafa-5-protein-function-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:c9685df01da5eb87edda0deeba7af579b10f8e27d22811b0c2b32be3078465ed",
+  "machine_shape": "Gpu"
+}

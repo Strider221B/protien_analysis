@@ -1,0 +1,51 @@
+ref,title,author,lastRunTime,totalVotes
+gusthema/cafa-5-protein-function-with-tensorflow,CAFA 5 protein function with TensorFlow,Gusthema,2023-05-23 11:08:36.277000,1099
+henriupton/proteinet-pytorch-ems2-t5-protbert-embeddings,ProteiNet 🧬 PyTorch+EMS2/T5/ProtBERT Embeddings,Henri Upton,2025-09-01 20:57:34.380000,660
+siddhvr/cafa5-ems2-embeds-with-pytorch,CAFA5- EMS2 embeds with Pytorch,SiddhVR,2023-08-04 11:20:40.423000,478
+siddhvr/cafa5-using-protbert-embeds,CAFA5- Using ProtBERT Embeds ,SiddhVR,2023-07-23 05:42:27.220000,408
+inversion/submitting-to-the-cafa-competition,Submitting to the CAFA Competition,inversion,2023-04-18 19:31:36.440000,397
+leonidkulyk/eda-cafa5-pfp-interactive-dags-plotly,[EDA] 🧬CAFA5-PFP ~ 🕸️Interactive DAGs | 📊Plotly,Leonid Kulyk,2023-04-19 01:06:59.193000,335
+siddhvr/cafa-5-t5-embeds-ensemble,CAFA 5 - T5 Embeds + Ensemble,SiddhVR,2023-12-01 08:05:33.207000,302
+siddhvr/foldseek-blastp-ensemble,Foldseek/Blastp + Ensemble,SiddhVR,2024-01-06 19:43:52.473000,244
+simonveitner/simple-mlp,Simple MLP,Simon Veitner,2023-05-17 23:54:08.667000,243
+mtinti/merge-datasets,merge_datasets,MT,2023-06-16 16:10:20.993000,202
+danofer/fork-baseline-multilabel-t5-embeds-cafa5,Fork - Baseline MultiLabel T5 embeds cafa5,Dan Ofer,2023-04-25 11:32:01.083000,164
+samusram/blastp-sprof-go,BLASTp + SPROF-GO,Raman,2023-06-16 11:30:27.870000,154
+samusram/leveraging-foldseek,Leveraging Foldseek,Raman,2023-06-29 14:13:46.633000,152
+thedrcat/cafa-5-protein-function-prediction-eda,CAFA 5 Protein Function Prediction 😍 EDA,Darek Kłeczek,2023-06-17 14:59:57.073000,131
+sergeifironov/t5embeds-calculation-only-few-samples,T5embeds calculation [only few samples],Sergei Fironov,2023-04-24 16:47:36.380000,124
+bibanh/lb-0-53171-tuning-merge-datasets-w-higher-top,[LB 0.53171]Tuning merge_datasets w. higher top,Anh Bui,2023-06-25 14:32:30.820000,118
+yash161101/simple-naive-approach-make-your-first-submission,Simple Naive Approach | Make your first submission,Yash Shah,2023-05-02 09:52:01.897000,112
+siddhvr/cafa-5-t5-embeds,CAFA 5 - T5 Embeds,SiddhVR,2023-10-23 12:40:25.193000,105
+kirilldubovik/cafa5-tuning-merge-datasets,CAFA5: tuning_merge_datasets,Kirill Dubovik,2023-06-28 12:42:57.143000,99
+danofer/cafa-protein-implicit-tfrs-recommender-baseline,CAFA Protein Implicit TFRS Recommender Baseline,Dan Ofer,2023-04-23 14:07:00.667000,99
+holmes0610/cafa5-baseline,[CAFA5]Baseline,Holmes0610,2023-12-11 12:32:28.777000,94
+viktorfairuschin/extracting-esm-2-embeddings-from-fasta-files,Extracting ESM-2 Embeddings from FASTA files,Viktor Fairuschin,2023-04-28 15:54:16.037000,77
+antoninadolgorukova/gene-ontology-explorer,Gene Ontology Explorer,Antonina Dolgorukova,2025-12-19 18:57:21.390000,76
+sergeifironov/validate-ridge,Validate Ridge,Sergei Fironov,2023-06-20 11:50:02.633000,76
+averma111/pytorch-cafa-5-prediction,🔥Pytorch-CAFA 5 Prediction🔥,Ashish,2023-05-30 03:56:11.383000,75
+daehunbae/esm-2-3b-embeddings-with-three-pooling-methods,ESM-2 3B embeddings with three pooling methods,Daehun Bae,2023-06-19 02:12:08.820000,75
+geraseva/diamond,diamond,geraseva,2023-05-03 12:08:35.630000,75
+andreylalaley/pytorch-cafa-5-prediction,🔥Pytorch-CAFA 5 Prediction🔥,andreylalaley,2023-08-21 12:12:12.650000,65
+viktorfairuschin/esm-2-embeddings-starter,ESM-2 Embeddings Starter,Viktor Fairuschin,2023-04-28 16:11:23.233000,57
+stasborodynkin/pytorch-cafa-5-prediction,🔥Pytorch-CAFA 5 Prediction🔥,Stan Borodynkin,2023-08-21 19:14:24.180000,54
+geraseva/keops-knn,keops_knn,geraseva,2023-04-25 12:19:34.840000,54
+mpwolke/cafa-5-protein-prediction,CAFA 5 Protein Prediction,Marília Prata,2023-04-18 23:49:59.703000,54
+mtinti/sprof-predictions,sprof_predictions,MT,2023-06-16 08:20:39.767000,51
+kamilla1158/pytorch-keras-etc-3-blend-cafa-metric-etc,"Pytorch,Keras,Etc 3 Blend, CAFA metric, etc",Kamilla1158,2023-08-12 06:55:44.507000,48
+directioner/cafa-5-one,CAFA 5 One,Directioner,2023-07-24 10:28:39.007000,41
+nikolenkosergei/cafa-5,CAFA 5,Nikolenko_Sergei,2023-07-06 08:32:42.860000,41
+lyalindmitriy/fresh-paper-overview-protein-function-annotation,Fresh Paper Overview: Protein function annotation,dslyalin,2023-07-12 15:31:47.973000,41
+antoninadolgorukova/cafa5-train-set-go-terms-eda,CAFA5: train set GO terms [EDA],Antonina Dolgorukova,2023-05-28 18:43:31.650000,41
+ayushs9020/re-creating-protein-neural-nets-from-scratch,Re-Creating Protein Neural Nets From Scratch |🚀💪,AyushS9020,2023-07-08 15:29:26.530000,39
+sergeifironov/duplicates-train-test,duplicates_train_test,Sergei Fironov,2023-04-21 18:47:26.337000,36
+joonyoungjang/multi-input-model-with-t5-taxonomy,"Multi-Input Model with T5, Taxonomy",JoonYoung Jang,2023-06-01 05:26:49.310000,35
+simonveitner/simple-ann-approach,Simple ANN approach,Simon Veitner,2023-05-17 15:52:39.707000,34
+simonveitner/baseline-5-folds-t5,"Baseline [5 Folds, T5]",Simon Veitner,2023-05-15 13:39:37.020000,34
+sergeifironov/quickgo-1000,QuickGo_1000,Sergei Fironov,2023-04-25 11:30:24.120000,33
+dhruvkhatri/naive-submission-afa,Naive Submission AFA,Dhruv_K,2023-04-23 14:41:16.090000,33
+antoninadolgorukova/cafa5-train-test-supp-eda,"CAFA5: Train, test & supp [EDA]",Antonina Dolgorukova,2023-05-25 19:07:57.157000,32
+andreylalaley/esm-embeds-calculation,ESM embeds calculation,andreylalaley,2023-05-01 07:18:04.343000,31
+dplg007/cafa-5-2,CAFA-5.2 ,Abdullah,2023-06-08 14:51:53.710000,28
+lidiashishina/pytorch-01-basics,Pytorch 01 Basics ,Lidia Shishina,2023-08-01 03:50:36.017000,26
+geraseva/deepgozero,deepGOZero,geraseva,2023-07-28 15:02:57.477000,26

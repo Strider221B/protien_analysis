@@ -1,0 +1,7 @@
+name,size,creationDate
+sample_submission.csv,3337770,2020-11-03 20:33:39.425000
+test_features.csv,26140860,2020-11-03 20:33:40.367000
+train_drug.csv,547737,2020-11-03 20:33:39.725000
+train_features.csv,156340282,2020-11-03 20:33:44.498000
+train_targets_nonscored.csv,19466300,2020-11-03 20:33:41.813000
+train_targets_scored.csv,10125786,2020-11-03 20:33:41.870000

@@ -1,0 +1,51 @@
+ref,title,author,lastRunTime,totalVotes
+headsortails/explorations-of-action-moa-eda,Explorations of Action - MoA EDA,Heads or Tails,2020-11-29 00:06:16.610000,1196
+isaienkov/mechanisms-of-action-moa-prediction-eda,Mechanisms of Action (MoA) Prediction. EDA,Kostiantyn Isaienkov,2020-11-30 22:04:52.943000,1064
+namanj27/new-baseline-pytorch-moa,[New Baseline] Pytorch | MoA,Naman Jaswani,2020-09-18 04:03:23.437000,874
+vbmokin/moa-pytorch-rankgauss-pca-nn-upgrade-3d-visual,MoA: Pytorch-RankGauss-PCA-NN upgrade & 3D visual,Vitalii Mokin,2020-11-21 04:50:23.713000,757
+fchmiel/xgboost-baseline-multilabel-classification,XGBoost baseline - multilabel classification,FChmiel,2020-09-10 09:05:25.467000,728
+yasufuminakama/moa-pytorch-nn-starter,MoA / PyTorch NN starter,Y.Nakama,2020-09-08 13:58:35.570000,693
+vikazrajpurohit/3-model-training-and-inference,3 MODEL Training and Inference,VECTOR,2020-11-19 12:51:44.473000,639
+riadalmadani/pytorch-cv-0-0145-lb-0-01839,Pytorch CV|0.0145| LB| 0.01839 | ,RIYADH HAITHAM,2020-10-27 06:17:09.843000,562
+simakov/keras-multilabel-neural-network-v1-2,keras Multilabel Neural Network v1.2,DmitryS,2020-10-15 11:31:14.510000,487
+underwearfitting/make-final-submission-the-efficient-way,Make Final Submission: the efficient way,sin,2020-11-27 02:47:51.753000,473
+hiramcho/moa-tabnet-with-pca-rank-gauss,MoA 🧬: TabNet with PCA + Rank Gauss,Hiram Coria 🧬,2020-10-25 18:16:04.230000,470
+kushal1506/moa-pytorch-feature-engineering-0-01846,MoA | Pytorch | Feature Engineering | 0.01846,kushal Agrawal,2020-10-26 03:00:21.167000,442
+thehemen/pytorch-transfer-learning-with-k-folds-by-drug-ids,Pytorch Transfer Learning with K-Folds by Drug IDs,Vladimir Zhuravlev,2020-11-15 16:30:36.927000,424
+amiiiney/drugs-moa-classification-eda,Drugs MoA classification: EDA,Amin,2021-05-04 18:37:09.973000,417
+utkukubilay/pytorch-moa-0-01867,Pytorch | MoA | 0.01867,Utku_Kubilay,2020-10-13 13:10:51.963000,362
+kushal1506/moa-pretrained-non-scored-targets-as-meta-features,MoA|Pretrained Non-scored Targets as Meta-Features,kushal Agrawal,2020-11-29 08:27:15.910000,361
+cdeotte/rapids-genetic-algorithm-knn-cv-0-01840,RAPIDS - Genetic Algorithm KNN - [CV 0.01840],Chris Deotte,2020-11-18 22:48:59.567000,340
+ludovick/introduction-to-tabnet-kfold-10-inference,Introduction to TabNet - Kfold 10 [INFERENCE],Shiro,2020-10-13 20:13:13.763000,339
+rahulsd91/moa-multi-input-resnet-model,MoA: Multi Input ResNet Model,Rahul,2020-12-09 05:04:52.057000,330
+tanulsingh077/tackling-any-kaggle-competition-the-noob-s-way,Tackling any Kaggle Competition : The Noob's Way,Mr_KnowNothing,2020-10-29 04:22:42,320
+nicohrubec/pytorch-multilabel-neural-network,pytorch Multilabel Neural Network,hrunic,2020-09-09 10:12:58.463000,312
+markpeng/deepinsight-transforming-non-image-data-to-images,DeepInsight: Transforming Non-image data to Images,Mark Peng,2020-11-13 16:07:51.730000,303
+ragnar123/moa-dnn-feature-engineering,MoA DNN Feature Engineering,Martin Kovacevic Buvinic,2020-10-20 17:53:53.270000,292
+domizianostingi/blend-blend-blend,blend blend blend ,domiziano.stingi95,2020-10-28 13:06:20.470000,286
+kushal1506/moa-pytorch-0-01859-rankgauss-pca-nn,MoA | Pytorch | 0.01859 | RankGauss | PCA | NN,kushal Agrawal,2020-10-12 14:53:11.823000,285
+elcaiseri/moa-keras-multilabel-classifier-nn-starter,MoA | Keras Multilabel Classifier NN | Starter ,Islam Kassem,2020-10-27 13:03:54.123000,281
+gogo827jz/moa-lstm-pure-transformer-fast-and-not-bad,MoA LSTM / Pure Transformer [fast and NOT bad],Yirun Zhang,2020-09-14 18:54:44.237000,278
+gogo827jz/optimise-blending-weights-with-bonus-0,Optimise Blending Weights with Bonus :0,Yirun Zhang,2020-11-08 17:01:21.687000,276
+optimo/tabnetregressor-2-0-train-infer,TabNetRegressor 2.0 [TRAIN + INFER],Optimo,2020-10-16 14:20:43.397000,253
+rahulsd91/moa-label-smoothing,MoA Label Smoothing,Rahul,2020-10-20 18:37:37.517000,250
+kailex/moa-transfer-recipe-with-smoothing,MOA: Transfer Recipe with Smoothing,kxx,2020-10-12 10:24:49.647000,246
+ludovick/introduction-to-tabnet-kfold-10-training,Introduction to TabNet - Kfold 10 [TRAINING],Shiro,2020-10-13 20:12:48.950000,245
+markpeng/deepinsight-efficientnet-b3-noisystudent,DeepInsight EfficientNet-B3 NoisyStudent,Mark Peng,2020-11-15 15:51:32.537000,235
+sinamhd9/mechanisms-of-action-moa-tutorial,Mechanisms of Action (MoA) Tutorial,Sina Mehdinia,2022-02-21 19:11:18.920000,229
+nroman/moa-lightgbm-206-models,MoA LightGBM. 206 models,Roman,2020-09-05 08:01:07.270000,225
+kokitanisaka/moa-ensemble,MoA Ensemble,Kouki,2020-12-01 05:26:42.110000,223
+underwearfitting/inference-public-only-fast,inference-public-only[fast],sin,2020-10-02 05:02:28.110000,220
+gunesevitan/mechanisms-of-action-moa-prediction-eda,Mechanisms of Action (MoA) Prediction - EDA,Gunes Evitan,2020-11-10 18:33:38.003000,215
+isaienkov/moa-prediction-interesting-findings,(MoA) Prediction. Interesting findings,Kostiantyn Isaienkov,2020-11-30 22:26:39.793000,214
+andypenrose/moa-pytorch-nn-starter-with-weight-decay,MoA / PyTorch NN starter with weight_decay,Andy Penrose,2020-09-11 20:43:15.730000,206
+gogo827jz/moa-stacked-tabnet-baseline-tensorflow-2-0,MoA Stacked TabNet Baseline [Tensorflow 2.0],Yirun Zhang,2020-09-17 00:14:32.433000,199
+liuhdme/moa-competition,MOA competition,刘昊东,2020-10-21 08:58:29.850000,198
+gogo827jz/kernel-logistic-regression-one-for-206-targets,Kernel Logistic Regression [One for 206 Targets],Yirun Zhang,2020-11-13 18:04:51.713000,192
+nayuts/moa-pytorch-nn-pca-rankgauss,[MoA] Pytorch NN+PCA+RankGauss,Nayu.T.S.,2021-06-05 23:54:24.833000,183
+gogo827jz/rapids-svm-on-gpu-6000-models-in-1-hour,RAPIDS SVM on GPU [6000+ models in 1 hour],Yirun Zhang,2020-09-22 21:34:59,181
+pavelvpster/moa-lgb-optuna,MoA: LGB + Optuna,Pavel Prokhorov,2020-10-01 03:48:59.477000,180
+artgor/lish-moa-baseline-approach,Lish-moa baseline approach,Andrey Lukyanenko,2020-09-13 05:18:03.440000,175
+kushal1506/moa-tabnet-train-inference,MoA|Tabnet|Train+Inference,kushal Agrawal,2020-11-29 09:54:35.507000,172
+stanleyjzheng/multilabel-neural-network-improved,Multilabel Neural Network Improved,Stanley Zheng,2020-09-05 14:07:27.333000,169
+pavelvpster/moa-ensemble,MoA: Ensemble,Pavel Prokhorov,2020-10-24 03:07:34.543000,167

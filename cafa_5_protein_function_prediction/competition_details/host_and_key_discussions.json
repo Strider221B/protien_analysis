@@ -1,0 +1,469 @@
+{
+  "401532": {
+    "title": "Welcome to the CAFA Challenge",
+    "author": "Iddo Friedberg",
+    "post_date": "2023-04-13 17:25:22.093000",
+    "votes": 31,
+    "comment_count": 17,
+    "content": "Welcome to the Kaggle challenge on computational protein function prediction. We're thrilled to have you here, and we can't wait to see what you'll accomplish in the Critical Assessment (protein) Function Annotation or CAFA 5. This is the fifth iteration of the CAFA challenge which we started in 2010, and we are excited about hosting it for the first time on Kaggle.\n\nPredicting protein function is a critical area of research that has enormous implications for both basic science and real-world applications. Proteins are the workhorses of the cell, carrying out a vast array of tasks, from catalyzing chemical reactions to transporting molecules across membranes to transmitting signals between cells. Understanding how proteins work and what they do is essential for understanding the basic processes of life, as well as for developing new drugs, designing enzymes for industrial applications, and much more. Proteins are large molecules built of 20 different types of building blocks called amino acids. And while knowing the amino acid sequence (or just \"sequence\") of a protein is relatively simple, inferring what is does, or its function is still an open problem in computational molecular biology. Therefore, one of the most pressing challenges is to accurately predict the function of newly discovered proteins based on their amino-acid sequence. This is where computational methods come in. By using algorithms to analyze protein sequences and structures, we can make educated guesses about what a protein might do, based on its similarity to other proteins with known functions.\n\nIn this Kaggle challenge, you will be focusing on just that: using computational methods to predict the function of proteins whose functions are unknown, or only partially known. We hope that this challenge will not only help us make progress towards this important goal, but also inspire and challenge you to push the boundaries of what is possible in this exciting field.\n\nSo once again, welcome, and let's get started!\n\nIddo [@iddux1](https://www.kaggle.com/iddux1), Pedja [@predragradivojac](https://www.kaggle.com/predragradivojac), Clara [@claradepaolis](https://www.kaggle.com/claradepaolis), Parnal [@parnaljoshi](https://www.kaggle.com/parnaljoshi), and Damiano [@damianopiovesan](https://www.kaggle.com/damianopiovesan)",
+    "top_comments": [
+      {
+        "author": "Predrag Radivojac",
+        "date": "2023-04-18 14:49:20.403000",
+        "votes": 11,
+        "content": "Hello, I am [Pedja](https://www.ccs.neu.edu/home/radivojac/). I am a Professor of Computer Science at Northeastern. We are interested in machine learning, computational biology and precision health -- we develop methods for protein function prediction, for understanding the impact of genomic variation, for predicting risk of complex phenotypes, etc. and we often work with data in a biased semi-supervised setting. We are also very interested in evaluation of machine learning algorithms, which can be complex in some cases. Iddo and I jointly started CAFA more than a decade ago. I look forward to seeing if the Kaggle community can move the needle on this important problem. Good luck everyone!"
+      },
+      {
+        "author": "Iddo Friedberg",
+        "date": "2023-04-17 15:33:01.637000",
+        "votes": 10,
+        "content": "I'm [Iddo Friedberg](https://friedberglab.net/) and I am an Associate Professor at the department of Veterinary Microbiology & Preventive Medicine at Iowa State University. I am interested in large scale analyses of protein sequence, structure and function connections, genome evolution, [metagenome](https://en.wikipedia.org/wiki/Metagenomics) analysis and computational protein function prediction. I have been co-leading [CAFA](https://biofunctionprediction.org/cafa) since 2010 with [Pedja](https://www.ccs.neu.edu/home/radivojac/), and I am excited to team up with Kaggle and welcoming Kagglers to this challenge.\n\nIn my spare time (ha!) I enjoy long distance running, 1970’s cop shows, spaghetti westerns, and embarrassing my kids."
+      },
+      {
+        "author": "Clara De Paolis",
+        "date": "2023-04-18 14:58:55.687000",
+        "votes": 8,
+        "content": "Hi, I’m [Clara](http://claradepaolis.com/), a PhD candidate at Northeastern University's Khoury College of Computer Science working with [Professor Predrag Radivojac](https://www.ccs.neu.edu/home/radivojac/). My research interests are in data bias in machine learning; structured prediction and evaluation; geometric deep learning; and representation and generation of structured data. I am currently working on methods for biological sequence (proteins & RNA) representation and also on detection and quantification of bias in datasets."
+      },
+      {
+        "author": "Parnal Joshi",
+        "date": "2023-04-18 16:37:20.887000",
+        "votes": 7,
+        "content": "Hi, I'm [Parnal](https://www.bcb.iastate.edu/people/parnal-joshi). I'm a PhD candidate in the Bioinformatics and Computational Biology program at Iowa State University. I am working as a Graduate Research Assistant with [Iddo Friedberg](https://friedberglab.net/) at the Department of Veterinary Microbiology and Preventive Medicine. My research interests include investigating biases in protein function annotation databases, analyzing protein structures, and developing bioinformatics tools and pipelines. I am currently working on applying ontologies and text-mining to identify biases in scientific publications."
+      },
+      {
+        "author": "Damiano Piovesan",
+        "date": "2023-04-18 09:11:13.550000",
+        "votes": 7,
+        "content": "My name is Damiano Piovesan, and I am currently Associate Professor of Bioinformatics at the Department of Biomedical Sciences at the University of Padova. As a former CAFA developer, I have recently transitioned into a more organizational role, where I now maintain the [CAFA evaluation software](https://github.com/BioComputingUP/CAFA-evaluator) used in Kaggle. My research interests lie in the function and biophysics of Intrinsically Disordered Proteins (IDPs), and I am proud to serve as co-leader of both the [DisProt](https://disprot.org/) and [MobiDB](https://mobidb.org/) IDP databases. Additionally, I have been co-organizing the [Critical Assessment of protein Intrinsic Disorder (CAID)](https://caid.idpcentral.org/challenge) since 2018, and I am co-lead of the [ELIXIR IDP Community](https://elixir-europe.org/communities/intrinsically-disordered-proteins) since 2020.\n\nI enjoy playing chess, particularly blitz games, and I'm not much of a swimmer. I'm a pizza lover, who isn't?!"
+      },
+      {
+        "author": "Fernando Rodrigues",
+        "date": "2023-08-10 01:24:58.343000",
+        "votes": 2,
+        "content": "\"Hello Kagglers… This is the second Kaggle competition I'm participating in, and with great enthusiasm, I've just completed my submission. I'm eager to see how this competition unfolds and to continue my learning journey here on Kaggle.\""
+      },
+      {
+        "author": "MT",
+        "date": "2023-04-20 21:52:27.277000",
+        "votes": 3,
+        "content": "Hi guys, can you please check this id in test A0A1D6E0S8? It appears two times. Thanks!\n\nID: A0A1D6E0S8\n\nSeq('MPSRSPACRPRGRNRRSAADAVARPLALALILVSTLPRAAHSQDLALPPVQPRG…SFC')\n\nID: A0A1D6E0S8\n\nSeq('MPSRSPACRPRGRNRRSAADAVARPLALALILVSTLPRAAHSQDLALPPVQPRG…SFC')"
+      },
+      {
+        "author": "Tilii",
+        "date": "2023-05-19 22:43:18.900000",
+        "votes": 2,
+        "content": "[@iddux1](https://www.kaggle.com/iddux1) [@predragradivojac](https://www.kaggle.com/predragradivojac)\n\nI have already sent this through CAFA contact website, but there was no response.\n\nOn CAFA website it says \"CAFA 5 is not open for registration and submission on  Kaggle\" while I think the intent was to say NOW instead of not.\n\nCould you re-upload the original CAFA4 files? For example, this file is missing:\n\n[https://biofunctionprediction.org/cafa-targets/cafa4ontologies.zip](https://biofunctionprediction.org/cafa-targets/cafa4ontologies.zip)"
+      },
+      {
+        "author": "Julie Fan",
+        "date": "2023-04-19 15:09:29.760000",
+        "votes": 0,
+        "content": "I am Julie and I'd like to get practiced. Thanks."
+      },
+      {
+        "author": "SHU_Mos_Z",
+        "date": "2023-08-14 07:28:38.577000",
+        "votes": 0,
+        "content": "I am Mos_Z and I'd like to get practiced. Thanks."
+      }
+    ]
+  },
+  "403203": {
+    "title": "New to protein function prediction and want to catch up quickly?",
+    "author": "Iddo Friedberg",
+    "post_date": "2023-04-21 19:11:32.964000",
+    "votes": 81,
+    "comment_count": 20,
+    "content": "Hi.\n\nWe are seeing some kagglers who want to get up to speed on the bioinformatics and function prediction. The problem seems to be that there is a lot of marerial out there: where to start? I hope we can help here. \n\nA good place to start is \"A (not so) quick introduction to protein function prediction\" Authored by [@predragradivojac](https://www.kaggle.com/predragradivojac) (attached). It is actually a pretty quick introduction for computational people who have zero domain knowledge and want only the relevant stuff for tacking the problems in this competition.  This will explain the motivation for the problem, how it is cast, etc. The third chapter, on CAFA is a bit dated, and while historically correct, the rules that we had for previous CAFA competition do not necessarily apply to the Kaggle challenge. The only source for [Rules](https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/rules) for CAFA 5 is on this site.  Also, we use slightly different assessment metrics than in section 2.3 (again, Rules for CAFA 5).",
+    "top_comments": [
+      {
+        "author": "Ben Lebovitz",
+        "date": "2023-05-08 20:29:48.843000",
+        "votes": 8,
+        "content": "The attached PDF was way over my head. So I had ChatGPT rewrite the first section in simple terms. I have no idea if this is accurate or not…\n\nProteins are important molecules in our body that perform many different tasks such as providing structure, fighting off infections, helping muscles move, and regulating processes in our cells. They make up more than half of the weight of our cells. Proteins work together with other molecules in our body, like DNA and RNA, to carry out their functions. The environment around proteins, such as other molecules and temperature, can affect how they work. Scientists study how different factors affect protein function.\n\nProtein structure refers to how proteins are made up of amino acids linked together, and the different shapes they can take. Proteins can have different shapes and move around in different ways. Some proteins have a single dominant shape, while others are more flexible and can take on many shapes. The way a protein moves and changes shape is important for its function. Some proteins have parts that are ordered, while other parts are disordered and flexible. Proteins can also come together to form larger complexes, like hemoglobin.\n\nWhen scientists study proteins and their functions, they often describe what the proteins do using natural language. However, in order to exchange this knowledge more easily and use computers to process large amounts of data, they often use ontologies. These are hierarchical knowledge representations, where nodes or terms describe particular activities and links represent relationships between terms. Biomedical ontologies describing protein function exist, and the Gene Ontology Consortium has developed three independent ontologies. Other ontologies involving higher levels of functional descriptors are usually species-specific. Human-centric ontologies have become sophisticated enough to be used for phenotypic annotation of proteins. Different researchers refer to protein function in different ways, and there is often confusion. Experimentalists and biocurators are both involved in annotating protein function through interpretation of experiments from the literature and summarizing these experiments using ontological representation. Biocurators are particularly important because they have deep understanding of the domain and are familiar with the ontologies.\n\nData representation refers to how we express information about proteins in a way that can be understood by computers. Proteins are made up of 20 different amino acids, which can be represented as letters in an alphabet of 20 symbols. This makes it easy to use computer algorithms to compare and analyze different protein sequences. Proteins can also be represented as graphs or networks, where nodes represent proteins and links represent interactions between them. We can also look at proteins as time series data, such as measurements of gene expression at different time points. However, predicting protein function is not as simple as applying a few algorithms because proteins can have multiple forms that are encoded by the same gene and have the same amino acid sequence but different functions. This is because of events such as alternative splicing and post-translational modifications, which can produce many different protein forms with different functions.\n\nInformation about proteins is kept in many biomedical databases. Every year, Nucleic Acids Research publishes a special issue that shows new databases and updates to old ones. There are also other journals that accept new biological databases. However, most of these databases are too specific and not important for this summary. There are a few that are important, which are shown in Table 1."
+      },
+      {
+        "author": "astreich",
+        "date": "2023-05-20 18:16:23.897000",
+        "votes": -1,
+        "content": "This document is very helpful, thank you for sharing!"
+      },
+      {
+        "author": "Gyula Maloveczky4",
+        "date": "2023-08-16 11:23:15.237000",
+        "votes": 0,
+        "content": "Hm, is this still relevant after so many years and so much development in ML?"
+      },
+      {
+        "author": "JKC",
+        "date": "2023-07-25 15:52:11.310000",
+        "votes": 0,
+        "content": "Thanks for sharing. It is very helpful…"
+      },
+      {
+        "author": "MATHAN PRASANNA KUMAR S",
+        "date": "2023-05-05 13:47:39.600000",
+        "votes": 0,
+        "content": "Thanks a lot for sharing this document"
+      },
+      {
+        "author": "Eli Dvoretsky",
+        "date": "2023-05-02 19:05:20.470000",
+        "votes": 0,
+        "content": "Thank you very much for sharing this document, really helpful!"
+      },
+      {
+        "author": "",
+        "date": "2023-07-09 11:26:24.657000",
+        "votes": 1,
+        "content": ""
+      },
+      {
+        "author": "",
+        "date": "2023-06-07 13:10:44.510000",
+        "votes": 0,
+        "content": ""
+      },
+      {
+        "author": "",
+        "date": "2023-05-23 17:19:15.300000",
+        "votes": 0,
+        "content": ""
+      },
+      {
+        "author": "",
+        "date": "2023-05-09 02:12:10.923000",
+        "votes": 0,
+        "content": ""
+      }
+    ]
+  },
+  "405237": {
+    "title": "Information Accretion explainer ",
+    "author": "Clara De Paolis",
+    "post_date": "2023-04-26 16:49:08.702000",
+    "votes": 68,
+    "comment_count": 18,
+    "content": "I would like to take the time to highlight some great discussions that have already been posted about information accretion as well as explain a bit more about the theory and intuition of this measure. \n\nBecause of the structure of this ontology and the nature of protein function annotation, sometimes the IA measure may seen unintuitive at first glance, but I hope to clear up any confusion here. Please post comments here if there are any other questions or confusion about this measure. \nWhat is Information Accretion?\nInformation accretion (ia), introduced in [[Clark and Radivojac, 2013]](https://academic.oup.com/bioinformatics/article-pdf/29/13/i53/18535367/btt228.pdf), is a measure of how much information is added to an ontology annotation by node v given that its parents Pa(v) are already annotated. Specifically, \n\n$$ia(v) = \\log_2 \\frac{1}{\\mathrm{Pr}(v|\\mathcal{Pa}(v))} = \\log_2 \\frac{\\mathrm{Pr}(\\mathcal{Pa}(v))}{\\mathrm{Pr}(\\mathcal{Pa}(v)|v) \\mathrm{Pr}(v)}$$\n\nSince annotation of the term corresponding to node v necessarily implies the annotation of terms Pa(v) to guarantee a consistent subgraph (valid annotations), this means that  Pr(Pa(v)|v)=1 and therefore:\n\n$$ia(v) = \\log_2 \\frac{\\mathrm{Pr}(\\mathcal{Pa}(v))}{\\mathrm{Pr}(v)}$$\n\nThe probabilities above refer to some ground-truth distribution over annotated terms over all proteins. These distributions are unknown because we do not know the functions of all proteins. \nSo how can we calculate IA?\nTo calculate these probabilities, we use the observed annotations in a dataset as the empirical distribution on which to estimate the probabilities. Thus, Pr(v) is computed as the number of examples (proteins) annotated with the term corresponding to node v (divided by the total number of proteins) and Pr(Pa(v)) as the number of examples annotated with the terms corresponding to nodes Pa(v) (divided by the total number of proteins). The division by the total number of proteins cancel in the numerator and denominator so that the empirical ia is \n\n$$\\bar{ia}(v) = \\log_2\\left(\\frac{\\text{number of proteins with parent term(s) of } v}{\\text{number of proteins with term } v}\\right)$$ \nRegularizing the empirical counts\nSince we are using the empirical (observed) counts in the training set to estimate the true distributions, there will be terms for which Pr(v)=0 if they have not been observed in the training set. To ensure there are no terms with Pr(v)=0, counts are regularized by introducing an artificial record (protein) annotated with every terms and adding it to the counts. That is, we add 1 to the counts for all terms to avoid dividing by 0. So finally, the implemented calculation becomes: \n\n$$\\bar{ia}(v) = \\log_2\\left(\\frac{1 + \\text{number of proteins with parent term(s) of } v}{1+ \\text{number of proteins with term } v}\\right)$$ \nHow do we actually calculate this?\nI have implemented the above math here [https://github.com/claradepaolis/InformationAccretion](https://github.com/claradepaolis/InformationAccretion) and this is the code we used to generate IA.txt from train_terms.tsv and go-basic.obo. \nIntuition Check: Why does an unseen term have a large IA?\nLet's sat term X doesn't appear in the training set and its IA is large. This means that there are many proteins in the dataset that are annotated with the parent term(s) of X, \n\n$$ia(X) = \\log_2\\left(\\frac{1+\\text{number of proteins with parent term(s) of } X}{1+\\text{number of proteins with term } X}\\right)$$ \n\nFor some unseen X the denominator would be 0, but with our regularization it's 1. log_2(large number/1) = relatively large number.\n\nFor example, here is one term I just looked up. Term GO:2001081 does not appear in train_terms.tsv. It has one parent term (GO:0030247) which appears in 142 proteins in the training set. IA(GO:2001081)= 7.15987 = log_2( (142+1)/(0+1))\n\nSee the discussion here: [https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/403213](https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/403213)\nIntuition Check: Why does a term have IA=0?\nMathematically, IA=0 when IA=log(1), thus Pr(v)=Pr(Pa(v)). Intuitively, this happens when the count of proteins annotated with term v equals the count of proteins annotated with all parent terms Pa(v). That is, every protein in the training set that is annotated with the term(s) Pa(v) is also annotated with the term v. There is no protein that has annotations Pa(v) that doesn't also have v annotated. Having term v annotated doesn't set any protein apart from all the proteins that have term(s) Pa(v) annotated. According to the empirical counts, term v comes for \"free\" with knowing its parents. Thus, it accrues no information.\nIntuition Check: Why does a term deeper in the ontology have a lower IA than its predecessors?\nUsually, terms deeper in the ontology are more rarely annotated in proteins because they correspond to more specialized definitions of function that may be more difficult to determine. However, this is not always the case. Some examples fall into the above discussion for a term whose IA is 0. To extend the previous intuition check, IA for term v can be a smaller value than terms in Pa(v)  if in most proteins with annotations Pa(v) we also see annotations for term v. \n\nSee the discussion here: [https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/405090](https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/405090)\nAn important side note\nIf you have worked with the gene ontology, seen figures of it, or investigated the meaning of the edges, you may have noticed that edges point toward what we have been calling \"parents.\" That is because in the gene ontology the edges are defined for relations such as \"is a\" or \"part of\" where more specific terms point towards more general terms. This means that the most general terms, which would intuitively be the \"roots\" are actually the leaves. If you work with the graph programmatically and want to find some term's parent nodes, remember to either reverse all the edges of the graph or keep track that ancestors should be descendants and vice versa.",
+    "top_comments": [
+      {
+        "author": "Nilay K. Bhatnagar",
+        "date": "2023-06-09 04:21:35.850000",
+        "votes": 1,
+        "content": "Thank you, This was a really helpful read"
+      },
+      {
+        "author": "Vishal Joshi",
+        "date": "2023-04-28 11:15:24.063000",
+        "votes": 1,
+        "content": "The [paper](https://watermark.silverchair.com/btt228.pdf?token=AQECAHi208BE49Ooan9kkhW_Ercy7Dm3ZL_9Cf3qfKAc485ysgAAAvQwggLwBgkqhkiG9w0BBwagggLhMIIC3QIBADCCAtYGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM1pu6uvEfOsHnMnT7AgEQgIICp8w3aKuBqDjDcTnc8QVnYjkYV1nnUja-nIqKPFVDWIe-OUVgpEhTrQCVNDtd6sZi2R30dIsLsFgntSfULOffeIQc8Glk77UxxBDhXUGpj38snRlTjb6jXTBkYIod8s4-pE-3KABuS8ZddtuBsD8IJT8qEjuNXrNxW4AVxg4n7I8UBawYo7WEYEKfK2eNbv8TtsxozRP3ieZhwFzbkxrrAQnbZdfhG1uPkixCHUT08EoFvqZ4qIXQojefdhcBJmxYGsITFQ8JnWYi36XPFJh6xLzBA-rV_TNRff1WExneMwExWnTNWm8AMp07xBw2DxpkknY1N8ei2pI3r7slvxceBp789QiL1ScY_vBAMleSpf9DrZCGJH6uvJ_3Zxqq6IZMAB5SQsbxhg7xQO5qvQz567kGU7n0I4BV-ZdZTsnFLx9-W-d1VVP5tdzz07vTbWbUhSFHzfYCBj_uqvWG21mt17Sq4DIF3Xg3TLYL7ihA2xr3jP0X2smspR8qE3vaXilhYXswCEdobqRQtec2mTYOugUt8fDC5Sd-l4_Hxg8N5naEOBk9mamVDfA7rwpJ0jCRt5-q5-pRCyiR9TxnLDEXE7avDAUYVND-f9X_-6wJF9T2QMazqf2KIcRyqJJFQNHI-0YDM1m8qAALzmY7euQSJCEy95Hzr3hC5pY5srLqEd9JuQ5jQxyrJYq_aqoTRj1YX3z8U5Py-yOk2rRNtkvS6tN9rst8OMPyEtPvAZTOeVeLovJ7YwbAK2nsJ_0lPBScALh5nJeBqBNjuQ8zLPdG-yu3wgxuEF8Y2qauQT_G838c9EL-zkBaZA2n4ry3ewGFr7iT2Z7ELozPtaPlEMybNKESJTItQftFlUSRlr8XDf9tblstBUpuvexaCo6W_ym1P3ih_4eii8E) talks in section 3.3 Measuring the quality of function prediction\n\n  As the decision threshold is moved from its minimum to its maximum value, the pairs of forumla.gif will result in a curve in 2D space\n\nWhat is min and max value of threshold?"
+      },
+      {
+        "author": "Vishal Joshi",
+        "date": "2023-04-28 11:06:27.317000",
+        "votes": 1,
+        "content": "Hi, This is great explanation as I have been trying to implement this paper in Java.\n\nWhen you form the set of parent of terms Pa(v) for a given term v, do you go all the way to the root of ontology or just parent terms of v and not beyond that?\n\nE.g. v has parents p1 and p2.\n\np1 has parent p11 \n\np11 has parent \"root\"\n\np2 has parent p21\n\np21 has parent \"root\"\n\nSo, which one of the following is true? \n\nPa(v) = {p1, p2, p11, p21, root}\n\nor\n\nPa(v) = {p1, p2}"
+      },
+      {
+        "author": "Guilherme Trajano",
+        "date": "2023-04-26 19:20:02.103000",
+        "votes": 1,
+        "content": "Great explanation!"
+      },
+      {
+        "author": "JKC",
+        "date": "2023-08-09 14:39:46.477000",
+        "votes": 0,
+        "content": "Thanks for your explanation. It is very helpful for me."
+      },
+      {
+        "author": "AbaoJiang",
+        "date": "2023-08-08 07:47:43.190000",
+        "votes": 0,
+        "content": "Hi, sorry for the late question.\n\nWill information accretion be recalculated in the final evaluation phase? Thanks"
+      },
+      {
+        "author": "KagglePro",
+        "date": "2023-07-04 18:44:00.380000",
+        "votes": 0,
+        "content": "That's really precise and intuitive, thank you!"
+      },
+      {
+        "author": "Vishal Joshi",
+        "date": "2023-05-02 17:04:22.467000",
+        "votes": 0,
+        "content": "What is the intuition behind negative information accretion (ia)? It happens when the descendant term has is associated with more number of proteins than its parent."
+      },
+      {
+        "author": "Ericka42",
+        "date": "2023-04-29 07:54:48.013000",
+        "votes": 0,
+        "content": "That was really helpful!Thank you for sharing!"
+      },
+      {
+        "author": "Mohammed Hamdy",
+        "date": "2023-04-27 17:13:47.063000",
+        "votes": 1,
+        "content": "Thanks, that was really helpful."
+      }
+    ]
+  },
+  "422615": {
+    "title": "Leaderboard Rescore - COMPLETE",
+    "author": "inversion",
+    "post_date": "2023-07-10 19:15:05.588000",
+    "votes": 17,
+    "comment_count": 5,
+    "content": "As discussed in [this thread](https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/420241), an error was found in the competition scoring metric. The issue has been corrected in the metric code, but we need to re-score all of the previous submissions. We just kicked off this process, and during which the Leaderboard may have some irregularities. No need to worry! We anticipate the rescore will take some time (possibly >24 hours), and we'll update this thread when it has completed.  Any new submissions during that time will be scored using the corrected metric.\n\nThanks for your patience!\n\nUPDATE: The update is complete.",
+    "top_comments": [
+      {
+        "author": "common-people",
+        "date": "2025-10-31 15:03:49.863000",
+        "votes": 1,
+        "content": "As discussed in [this thread](https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/420241), an error was found in the competition scoring metric. The issue has been corrected in the metric code, but we need to re-score all of the previous submissions. We just kicked off this process, and during which the Leaderboard may have some irregularities. No need to worry! We anticipate the rescore will take some time (possibly >24 hours), and we'll update this thread when it has completed.  Any new submissions during that time will be scored using the corrected metric.\n\nThanks for your patience!\n\nUPDATE: The update is complete.\n  hi, will this be same in cafa6? I am wondering"
+      },
+      {
+        "author": "",
+        "date": "2023-07-26 11:33:09.337000",
+        "votes": 0,
+        "content": ""
+      },
+      {
+        "author": "Anton Zudin",
+        "date": "2023-07-26 10:49:26.267000",
+        "votes": 0,
+        "content": "Thanks for that!"
+      },
+      {
+        "author": "ADITIVASUDEVAN",
+        "date": "2023-07-23 09:43:03.640000",
+        "votes": 0,
+        "content": "thanks for explaining in brief"
+      },
+      {
+        "author": "Joakim Arvidsson",
+        "date": "2023-07-10 20:51:24.203000",
+        "votes": 0,
+        "content": "Thanks for the update!"
+      }
+    ]
+  },
+  "435531": {
+    "title": "CAFA 5: Thank you! What's next?",
+    "author": "Iddo Friedberg",
+    "post_date": "2023-08-29 20:03:04.649000",
+    "votes": 14,
+    "comment_count": 4,
+    "content": "I would like to thank everyone for making CAFA5 such a huge success. The energy and enthusiasm  from all participants, as evidenced in the discussions, notebooks, and shared data was incredibly heartwarming to observe. I can unequivocally state that your efforts will make a palpable difference in the way that we address the problem of computational function prediction, and we are very grateful for the data and methods that you have shared. The organizers and the bioinformatics community appreciate the efforts that all participants have put into this competition. This has been a marvelous experience for us, so I would like to thank each and every one of you.\n\nAs stated in the rules, we will be updating the leaderboard from time to time, based on new experimentally evidence function annotations  we will be compiling from public and some private resources. We will eventually provide the final scores on December 21, 2023 (EDITED).\n\nMore to come.",
+    "top_comments": [
+      {
+        "author": "Iddo Friedberg",
+        "date": "2023-08-29 21:23:24.467000",
+        "votes": 1,
+        "content": "Correction: final scores: December 21, 2023 (fixed in the original)."
+      },
+      {
+        "author": "eN",
+        "date": "2023-10-04 12:27:04.773000",
+        "votes": 0,
+        "content": "Dear Admin team, dear [@iddux1](https://www.kaggle.com/iddux1) ,\n\nmy name is Nino Lindenberg and currently writing my bachelor thesis at CODE University of Applied Sciences in Berlin ([https://code.berlin/en/](https://code.berlin/en/)).\n\nThis semester I will write my bachelor thesis which requires the CAFA 5 dataset. I know that the probability is extremely low, but I'm hoping that the admin team could grant me an access to download the dataset so I can proceed with my bachelor topic. The team, institutions, and competition will of course be addressed in the thesis as well.\n\nMy university email is nino.lindenberg@code.berlin.\n\nThank you in advanced for your time and consideration.\n\nWarm regards,\n\nNino L."
+      },
+      {
+        "author": "Frenio Redeker",
+        "date": "2023-09-01 14:01:47.690000",
+        "votes": 0,
+        "content": "Thanks for organizing! Looking forward to CAFA 6. Is there a way to get a notification when the next competition is up?"
+      },
+      {
+        "author": "C R Suthikshn Kumar",
+        "date": "2023-08-30 04:20:30.730000",
+        "votes": 0,
+        "content": "Thanks for organizing a very interesting competition. Looking forward for the final results."
+      }
+    ]
+  },
+  "452325": {
+    "title": "Leaderboard Updated - COMPLETE",
+    "author": "inversion",
+    "post_date": "2023-11-01 18:37:22.214000",
+    "votes": 18,
+    "comment_count": 7,
+    "content": "An intermediate update has been made to the Leaderboard using new data that has been collected since the close of submissions. The final update will be made at the competition deadline.\n\nNote: due to the nature of future-data rescores, we are unable to preserve original public scores of submissions.",
+    "top_comments": [
+      {
+        "author": "inversion",
+        "date": "2023-11-03 01:22:31.577000",
+        "votes": 3,
+        "content": "The leaderboard issue should be resolved. Please let me know if you see anything out of place. Thanks!"
+      },
+      {
+        "author": "Kirderf",
+        "date": "2023-11-07 23:17:16.227000",
+        "votes": 2,
+        "content": "[@inversion](https://www.kaggle.com/inversion) Are the scores in the current public leaderboard the latest updated and the re-scored submissions? Should the selected ones still show the 3m old date next to the \"succeeded\" text, and not the date as for the latest run? FYI - I still also see the scores for the not selected submissions, hope that's in order."
+      },
+      {
+        "author": "Victor Ogobi",
+        "date": "2023-11-01 19:13:15.790000",
+        "votes": 1,
+        "content": "Good Development. Even though I am a little confused."
+      },
+      {
+        "author": "Joakim Arvidsson",
+        "date": "2023-11-08 08:26:54.763000",
+        "votes": 0,
+        "content": "The title of this post is a bit misleading, unless the update has actually competed?"
+      },
+      {
+        "author": "Haoran Zhang",
+        "date": "2023-11-08 03:02:30.963000",
+        "votes": 0,
+        "content": "Sir, I wonder why the notebook with highest score weren't selected for public score?"
+      }
+    ]
+  },
+  "452639": {
+    "title": "Fixing LB Update - COMPLETED!",
+    "author": "inversion",
+    "post_date": "2023-11-02 22:25:48.404000",
+    "votes": 12,
+    "comment_count": 3,
+    "content": "As was pointed out in this [post](https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/452628), the non-selected submissions did not properly get cleared out, as is required in a future data competition. This means the current state of the Leaderboard might not be accurate. I am kicking off this process again. The Leaderboard will be in a state of flux until it finishes.\n\nI'll update this post when it's completed.",
+    "top_comments": [
+      {
+        "author": "Kirderf",
+        "date": "2023-11-07 23:08:40.797000",
+        "votes": 1,
+        "content": "I'll update this post when it's completed.\n\n[@inversion](https://www.kaggle.com/inversion) Is it done?"
+      },
+      {
+        "author": "Joakim Arvidsson",
+        "date": "2023-11-03 04:09:47.670000",
+        "votes": 1,
+        "content": "Cheers! Following with suspense!"
+      }
+    ]
+  },
+  "462410": {
+    "title": "Final LB Update Underway - COMPLETE",
+    "author": "inversion",
+    "post_date": "2023-12-19 19:40:34.375000",
+    "votes": 22,
+    "comment_count": 1,
+    "content": "The leaderboard will be blank while we are calculating the final scores. We expect this will take 24-48 hours.",
+    "top_comments": [
+      {
+        "author": "SEVEN",
+        "date": "2023-12-20 14:07:50.040000",
+        "votes": 0,
+        "content": "oh, i see it just now ,I almost thought I was off the list :)"
+      }
+    ]
+  },
+  "462576": {
+    "title": "Competition has been finalized",
+    "author": "inversion",
+    "post_date": "2023-12-20 15:52:28.703000",
+    "votes": 10,
+    "comment_count": 5,
+    "content": "Thanks to the host for bringing CAFA onto Kaggle, and thanks to everyone who participated!\n\nIf you have questions about your team status, please reach out to:\n\n[https://www.kaggle.com/compliance](https://www.kaggle.com/compliance)\n\nHave a Happy Holidays everyone!",
+    "top_comments": [
+      {
+        "author": "",
+        "date": "2023-12-20 16:04:49.677000",
+        "votes": 4,
+        "content": "Thanks a lot to Kaggle and organizers ! \n\nIt is really important challenge for research community. \n\nPS \n\nWould be the late submits be allowed  and making notebooks public ?"
+      },
+      {
+        "author": "ZMC",
+        "date": "2023-12-20 16:46:03.653000",
+        "votes": 3,
+        "content": "thank you to the organizers and fellow kagglers for a great competition! the results have been a pleasant surprise for us…\n\nshort writeup on our method is shown here: [https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/433732](https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/433732)"
+      }
+    ]
+  },
+  "462836": {
+    "title": "Recap of Competition - Congratulations to the Winners!",
+    "author": "Anju Kandru",
+    "post_date": "2023-12-21 21:17:43.178000",
+    "votes": 3,
+    "comment_count": 0,
+    "content": "Hi Kagglers,\n\nWe’re happy to announce the conclusion of the CAFA 5 Protein Function Prediction competition. Thank you everyone for your participation!\n\nThis competition ended with 11197 registrations and 1987 participants on 1625 teams. We had 2850 submissions from 96 countries. For 383 users (including 18 in the top 100!), this was their first competition. Thank you all for your hard work in this competition and congratulations to our winners and to those who gained a new ranking!  \n\nThe top potential winning teams will be contacted via email for the next steps. We look forward to learning more about their winning solutions.\n\nWe've cleaned the leaderboard and disqualified some teams that have violated the rules. If you think you were removed by mistake, or believe you have evidence that suggests another team cheated, please contact [compliance](https://www.kaggle.com/compliance). Please fill in all the fields honestly.\n\nWe highly encourage you to post a solution write-up about your approach and solution in the forums (see [instructions](https://www.kaggle.com/discussions/product-feedback/373153)). You may also refer to [Kaggle Solution Write-Up Documentation](https://www.kaggle.com/solution-write-up-documentation) for guidance. \n\nThanks for continuing to make Kaggle a great place to learn, practice, and test data science techniques!\n\nHappy Modeling!\n\nKaggle Team",
+    "top_comments": []
+  },
+  "594108": {
+    "title": "CAFA 5 manuscript",
+    "author": "Iddo Friedberg",
+    "post_date": "2025-08-01 16:33:25.558000",
+    "votes": 4,
+    "comment_count": 0,
+    "content": "Dear CAFA5 participant,\n\nWe are writing up the CAFA 5 challenge as a manuscript that will be submitted to a scientific journal.\n\nIf you would like to be included as a consortium co-author on this manuscript, (entirely voluntary) please enter your details in the following Google form. Note that we will only include authors if we use their data in the manuscript. This will usually correspond to top-100 teams in each evaluation setting. Please respond promptly as we would like to move ahead with the process as soon as possible.\n\nYou will all get a chance to see the manuscript prior to submission for your approval of co-authorship. \n\nPlease go to the following Google form and fill out information for you and your teammates, one form per person. Note that the team name should be an exact match of that used in the Kaggle competition. Only Kaggle users who were part of the Kaggle competition team may be included.\n\n[https://forms.gle/1mxPXdnYNEYjbEjf7](https://forms.gle/1mxPXdnYNEYjbEjf7)\n\nFeel free to email me with any questions or concerns you may have: [idoerg@iastate.edu](mailto:idoerg@iastate.edu)\n\nSincerely,\n\nIddo Friedberg",
+    "top_comments": []
+  },
+  "695964": {
+    "title": "CAFA5 manuscript on biorxiv",
+    "author": "Iddo Friedberg",
+    "post_date": "2026-04-30 21:46:19.482000",
+    "votes": 1,
+    "comment_count": 0,
+    "content": "Dear all,\n\nThe CAFA5 manuscript is now preprinted on bioRxiv. Please take a look: \n[https://www.biorxiv.org/content/10.64898/2026.04.27.716980v1](https://www.biorxiv.org/content/10.64898/2026.04.27.716980v1)\n\nThank you for participating in CAFA5!\n\nIddo",
+    "top_comments": []
+  },
+  "402804": {
+    "title": "Main relations in the Gene Ontology(GO)",
+    "author": "serangu",
+    "post_date": "2023-04-19 19:04:44.137000",
+    "votes": 13,
+    "comment_count": 4,
+    "content": "Main relations used in Gene Ontology(GO):\n\n\n\n1. is a\n\nThe is a relation forms the basic structure of GO. If we say A is a B, we mean that node A is a subtype of node B. For example, mitotic cell cycle is a cell cycle, or lyase activity is a catalytic activity.\n\nIt is safe to use is a to group annotations. For example if a gene product X is annotated as having tyrosine kinase activity and the ontology records that tyrosine kinase activity is a (type of) kinase activity, then we can safely conclude that gene product X has kinase activity.\n\n2. part of\n\nThe part of relation is used to represent part-whole relationships. part of has a specific meaning in GO, and a part of relation would only be added between A and B if B is necessarily part of A: wherever B exists, it is as part of A, and the presence of the B implies the presence of A. However, given the occurrence of A, we cannot say for certain that B exists.\n\nIt is safe to use part of to group annotations. For example if a gene product X is annotated as located in the inner mitochondrial membrane and the ontology records a part of relation between inner mitochondrial membrane and mitochondrion, we can safely conclude that X is located in a mitochondrion.     \n\n3. has part\n\nThe logical complement to the part of relation is has part, which represents a part-whole relationship from the perspective of the parent. As with part of, the GO relation has part is only used in cases where A always has B as a part, i.e. where A necessarily has part B. If A exists, B will always exist; however, if B exists, we cannot say for certain that A exists. i.e. all A have part B; some B part of A.\n\nIt is NOT correct to use has part for grouping annotations. For example, we might assert in the ontology that a receptor tyrosine kinase activity has part ATP hydrolysis activity. However it would not then be correct to group all annotations to kinase activity under ATPase activity.     \n\n4. regulates\n\nA relation that describes case in which one process directly affects the manifestation of another process or quality, i.e. the former regulates the latter. The target of the regulation may be another process, for e.g., regulation of a pathway or an enzymatic reaction, or it may be a quality, such as cell size or pH. Analogously to part of, this relation is used specifically to mean necessarily regulates: if both A and B are present, B always regulates A, but A may not always be regulated by B., i.e. all B regulate A; some A are regulated by B.\n\nUnlike is a and part of, grouping annotations to gene products grouped via regulates changes the relationship between the GO term and the gene product over the is a and part of relations. If gene product X is annotated as involved in a process that regulates glycolysis, it would not be correct to conclude that X participates in glycolysis. Nevertheless, some tools use regulates relations to group annotations. This can be useful for gene-set enrichment. The resulting gene sets include genes that are involved in processes that are causally related to the grouping term.    \n\n[source](http://geneontology.org/docs/ontology-relations/)",
+    "top_comments": [
+      {
+        "author": "Luis",
+        "date": "2023-04-19 19:16:29.307000",
+        "votes": 1,
+        "content": "[@serangu](https://www.kaggle.com/serangu) Great starting resource, thank you!"
+      },
+      {
+        "author": "Mohammad Ziyari",
+        "date": "2025-02-20 13:33:17.530000",
+        "votes": 0,
+        "content": "This is a clear and well structured explanation of the main relationships in GeneOntology. The distinctions between 'is a', 'part of', 'has part', and 'regulates' are well articulated, especially in terms of how they impact annotation grouping. The note on the cautious use of 'has part' and 'regulates' for grouping is particularly insightful. Great summary."
+      },
+      {
+        "author": "BIT_Guber",
+        "date": "2023-07-29 14:29:25.047000",
+        "votes": 0,
+        "content": "Thanks you enlighten me,😀"
+      }
+    ]
+  },
+  "417561": {
+    "title": "SPROF-GO predictions",
+    "author": "MT",
+    "post_date": "2023-06-16 08:28:00.739000",
+    "votes": 19,
+    "comment_count": 5,
+    "content": "SPROF-GO ([https://github.com/biomed-AI/SPROF-GO](https://github.com/biomed-AI/SPROF-GO)) is a recently published method for protein function prediction. \n\nI run the program on colab and here I'm sharing the output for the test set (score 0.50148): \n\n[https://www.kaggle.com/code/mtinti/sprof-predictions/](https://www.kaggle.com/code/mtinti/sprof-predictions/)\n\nFor the predictions, I truncated the proteins greater than 2000 aa.",
+    "top_comments": [
+      {
+        "author": "Evans",
+        "date": "2023-06-16 19:03:03.190000",
+        "votes": 1,
+        "content": "Did you retrain the model using cafa5's training data? Thanks!"
+      },
+      {
+        "author": "common-people",
+        "date": "2025-11-24 06:53:19.683000",
+        "votes": 0,
+        "content": "Hi, what is the top k did you set in the prediction"
+      },
+      {
+        "author": "donreen",
+        "date": "2023-06-17 03:39:29.960000",
+        "votes": 0,
+        "content": "Thank you for sharing! Is this method significantly improved by using sequence embedding (shapes like (b, L, feature_dim))？ Because this requires larger computing resources, I haven't tried it yet."
+      }
+    ]
+  }
+}
