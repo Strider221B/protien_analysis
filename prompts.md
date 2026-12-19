@@ -132,6 +132,58 @@ Use ONLY the pulled local artifacts in `./<competition_dir>/competition_details/
 
 ---
 
+## Prompt 4 — Generate a Cross-Competition Synthesis Report
+
+Use this after you have individual analysis reports for two or more competitions and want to extract transferable learnings across all of them.
+
+```markdown
+Analyze the following individual competition analysis reports and generate a comprehensive cross-competition synthesis report at:
+`./cross_competition_analysis_report.md` (or `./analysis/<topic>_synthesis_report.md` if grouping a subset)
+
+### Input Analysis Files
+- `<PATH_TO_REPORT_1>`
+- `<PATH_TO_REPORT_2>`
+- `<PATH_TO_REPORT_3>`
+- *(add more paths as needed, or scan `./*/analysis/*_report.md`)*
+
+Base your synthesis strictly on the content of the listed report files (do NOT fabricate numbers or assume techniques not mentioned in them).
+
+### Audience & Explanation Standard
+- Assume the reader is strong in general software engineering / machine learning, **but has NO background in any of the competitions' specific domains** (biology, chemistry, medicine, FMCG/retail, physics/gravitational waves, LLM fine-tuning, math reasoning, etc.).
+- Whenever you compare domain-specific concepts across competitions, briefly re-anchor what each means in plain English so the comparison stands on its own without forcing the reader to jump back to every source report.
+
+### Required Report Structure
+1. **Executive Summary** — High-level verdict on the biggest recurring winning patterns, biggest divergences, and top transferable lessons across the analyzed competitions.
+2. **Competition Similarity & Difference Matrix**
+   - Side-by-side comparison table across all competitions covering: domain & real-world task, problem type (classification/regression/ranking/generation), input modalities & scale, label/target structure (imbalance, hierarchy, partial/prospective labels), evaluation metric & calibration quirks, train/test split & OOD shift, grouping/leakage traps, public-to-private shakeup, winning score vs. runner-up margin, and dominant model families.
+   - Prose analysis of **what makes these competitions fundamentally similar** (shared structural/ML bottlenecks) vs. **fundamentally different** (where naive analogies break down).
+   - Optional Mermaid diagram mapping competitions along key axes (e.g., data modality, OOD hardness, or pipeline stage).
+3. **What Worked Consistently Across Competitions**
+   - Recurring winning strategies across validation design, feature/representation engineering, pre-training/self-supervision, loss/regularization choices, model architectures, ensembling, post-processing, and compute/iteration speed.
+   - For each pattern, cite concrete evidence (scores, deltas, teams/models) from **every** competition where it appeared.
+4. **What Worked for Some, Failed for Others, or Hurt Performance**
+   - Structured comparison table + detailed breakdown of **context-dependent techniques** (e.g., validation schemes, label smoothing, pseudo-labeling, external data, heavy ensembles, GBDT vs. DL vs. CNN/Transformer/GNN, tabular→image transforms, post-processing).
+   - For each technique, explain:
+     - Where it **helped** (and by how much, citing the report).
+     - Where it **failed or impacted negatively** (and by how much, citing the report).
+     - **Why** the outcome flipped (data regime, label noise, metric sensitivity, sample size, OOD shift, compute budget, leakage, etc.).
+5. **Cross-Pollination: Transferring Approaches Between Competitions**
+   - For every meaningful pair (or direction `Competition A → Competition B`), evaluate: **Could a winning idea, representation, pre-training stage, validation trick, loss, or ensembling method from A be applied to B?**
+   - Classify each idea clearly as **High Potential**, **Conditional / Needs Adaptation**, or **Unlikely / Poor Fit**.
+   - Explain *how* you would adapt it concretely, what bottleneck in B it would address, and what risks/failure modes to watch for (e.g., leakage, compute, metric mismatch).
+6. **Practical Playbook & Decision Checklist for Future Competitions**
+   - A concise, actionable checklist organized by competition phase (Problem framing → CV/split → Baseline → Representation/Pre-training → Modeling → Ensembling & Post-processing) summarizing when to reach for each technique based on the signals observed across these competitions.
+7. **Source Reports Referenced**
+   - Clickable `file://` links to every individual analysis report analyzed.
+
+### Quality Rules
+- Be thorough, analytical, and concrete—always tie claims to exact scores, deltas, model names, and sections from the input reports.
+- Distinguish clearly between **observed facts** in the reports vs. **speculative transfer hypotheses** in the Cross-Pollination section.
+- If a technique was tried in one competition and simply *not reported* in another, mark it as "Not reported" rather than assuming it failed or wasn't used.
+```
+
+---
+
 ## All-in-One Prompt (Optional)
 
 If you want to run all three steps for a new competition in a single request:
